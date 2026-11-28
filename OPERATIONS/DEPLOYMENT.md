@@ -1,35 +1,28 @@
-# Commercial launch deployment and maintenance
+# Deployment and maintenance
 
-Use the existing Cloudflare Pages project for nemunasts.com. Astro generates static pages in `dist/`. Pages Functions in the repository root handle quote requests, the legacy request endpoint, and optional first-party analytics. `public/_routes.json` restricts Functions invocation to `/api/*`. No Astro runtime adapter or paid package is required.
+Nemunas uses the existing `nts-website` Cloudflare Pages project and the GitHub repository `nemunastechnologicalsolutions/SITE`. Astro builds static pages to `dist/`. The public form at `/request-a-quote/` posts to the existing Formspree endpoint `https://formspree.io/f/mzerqarn`. Its earlier public URL, `/request-a-solution/`, redirects there. The existing Pages API handlers remain available to old clients. Optional first-party analytics uses `/api/events`.
 
-## Configuration
+## Existing Formspree form
 
-| Name | Location | Value |
-| --- | --- | --- |
-| `NODE_VERSION` | Pages build | Node 22.22.1, or a compatible version meeting `package.json` |
-| `PUBLIC_TURNSTILE_SITE_KEY` | Pages build | Public key for the managed Turnstile widget. Blank leaves the form visible with submission disabled and directs visitors to email or phone. |
-| `TURNSTILE_SECRET_KEY` | Pages encrypted runtime secret | Secret for the same widget. Server verifies action `quote` and the request hostname. |
-| `RESEND_API_KEY` | Pages encrypted runtime secret | Sending-only Resend key scoped to the verified sender domain where available |
-| `REQUEST_FROM_EMAIL` | Pages runtime variable | Approved sender on the verified Resend domain, e.g. `Nemunas <requests@notify.nemunasts.com>` |
-| `REQUEST_TO_EMAIL` | Pages runtime variable | Optional single recipient for quote notifications. Defaults to the public NTS email in `src/contact.js`. |
-| `PUBLIC_GOOGLE_SITE_VERIFICATION` | Pages build | Optional Google Search Console URL-prefix property HTML meta token value |
-| `PUBLIC_NTS_ANALYTICS` | Pages build | Optional `true` enables first-party browser events and session campaign attribution. Default is off. |
-| `NTS_ANALYTICS` | Optional Pages Analytics Engine binding | Bind to dataset `nts_commercial` to collect events. Omit outside production unless using a distinct preview dataset. |
+1. Open the existing form ending in `mzerqarn` in the Formspree dashboard. Confirm it is active and that submission email notifications go to the designated Nemunas inbox. Keep the provider's spam protection enabled. The form also sends the provider-supported `_gotcha` honeypot. The submitted `email` field supplies Reply-To.
+2. If the form uses server-side validation rules, review the rules for the required `name`, `business`, `email`, `phone`, `service`, `budget`, `timeline`, and `message` fields. Use the email type for `email` and text for the rest, including the dropdowns. Additional fields vary by service. If an automation references old field names, update it to read `timeline` and `message`.
+3. If Formspree domain restrictions are enabled, test from a permitted hostname. The production domain is `nemunasts.com`. A local hostname or Pages preview hostname may be filtered as spam under production restrictions. Keep the existing `strict-origin-when-cross-origin` referrer policy.
+4. Make one labeled test submission from an allowed deployment with an email address you can check. Confirm the on-page success message, the entry in Formspree, receipt in the designated inbox, and that **Reply** addresses the test submitter. Checking only the page or dashboard does not verify email delivery.
 
-Use separate Preview and Production variables and keys. Add the exact permitted hostnames to the matching Turnstile widget. Use a stable Pages preview branch alias so the preview hostname stays the same. Use a test inbox in preview. Keep real secrets in Pages encrypted variables and ignored `.dev.vars` for local Wrangler testing. Verify the Resend sending domain and publish the DNS records provided by Resend. Use a dedicated sending subdomain if needed to preserve existing mailbox DNS. [Turnstile setup](https://developers.cloudflare.com/turnstile/get-started/) · [Resend domains](https://resend.com/docs/dashboard/domains/introduction) · [Pages bindings](https://developers.cloudflare.com/pages/functions/bindings/)
+[Formspree setup guide](https://formspree.io/ai) · [Reply-To](https://help.formspree.io/articles/building-your-form/email-reply-to-address) · [Honeypot](https://help.formspree.io/articles/building-your-form/honeypot-spam-filtering/) · [Domain restrictions](https://help.formspree.io/articles/form-and-project-settings/restrict-to-domain/)
 
-## Verification and release
+## Cloudflare Pages release
 
-1. In the real Git checkout, run `git status --short`. Preserve existing edits and create the review branch with `git switch -c commercial-launch`. Apply or transfer the reviewed files from this workspace if working from a source snapshot.
-2. From the repository root with the required Node version, run `npm ci`, `npm run check`, `npm run test:requests`, `npm run test:quotes`, and `npm run build`. To build the fully configured form locally, supply the Preview widget site key at build time. To exercise Functions locally with Wrangler installed, run `npx wrangler pages dev dist` from the repository root. Use a widget permitted for the local hostname or test through the stable preview alias.
-3. In **Workers & Pages → existing NTS Pages project → Settings**, keep the current Git integration, production branch, and custom domain. Confirm the repository root, **Build command** `npm run build`, and **Build output directory** `dist`. Set the Preview variables and bindings above. Confirm the branch is covered by Preview branch deployments and use Access if the preview should be private.
-4. Commit reviewed files, then run `git push -u origin commercial-launch` and open a pull request against the existing production branch. Check the preview deployment and verify the quote response, real Turnstile verification, Resend acceptance and inbox receipt, and expected error cases. Check the header on the quote page includes the Turnstile CSP allowlist. Confirm the sitemap, canonical metadata, mobile layout, keyboard navigation, demo workflows, and analytics events.
-5. Obtain explicit production approval. Set Production variables and bindings with the production widget, verified sender, and intended recipient. Merge to the existing configured production branch. Watch the Pages build until it succeeds, then run the same smoke checks on `https://nemunasts.com`. For Search Console, verify the URL-prefix property and submit `https://nemunasts.com/sitemap-index.xml`. If the project uses existing Direct Upload instead of Git integration, keep that workflow and only after approval run `npx wrangler pages deploy dist --project-name <existing-pages-project> --branch <configured-production-branch>` from the repository root. The CLI includes the root `functions/` directory. [Pages preview deployments](https://developers.cloudflare.com/pages/configuration/preview-deployments/) · [Pages Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/) · [Pages headers](https://developers.cloudflare.com/pages/configuration/headers/)
-6. If the release breaks a production path, use the existing Pages deployment rollback and verify the domain and both request endpoints. Record the restored deployment and investigate provider settings, build output, or configuration before redeploying.
+1. In the Git checkout, branch from the current `origin/main`, apply the request-system changes, then run `npm ci`, `npm run check`, `npm run test:requests`, `npm run test:quotes`, and `npm run build`.
+2. In **Workers & Pages → nts-website → Settings**, keep the current repository and production branch `main`. Set **Build command** to `npm run build` and **Build output** to `dist`. Leave **Root directory** blank. Set `NODE_VERSION` to `22.22.1` or a compatible version. The request form requires no Cloudflare secret or build variable. Retain existing API credentials if legacy clients still use them.
+3. Push a review branch and open the Pages preview. Check the public form, mobile layout, and redirect. Confirm the quote page's CSP allows `https://formspree.io` for `connect-src` and `form-action`. Run the manual inbox check from an allowed hostname.
+4. After approval, merge into `main` to trigger the production deployment. Wait for **Success**, then confirm the form and old URL at `nemunasts.com`. If anything fails, roll back to the previous Pages deployment and investigate its configuration or provider response.
+
+Optional build variables are `PUBLIC_GOOGLE_SITE_VERIFICATION` and `PUBLIC_NTS_ANALYTICS=true`. For analytics, bind `NTS_ANALYTICS` to dataset `nts_commercial` in the desired Pages environment. See [Cloudflare Pages previews](https://developers.cloudflare.com/pages/configuration/preview-deployments/) and [Pages headers](https://developers.cloudflare.com/pages/configuration/headers/).
 
 ## Measurement
 
-Data points use `blob1` for event, `blob2` for page path or selected service, and `blob3`–`blob7` for UTM source, medium, campaign, content, and term. Browser events honor Global Privacy Control and Do Not Track. Attribution uses tab-session storage for campaign slugs. Use tags like `utm_source=linkedin&utm_medium=organic&utm_campaign=commercial_launch`. Keep personal data out of tag values. Conversion is written by the server only after Resend accepts a quote notification, independent of page-view tracking. It represents provider acceptance. Monitor final delivery and bounce events in Resend. Browser events are directional and can be blocked or fabricated by a client.
+Data points use `blob1` for event, `blob2` for page path or selected service, and `blob3`–`blob7` for UTM source, medium, campaign, content, and term. Browser events honor Global Privacy Control and Do Not Track. Attribution uses tab-session storage for campaign slugs. Use tags like `utm_source=linkedin&utm_medium=organic&utm_campaign=commercial_launch`. Keep personal data out of tag values. The browser logs a quote conversion after receiving a successful Formspree response. It sends only the selected service and campaign dimensions. Legacy API submissions still record acceptance from the server. Browser events are directional and can be blocked or fabricated by a client.
 
 Query through the Cloudflare Analytics Engine SQL API with a read-scoped token stored outside the website. Use a reporting query such as:
 
@@ -42,8 +35,6 @@ GROUP BY blob1, blob2, blob3, blob5
 ORDER BY events DESC
 ```
 
-## Maintenance and recurring cost
+## Maintenance
 
-Check deployments, provider quotas, bounce reports, and mailbox access regularly. Restrict lead access, avoid recording request bodies in logs, and confirm the operational retention schedule with the owner. Review package pricing and each vendor’s limits before campaigns. Run the pre-release checks again when updating dependencies, configuration, or DNS. If delivery is disrupted, remove the public Turnstile site key and rebuild to present the contact fallback while restoring the service.
-
-Estimated incremental infrastructure is **$0/month within free-tier allowances**, excluding the existing domain and mailbox, optional paid plan upgrades, and telephony. Cloudflare Pages static requests are free while Pages Functions share the Workers Free quota of 100,000 requests per day. Turnstile has a free plan. Resend Free allows 100 transactional emails per day and 3,000 per month. Analytics Engine documents a Workers Free allowance of 100,000 data points and 10,000 read queries per day. Live voice, booking, and telephony costs depend on selected providers and usage. [Pages pricing](https://developers.cloudflare.com/pages/functions/pricing/) · [Turnstile plans](https://developers.cloudflare.com/turnstile/plans/) · [Resend limits](https://resend.com/docs/knowledge-base/account-quotas-and-limits) · [Analytics Engine pricing](https://developers.cloudflare.com/analytics/analytics-engine/pricing/)
+Monitor Formspree submission quotas, spam, and recipient access. Keep customer details out of analytics and application logs. Recheck the form, dashboard entry, designated inbox, and Reply-To after provider, DNS, delivery-rule, or deployment changes.

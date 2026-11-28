@@ -3,8 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import ContactDetails from "../components/ContactDetails.astro";
 import { websitePlans } from "../services.js";
-import { assistantTasks, budgets, coverages, serviceOptions, zipPattern } from "../quote.js";
-const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+import { assistantTasks, budgets, coverages, serviceOptions, timelines, zipPattern } from "../quote.js";
 ---
 <Layout title="Request a Quote" description="Request a free consultation with Nemunas for website development, AI receptionists, IT, business automation, or creative services.">
   <PageHeader eyebrow="FREE CONSULTATION" title="Request a Quote" description="Tell us what you’re working on. We’ll discuss your goals, scope, and next steps." />
@@ -14,7 +13,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
       <p>A consultation is free. We’ll confirm pricing and availability once we understand the work.</p>
       <ContactDetails />
     </aside>
-    <form class="panel quote-form" id="quote-form" action="/api/request-quote" method="post">
+    <form class="panel quote-form" id="quote-form" action="https://formspree.io/f/mzerqarn" method="post">
       <p>Complete the required fields and choose the options that fit your project. Please keep passwords, payment details, and other sensitive information out of your description.</p>
       <label for="name">Full name<input id="name" name="name" autocomplete="name" required maxlength="120" /></label>
       <label for="business">Business name<input id="business" name="business" autocomplete="organization" required maxlength="160" /></label>
@@ -56,20 +55,19 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
         <option value="">Choose a budget range</option>
         {budgets.map(budget => <option>{budget}</option>)}
       </select></label>
-      <label for="date">Desired completion date (optional)<input id="date" name="date" type="date" min="1900-01-01" /></label>
-      <label for="description">Project description<textarea id="description" name="description" rows="5" required minlength="10" maxlength="5000"></textarea></label>
+      <label for="timeline">Project timeline<select id="timeline" name="timeline" required>
+        <option value="">Choose a timeline</option>
+        {timelines.map(timeline => <option>{timeline}</option>)}
+      </select></label>
+      <label for="message">Project description<textarea id="message" name="message" rows="5" required minlength="10" maxlength="5000"></textarea></label>
       <div class="privacy-choice"><input type="checkbox" name="privacy" id="privacy" value="yes" required />
-        <label for="privacy"><span>I have read the <a href="/privacy-policy/">Privacy Policy</a> and understand my details will be used to respond to my request.</span></label>
+        <label for="privacy"><span>I have read the <a href="/privacy-policy/">Privacy Policy</a> and understand that Formspree processes my request so Nemunas can respond.</span></label>
       </div>
-      <div class="form-trap" aria-hidden="true"><label>Leave blank<input name="website" tabindex="-1" autocomplete="off" /></label></div>
-      {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-action="quote" data-size="flexible"></div>}
-      <noscript><p>The spam check requires JavaScript. You can also contact us using the email or telephone number on this page.</p></noscript>
+      <div class="form-trap" aria-hidden="true"><label>Leave blank<input name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
+      <button class="button" type="submit">Send consultation request</button>
       <p id="quote-status" role="status" tabindex="-1"></p>
       <ul id="quote-errors" hidden></ul>
-      {!siteKey && <p>Online requests are currently unavailable. Please call or email us to arrange your free consultation.</p>}
-      <button class="button" type="submit" disabled={!siteKey}>Send consultation request</button>
     </form>
-    {siteKey && <script is:inline async defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>}
   </section>
 </Layout>
 <script>

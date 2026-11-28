@@ -1,8 +1,7 @@
 # Nemunas Technological Solutions — corporate website v0.1
 
 A static Astro website for Nemunas Technological Solutions, LLC.
-The Request a Solution form uses a Cloudflare Pages Function and Resend for email.
-No analytics, tracking, or remote fonts are used.
+The Request a Quote form uses the existing Formspree endpoint. Analytics are optional. The site uses local fonts.
 The site has no dependency on VEYRA or AVENOR systems.
 
 ## Requirements and local development
@@ -51,7 +50,7 @@ Official contact details are configured in `src/config.ts`: email
 `NemunasTechnologicalSolutions@gmail.com`, phone `(732) 239-3230` with telephone
 URI `tel:+17322393230`, and website `https://nemunasts.com`. The Contact page,
 footer, shared CTAs, Contact SEO description, and Organization structured data
-use that source. The request form sends all three service types to this inbox once configured; see REQUEST-SOLUTION.md. No street address has
+use that source. The request form sends to the notification recipients configured in the Formspree dashboard. No street address has
 been supplied or added. See `CONTACT-UPDATE.md` for verification.
 
 1. **Founder story:** the About page uses only supplied company facts. No founder
@@ -76,25 +75,11 @@ Geographic marketing copy has been removed; the factual base location remains on
 If the canonical domain changes, update `astro.config.mjs`, `src/config.ts`, and
 `public/robots.txt` together. Static metadata updates require a rebuild.
 
-## Cloudflare Pages deployment — only after explicit approval
+## Cloudflare Pages deployment
 
-**Nothing has been published. Do not connect the live domain or change DNS without
-explicit owner approval.** These are future deployment instructions, not a record
-of actions taken.
+Use the existing `nts-website` Cloudflare Pages project connected to `nemunastechnologicalsolutions/SITE`. Set the build command to `npm run build`, output to `dist`, and `NODE_VERSION` to `22.22.1` or a compatible release. Review and test a preview before merging to the production branch.
 
-1. Push the approved source to a repository you control.
-2. Create a Cloudflare Pages project with that repository and choose Astro.
-3. Set build command to `npm run build`, output directory to `dist`, and Node
-   version to 22.22.1 (`NODE_VERSION=22.22.1`). The request form requires runtime secrets; see REQUEST-SOLUTION.md.
-4. Review the resulting Pages preview before configuring a custom domain.
-5. Only with explicit approval, follow Cloudflare’s custom-domain setup for
-   `nemunasts.com`. Registration at GoDaddy does not require moving the registrar;
-   any requested nameserver or DNS change must be reviewed separately.
-
-The output can also be uploaded as a static Pages asset directory. The request form also requires the repository’s `functions/` directory to be deployed
-through Cloudflare Pages; uploading `dist/` alone will not provide email delivery. `public/_headers`
-provides static production security headers. Local Astro development does not
-apply these headers. The production site has only local scripts and assets.
+The public request form posts directly to Formspree and requires no Pages secrets. Deploy the root `functions/` directory for optional first-party analytics and existing API clients. Cloudflare applies headers and redirects from `public/`; Astro's local server does not apply those files as Cloudflare rules. See [deployment instructions](OPERATIONS/DEPLOYMENT.md).
 
 ## Review checklist
 
@@ -119,4 +104,4 @@ Browser tooling was kept in `/tmp`; it is not a site dependency.
 
 ## Commercial launch
 
-The commercial site adds service detail and pricing pages, a portfolio, and the Turnstile-protected consultation flow. See [deployment and provider configuration](OPERATIONS/DEPLOYMENT.md) and the [implementation report](COMMERCIAL-LAUNCH.md). The existing Request a Solution endpoint remains available. Run `npm run test:quotes` for consultation and analytics handler checks.
+The commercial site offers service detail and pricing pages, a portfolio, and a Formspree-powered consultation form. See [deployment instructions](OPERATIONS/DEPLOYMENT.md) and the [implementation report](COMMERCIAL-LAUNCH.md).

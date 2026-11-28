@@ -1,5 +1,7 @@
 # Request a Solution
 
+> Historical implementation notes. The public quote form now uses Formspree. See the [current deployment instructions](OPERATIONS/DEPLOYMENT.md).
+
 `/request-a-solution/` reuses the NTS layout, colors, panels, and contact details.
 The homepage’s primary button and Contact page link here. Required fields:
 business name, email, US ZIP/ZIP+4, service, scope, and desired timing.

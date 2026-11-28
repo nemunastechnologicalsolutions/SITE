@@ -1,5 +1,7 @@
 # Commercial Launch — Phase 01
 
+> Historical implementation notes. The public quote form now uses Formspree. See the [current deployment instructions](OPERATIONS/DEPLOYMENT.md).
+
 The commercial expansion is implemented in the existing Astro workspace. Production and preview were not deployed. Git metadata is unavailable in this workspace snapshot. The mounted `.git` directory is empty, so `git status` could not verify prior edits and no branch could be created. The release runbook includes branch creation in the real checkout.
 
 ## Delivered
