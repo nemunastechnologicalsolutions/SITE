@@ -1,0 +1,85 @@
+---
+import { concepts } from "../../concepts";
+import { company } from "../../config";
+import "../../styles/concept.css";
+export const getStaticPaths = () => concepts.map(concept => ({ params: { slug: concept.slug }, props: { concept } }));
+const { concept } = Astro.props;
+const canonical = new URL(`/portfolio/${concept.slug}/`, company.domain);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{concept.name} | NTS Concept Demonstration</title>
+    <meta name="description" content={concept.intro} />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={`${concept.name} | Concept Demonstration`} />
+    <meta property="og:description" content={concept.intro} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/social-card.png", company.domain)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-theme={concept.slug}>
+    <a class="demo-skip" href="#main">Skip to content</a>
+    <aside class="demo-banner"><span>Concept demonstration · Fictional business</span><a href="/portfolio/">Back to Nemunas portfolio</a></aside>
+    <header class="demo-shell demo-header">
+      <div class="demo-brand">{concept.name}</div>
+      <nav aria-label="Concept navigation"><a href="#services">Services</a><a href="#preview">{concept.action}</a></nav>
+    </header>
+    <main id="main">
+      <section class="demo-shell demo-hero">
+        <div>
+          <p class="demo-kicker">{concept.trade}</p>
+          <h1>{concept.headline}</h1>
+          <p>{concept.intro}</p>
+          <a class="demo-button" href="#preview">{concept.action}</a>
+        </div>
+        <div class="concept-art" aria-hidden="true"><span></span></div>
+      </section>
+      <section class="demo-shell demo-section" id="services">
+        <h2>{concept.slug === "detailing" ? "Detail packages" : "Services"}</h2>
+        <div class="demo-features">
+          {concept.features.map(([title, description]) => <article><h3>{title}</h3><p>{description}</p></article>)}
+        </div>
+      </section>
+      <section class="demo-shell demo-section demo-workflow" id="preview">
+        <div><h2>{concept.action}</h2><p>Try the sample workflow. Selections stay on this page. Estimates and appointments are illustrative.</p></div>
+        <form id="concept-form" data-concept={concept.slug}>
+          <label>{concept.choice}<select name="choice" required>{concept.options.map(option => <option>{option}</option>)}</select></label>
+          <label>{concept.extra}<select name="extra" required>{concept.extras.map(option => <option>{option}</option>)}</select></label>
+          <button class="demo-button" type="submit">Show preview</button>
+          <p role="status" id="concept-result"></p>
+        </form>
+      </section>
+    </main>
+    <footer class="demo-shell demo-footer"><a href="/request-a-quote/?service=website-development">Discuss a website for your business with Nemunas</a></footer>
+  </body>
+</html>
+<script>
+  const form = document.querySelector<HTMLFormElement>("#concept-form")!;
+  const result = document.querySelector<HTMLElement>("#concept-result")!;
+  const packages = new Map([["Exterior care", 89], ["Interior reset", 129], ["Complete detail", 199]]);
+  const appointment = new Map([["Classic cut", "35 minutes · $35"], ["Beard trim", "20 minutes · $20"], ["Cut & beard", "50 minutes · $50"]]);
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const fields = new FormData(form);
+    const choice = String(fields.get("choice"));
+    const extra = String(fields.get("extra"));
+    switch (form.dataset.concept) {
+      case "detailing": {
+        const price = packages.get(choice) ?? 0;
+        result.textContent = `${choice} for a ${extra}. Example starting price $${price + (extra === "SUV / pickup" ? 30 : 0)}. Final pricing would depend on condition.`;
+        break;
+      }
+      case "barber":
+        result.textContent = `${choice} · ${extra} · ${appointment.get(choice)}. This sample time is unreserved.`;
+        break;
+      default:
+        result.textContent = `Sample brief: ${choice}. Project stage: ${extra}. An estimate would start with an inspection and material review.`;
+    }
+  });
+  form.addEventListener("change", () => { result.textContent = ""; });
+</script>

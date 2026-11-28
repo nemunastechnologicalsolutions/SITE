@@ -1,0 +1,19 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import ContactDetails from "../components/ContactDetails.astro";
+---
+<Layout title="Privacy Policy" description="How Nemunas Technological Solutions handles website, consultation, and contact information.">
+  <PageHeader eyebrow="NEMUNAS TECHNOLOGICAL SOLUTIONS, LLC" title="Privacy Policy" description="How we handle information when you visit this site or contact us." />
+  <section class="container prose commercial-detail">
+    <h2>Information you share</h2>
+    <p>When you request a consultation or contact us, we use your contact details, business information, and project requirements to respond, arrange a consultation, and prepare a quote. Please avoid including passwords, payment details, or sensitive personal information.</p>
+    <h2>Hosting, security, and delivery</h2>
+    <p>Cloudflare hosts the site and processes request and security information. Its Turnstile service verifies consultation submissions. Resend processes consultation notifications for delivery to our business inbox. Access to submitted information is limited to people and providers who need it for the inquiry or related work.</p>
+    <h2>Site measurement</h2>
+    <p>When enabled, our site measurement records page paths, service link clicks, accepted consultation requests, and campaign tags. Campaign tags may be held in browser session storage to connect activity during a visit. We keep form contents out of analytics and respect the browser’s Global Privacy Control and Do Not Track signals for browser measurement.</p>
+    <h2>Retention and requests</h2>
+    <p>We retain inquiry and project information as needed to respond, perform agreed work, manage business records, and meet applicable obligations. Contact us with questions or requests concerning your information.</p>
+    <ContactDetails />
+  </section>
+</Layout>

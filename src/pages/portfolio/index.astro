@@ -1,0 +1,16 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import PortfolioCards from "../../components/PortfolioCards.astro";
+import ContactCTA from "../../components/ContactCTA.astro";
+---
+<Layout title="Portfolio & Demonstrations" description="Explore fictional business website concepts for construction, automotive detailing, and barbering, plus a simulated AI receptionist.">
+  <PageHeader eyebrow="PORTFOLIO" title="See the work in practice." description="Explore three fictional businesses and try the customer workflows in each concept." />
+  <section class="container" aria-label="Business website concepts"><PortfolioCards /></section>
+  <section class="container section-space">
+    <h2>Try an AI receptionist.</h2>
+    <p>Walk through common questions, scheduling, and human escalation using a text simulation.</p>
+    <a class="text-link" href="/portfolio/receptionist/">Open the receptionist simulation ↗</a>
+  </section>
+  <ContactCTA />
+</Layout>

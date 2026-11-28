@@ -1,0 +1,72 @@
+---
+import CorporateLogo from "./CorporateLogo.astro";
+const links = [
+  ["/", "Home"],
+  ["/about/", "About"],
+  ["/ventures/", "Ventures"],
+  ["/services/", "Services"],
+  ["/portfolio/", "Portfolio"],
+  ["/contact/", "Contact"],
+  ["/request-a-quote/", "Request a Quote"],
+];
+---
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="/" aria-label="NTS home">
+      <CorporateLogo placement="header" />
+    </a>
+    <button
+      class="menu-toggle"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+    >
+      Menu <span aria-hidden="true">+</span>
+    </button>
+    <nav id="primary-nav" aria-label="Main navigation">
+      {links.map(([href, label]) => (
+        <a
+          href={href}
+          aria-current={Astro.url.pathname === href ? "page" : undefined}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const nav = document.querySelector("#primary-nav");
+  function closeMenu() {
+    toggle?.setAttribute("aria-expanded", "false");
+    nav?.classList.remove("is-open");
+  }
+  toggle?.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(open));
+    nav?.classList.toggle("is-open", open);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      toggle?.getAttribute("aria-expanded") === "true"
+    ) {
+      closeMenu();
+      toggle?.focus();
+    }
+  });
+  // Reset disclosure state when switching between mobile and desktop navigation.
+  window.matchMedia("(max-width: 760px)").addEventListener("change", closeMenu);
+  document.addEventListener("click", (event) => {
+    if (
+      event.target instanceof Element &&
+      !event.target.closest(".site-header")
+    ) {
+      closeMenu();
+    }
+  });
+  nav
+    ?.querySelectorAll("a")
+    .forEach((link) => link.addEventListener("click", closeMenu));
+</script>

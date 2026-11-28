@@ -1,0 +1,21 @@
+---
+import type { ventures } from "../config";
+interface Props {
+  venture: (typeof ventures)[number];
+  detail?: boolean;
+}
+const { venture, detail = false } = Astro.props;
+---
+
+<div class:list={["venture-logo", { "venture-logo--detail": detail }]}>
+  <img
+    src={venture.logo}
+    srcset={venture.logoSet}
+    sizes={detail ? "240px" : "196px"}
+    width="512"
+    height={venture.name === "AVENOR" ? "509" : "512"}
+    alt={`${venture.name} official logo`}
+    loading="lazy"
+    decoding="async"
+  />
+</div>

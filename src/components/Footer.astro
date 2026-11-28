@@ -1,0 +1,39 @@
+---
+import { company } from "../config";
+import CorporateLogo from "./CorporateLogo.astro";
+import ContactDetails from "./ContactDetails.astro";
+---
+
+<footer class="site-footer container">
+  <div class="footer-main">
+    <div>
+      <a href="/" class="footer-brand" aria-label="NTS home">
+        <CorporateLogo placement="footer" />
+      </a>
+      <p>Engineering the Future.</p>
+      <ContactDetails />
+    </div>
+    <p class="footer-location">
+      Technology. Creativity.
+      <br />
+      Built with a forward perspective.
+    </p>
+    <nav aria-label="Footer navigation">
+      <a href="/about/">Company</a>
+      <a href="/ventures/">Ventures</a>
+      <a href="/services/">Services</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms-of-service/">Terms of Service</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>
+      © {new Date().getFullYear()} {company.legalName}
+    </span>
+    <span>
+      nemunasts.com <span class="tiny-dot" aria-hidden="true"></span>
+    </span>
+  </div>
+</footer>

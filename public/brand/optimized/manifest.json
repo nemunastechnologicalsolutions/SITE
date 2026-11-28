@@ -1,0 +1,135 @@
+{
+  "nts-horizontal": {
+    "original": "NTS_Horizontal_Logo_White_Background.png",
+    "crop": {
+      "left": 0,
+      "top": 0,
+      "width": 655,
+      "height": 163
+    },
+    "variants": [
+      {
+        "src": "/brand/optimized/nts-horizontal-328.webp",
+        "width": 328,
+        "height": 82,
+        "bytes": 20018
+      },
+      {
+        "src": "/brand/optimized/nts-horizontal-655.webp",
+        "width": 655,
+        "height": 163,
+        "bytes": 56486
+      }
+    ]
+  },
+  "nts-emblem": {
+    "original": "NTS_N_Transparent.png",
+    "crop": {
+      "left": 0,
+      "top": 0,
+      "width": 337,
+      "height": 265
+    },
+    "variants": [
+      {
+        "src": "/brand/optimized/nts-emblem-128.webp",
+        "width": 128,
+        "height": 101,
+        "bytes": 12966
+      },
+      {
+        "src": "/brand/optimized/nts-emblem-256.webp",
+        "width": 256,
+        "height": 201,
+        "bytes": 42486
+      }
+    ]
+  },
+  "avenor": {
+    "original": "avenor-logo.png",
+    "crop": {
+      "left": 0,
+      "top": 7,
+      "width": 1254,
+      "height": 1247
+    },
+    "variants": [
+      {
+        "src": "/brand/optimized/avenor-256.webp",
+        "width": 256,
+        "height": 255,
+        "bytes": 46356
+      },
+      {
+        "src": "/brand/optimized/avenor-512.webp",
+        "width": 512,
+        "height": 509,
+        "bytes": 144436
+      },
+      {
+        "src": "/brand/optimized/avenor-1024.webp",
+        "width": 1024,
+        "height": 1018,
+        "bytes": 504850
+      }
+    ]
+  },
+  "veyra": {
+    "original": "veyra-logo.png",
+    "crop": {
+      "left": 0,
+      "top": 0,
+      "width": 1254,
+      "height": 1254
+    },
+    "variants": [
+      {
+        "src": "/brand/optimized/veyra-256.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 54304
+      },
+      {
+        "src": "/brand/optimized/veyra-512.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 171016
+      },
+      {
+        "src": "/brand/optimized/veyra-1024.webp",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 598240
+      }
+    ]
+  },
+  "wearesane": {
+    "original": "wearesane-logo.png",
+    "crop": {
+      "left": 0,
+      "top": 0,
+      "width": 1254,
+      "height": 1254
+    },
+    "variants": [
+      {
+        "src": "/brand/optimized/wearesane-256.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 55170
+      },
+      {
+        "src": "/brand/optimized/wearesane-512.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 202446
+      },
+      {
+        "src": "/brand/optimized/wearesane-1024.webp",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 807066
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "nts-corporate-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/astro.mjs dev --host 0.0.0.0",
+    "build": "node scripts/astro.mjs build",
+    "preview": "node scripts/astro.mjs preview --host 0.0.0.0",
+    "check": "node scripts/astro.mjs check",
+    "test:requests": "node scripts/test-requests.mjs",
+    "preview:requests": "node scripts/requests-local.mjs",
+    "test:quotes": "node scripts/test-quotes.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.0.0",
+    "astro": "^7.4.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=22.22.0"
+  }
+}

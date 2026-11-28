@@ -1,0 +1,33 @@
+---
+import { company } from "../config";
+interface Props {
+  prominent?: boolean;
+  showWebsite?: boolean;
+}
+const { prominent = false, showWebsite = false } = Astro.props;
+---
+
+<dl
+  class:list={["contact-details", { "contact-details--prominent": prominent }]}
+>
+  <div>
+    <dt>Email</dt>
+    <dd>
+      <a href={`mailto:${company.email}`}>{company.email}</a>
+    </dd>
+  </div>
+  <div>
+    <dt>Phone</dt>
+    <dd>
+      <a href={`tel:${company.phoneE164}`}>{company.phone}</a>
+    </dd>
+  </div>
+  {showWebsite && (
+    <div>
+      <dt>Website</dt>
+      <dd>
+        <a href={company.domain}>nemunasts.com</a>
+      </dd>
+    </div>
+  )}
+</dl>

@@ -1,0 +1,99 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+import { company } from "../config";
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  serviceName?: string;
+}
+const { title, description, noindex = false, serviceName } = Astro.props;
+const isNotFound = /^\/404(?:\.html|\/)?$/.test(Astro.url.pathname);
+const canonical = new URL(isNotFound ? "/404.html" : Astro.url.pathname.replace(/\/?$/, "/"), company.domain);
+const organizationId = `${company.domain}/#organization`;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": organizationId,
+      name: company.name,
+      legalName: company.legalName,
+      url: company.domain,
+      logo: new URL(company.logo, company.domain).href,
+      email: company.email,
+      telephone: company.phoneE164,
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "inquiries",
+        email: company.email,
+        telephone: company.phoneE164,
+      },
+    },
+    {
+      "@type": Astro.url.pathname === "/contact/" ? "ContactPage" : "WebPage",
+      "@id": canonical.href,
+      url: canonical.href,
+      name: `${title} | NTS`,
+      description,
+      about: { "@id": organizationId },
+    },
+    ...(serviceName ? [{
+      "@type": "Service", name: serviceName, description, url: canonical.href,
+      provider: { "@id": organizationId }, areaServed: "Louisiana",
+    }] : []),
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en" data-analytics={!noindex && import.meta.env.PUBLIC_NTS_ANALYTICS === "true" ? "true" : undefined}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION} />}
+    <meta name="theme-color" content="#0B1018" />
+    <title>{title} | NTS</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {!isNotFound && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={company.name} />
+    <meta property="og:title" content={`${title} | NTS`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta
+      property="og:image"
+      content={new URL("/social-card.png", company.domain)}
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Nemunas Technological Solutions — Engineering the Future."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    {!noindex && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")}
+      />
+    )}
+  </head>
+  <body>
+    <a href="#main" class="skip-link">
+      Skip to content
+    </a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>import "../scripts/telemetry";</script>
+  </body>
+</html>

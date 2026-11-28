@@ -1,0 +1,50 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import Button from "../../components/Button.astro";
+---
+<Layout title="AI Receptionist Simulation" description="Try a scripted, text-only AI receptionist demonstration for a fictional business." noindex>
+  <PageHeader eyebrow="TEXT SIMULATION" title="AI receptionist demo" description="Try a scripted conversation for a fictional barber studio. This text demo places no calls, reserves no appointments, and sends no messages." />
+  <section class="container prose commercial-detail" aria-label="Simulated receptionist conversation">
+    <div class="panel commercial-card">
+      <h2>Third Chair reception</h2>
+      <p>Receptionist: Welcome to Third Chair. How can I help?</p>
+      <form id="reception-demo" class="quote-form">
+        <label>What would you like to do?
+          <select name="intent" required>
+            <option value="">Choose a sample request</option>
+            <option value="hours">Ask about hours</option>
+            <option value="booking">Ask for a haircut appointment</option>
+            <option value="person">Ask to speak with a person</option>
+          </select>
+        </label>
+        <button type="submit" class="button">Send sample request</button>
+      </form>
+      <div role="log" aria-label="Conversation transcript" aria-live="polite" id="transcript"></div>
+    </div>
+    <div class="button-row">
+      <Button href="/services/ai-receptionists/">Explore AI receptionist services</Button>
+      <a class="text-link" href="/portfolio/">Return to the portfolio</a>
+    </div>
+  </section>
+</Layout>
+<script>
+  const form = document.querySelector<HTMLFormElement>("#reception-demo")!;
+  const select = form.querySelector("select")!;
+  const transcript = document.querySelector("#transcript")!;
+  const replies = new Map([
+    ["hours", "Our sample hours are Tuesday through Saturday, 10 a.m. to 6 p.m."],
+    ["booking", "The example calendar shows Thursday at 2:30 p.m. for a 35-minute classic cut. A live integration would confirm availability and ask for your permission to book."],
+    ["person", "A live setup could transfer your call during business hours or take a message for the team."],
+  ]);
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const response = replies.get(select.value);
+    if (!response) return;
+    const question = document.createElement("p");
+    question.textContent = `Caller: ${select.selectedOptions[0].text}`;
+    const answer = document.createElement("p");
+    answer.textContent = `Receptionist: ${response}`;
+    transcript.append(question, answer);
+  });
+</script>

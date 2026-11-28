@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nemunasts.com/sitemap-index.xml

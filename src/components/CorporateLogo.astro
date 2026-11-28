@@ -1,0 +1,22 @@
+---
+import { company } from "../config";
+interface Props {
+  placement: "header" | "footer";
+}
+const { placement } = Astro.props;
+---
+
+<picture class:list={["corporate-logo", `corporate-logo--${placement}`]}>
+  <img
+    class="official-logo"
+    src={company.logo}
+    srcset="/brand/optimized/nts-emblem-128.webp 128w, /brand/optimized/nts-emblem-256.webp 256w"
+    sizes="56px"
+    width="337"
+    height="265"
+    alt="Nemunas Technological Solutions — official NTS logo"
+    decoding="async"
+    loading={placement === "header" ? "eager" : "lazy"}
+    fetchpriority={placement === "header" ? "high" : "auto"}
+  />
+</picture>

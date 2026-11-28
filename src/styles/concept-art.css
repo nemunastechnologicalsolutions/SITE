@@ -1,0 +1,38 @@
+/* Original CSS illustrations shared by the portfolio previews and concept sites. */
+.concept-art {
+  position: relative; min-height: 9rem; overflow: hidden;
+  isolation: isolate; background: var(--art-bg);
+}
+[data-theme="construction"] { --art-bg: #d7cba8; --art-ink: #40503c; }
+[data-theme="detailing"] { --art-bg: #22324b; --art-ink: #99dfec; }
+[data-theme="barber"] { --art-bg: #964834; --art-ink: #ffdda3; }
+.concept-art::before, .concept-art::after, .concept-art span {
+  content: ""; position: absolute; display: block;
+}
+[data-theme="construction"] .concept-art::before {
+  inset: 17% 16% 18%; background: var(--art-ink);
+  clip-path: polygon(0 44%, 51% 0, 100% 44%, 93% 44%, 93% 100%, 7% 100%, 7% 44%);
+}
+[data-theme="construction"] .concept-art::after {
+  inset: 41% 22% 18%; background: repeating-linear-gradient(0deg, #a49d79 0 3%, #ccbd96 3% 8%);
+  clip-path: polygon(0 24%, 51% 0, 100% 24%, 100% 100%, 60% 100%, 60% 54%, 40% 54%, 40% 100%, 0 100%);
+}
+[data-theme="detailing"] .concept-art::before {
+  inset: 28% 10% 24%; background: var(--art-ink);
+  clip-path: polygon(0 54%, 19% 42%, 34% 12%, 70% 12%, 86% 40%, 100% 58%, 100% 86%, 0 86%, 0 79%, 100% 79%, 98% 59%, 83% 47%, 67% 20%, 36% 20%, 21% 48%, 5% 58%, 5% 76%, 0 76%);
+}
+[data-theme="detailing"] .concept-art::after {
+  bottom: 21%; left: 21%; width: 12%; aspect-ratio: 1; border: .16rem solid var(--art-ink);
+  background: var(--art-bg); border-radius: 50%;
+}
+[data-theme="detailing"] .concept-art span {
+  bottom: 21%; right: 21%; width: 12%; aspect-ratio: 1; border: .16rem solid var(--art-ink);
+  background: var(--art-bg); border-radius: 50%;
+}
+[data-theme="barber"] .concept-art::before {
+  inset: 14% 41%; border: .18rem solid var(--art-ink); border-radius: 99px;
+  background: repeating-linear-gradient(148deg, var(--art-ink) 0 11%, #733323 11% 22%, #f4ead9 22% 33%, #343345 33% 44%);
+}
+[data-theme="barber"] .concept-art::after {
+  inset: 20% 20%; border: .1rem solid var(--art-ink); border-radius: 50%; opacity: .65;
+}

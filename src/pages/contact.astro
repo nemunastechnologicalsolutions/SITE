@@ -1,0 +1,58 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { company } from "../config";
+import ContactDetails from "../components/ContactDetails.astro";
+---
+
+<Layout
+  title="Contact"
+  description={`Contact Nemunas Technological Solutions at ${company.email} or ${company.phone} about services and ventures.`}
+>
+  <PageHeader
+    eyebrow="04 / CONTACT"
+    title="Let’s start with an idea."
+    description="A project in mind? An interest in what we’re building? The right conversation begins with a little context."
+  />
+  <section class="container contact-grid">
+    <div class="panel contact-panel">
+      <p class="eyebrow">CONNECT WITH NTS</p>
+      <h2>
+        Nemunas
+        <br />
+        Technological Solutions
+      </h2>
+      <ContactDetails prominent showWebsite />
+    </div>
+    <div class="contact-guidance">
+      <p class="eyebrow">A GOOD PLACE TO START</p>
+      <h2>
+        Tell us what
+        <br />
+        you have in mind.
+      </h2>
+      <p>
+        Email or call us about your project. These details will help us
+        understand your inquiry.
+      </p>
+      <ul class="inquiry-list">
+        <li>
+          <span>01</span>Your name and organization
+        </li>
+        <li>
+          <span>02</span>The project, service, or venture
+        </li>
+        <li>
+          <span>03</span>Your goals and requirements
+        </li>
+        <li>
+          <span>04</span>Your preferred timeline
+        </li>
+      </ul>
+      <a class="text-link" href="/request-a-quote/">Request a free consultation ↗</a>
+      <p class="small muted">
+        Project scope and availability are confirmed individually.
+      </p>
+    </div>
+  </section>
+</Layout>

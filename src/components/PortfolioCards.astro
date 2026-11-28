@@ -1,0 +1,13 @@
+---
+import { concepts } from "../concepts";
+---
+<div class="commercial-grid">
+  {concepts.map(concept => (
+    <article class="panel commercial-card concept-preview" data-theme={concept.slug}>
+      <div class="concept-art" aria-hidden="true"><span></span></div>
+      <p class="mono">{concept.trade}</p>
+      <h3><a href={`/portfolio/${concept.slug}/`}>{concept.name}</a></h3>
+      <p>Concept demonstration</p>
+    </article>
+  ))}
+</div>

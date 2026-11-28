@@ -1,0 +1,12 @@
+---
+import { services } from "../services.js";
+---
+<div class="commercial-grid">
+  {services.map(({ slug, name, price, summary }) => (
+    <article class="panel commercial-card">
+      <p class="mono">{price}</p>
+      <h3><a href={`/services/${slug}/`}>{name}</a></h3>
+      <p>{summary}</p>
+    </article>
+  ))}
+</div>

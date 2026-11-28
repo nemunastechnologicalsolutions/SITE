@@ -1,0 +1,97 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import ContactCTA from "../components/ContactCTA.astro";
+import { company } from "../config";
+---
+
+<Layout
+  title="About"
+  description="Meet Nemunas Technological Solutions, an early-stage technology company based in Louisiana bringing together technology, engineering ambition, and creative media."
+>
+  <PageHeader
+    eyebrow="01 / ABOUT NTS"
+    title="Built on curiosity. Guided by purpose."
+    description="An independent company with a forward perspective on technology, creativity, and the work that connects them."
+  />
+  <section class="container story-grid section-space">
+    <div>
+      <p class="eyebrow">OUR FOUNDATION</p>
+      <img
+        class="about-brand"
+        src={company.emblem}
+        width="337"
+        height="265"
+        alt="NTS official emblem"
+        loading="lazy"
+        decoding="async"
+      />
+      <h2>
+        Room to explore.
+        <br />
+        Discipline to build.
+      </h2>
+    </div>
+    <div class="prose">
+      <p>
+        Nemunas Technological Solutions, LLC is an early-stage technology
+        company based in Louisiana. NTS brings several areas of work under one
+        company: emerging hardware, software, creative media, and practical
+        digital services.
+      </p>
+      <p>
+        The company’s story is still taking shape. AVENOR is in development,
+        VEYRA is an early software prototype, and WEARESANE represents its
+        creative media direction. Each has a distinct focus, connected by the
+        ambition to turn considered ideas into useful work.
+      </p>
+      <p>
+        We help Louisiana small businesses build websites, improve how they handle customer calls, and connect the tools they use every day. <a class="text-link" href="/services/">Explore our technology services</a>.
+      </p>
+    </div>
+  </section>
+  <section class="container principle-grid">
+    <article class="panel">
+      <p class="eyebrow">OUR MISSION</p>
+      <h2>Make ideas useful.</h2>
+      <p>
+        Bring technology and creativity together through considered development,
+        practical digital work, and clear communication.
+      </p>
+    </article>
+    <article class="panel">
+      <p class="eyebrow">OUR VISION</p>
+      <h2>Build with perspective.</h2>
+      <p>
+        Grow a connected company where hardware, software, and creative media
+        can develop into meaningful products and experiences.
+      </p>
+    </article>
+  </section>
+  <section class="container section-space">
+    <p class="eyebrow">HOW WE APPROACH THE WORK</p>
+    <div class="values-grid">
+      <article>
+        <span class="mono">01 / INTENTION</span>
+        <h3>Start with a purpose.</h3>
+        <p>Understand the idea and its context before choosing a direction.</p>
+      </article>
+      <article>
+        <span class="mono">02 / CLARITY</span>
+        <h3>Be clear about progress.</h3>
+        <p>
+          Distinguish a concept from a prototype, and a prototype from an
+          available product.
+        </p>
+      </article>
+      <article>
+        <span class="mono">03 / CRAFT</span>
+        <h3>Care about the details.</h3>
+        <p>
+          Give equal attention to how something works and how it is experienced.
+        </p>
+      </article>
+    </div>
+  </section>
+  <ContactCTA />
+</Layout>

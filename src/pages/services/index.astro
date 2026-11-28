@@ -1,0 +1,14 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import ServiceCards from "../../components/ServiceCards.astro";
+import ContactCTA from "../../components/ContactCTA.astro";
+---
+<Layout title="Small-Business Technology Services" description="Explore Louisiana website development, AI receptionists, small-business IT, business automation, and creative services from Nemunas.">
+  <PageHeader eyebrow="SERVICES" title="Technology for your business." description="Build a better website, improve how customers reach you, or make everyday work easier for your team." />
+  <section class="container" aria-labelledby="services-heading">
+    <h2 id="services-heading" class="sr-only">Explore our services</h2>
+    <ServiceCards />
+  </section>
+  <ContactCTA />
+</Layout>

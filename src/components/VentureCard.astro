@@ -1,0 +1,28 @@
+---
+import VentureLogo from "./VentureLogo.astro";
+import type { ventures } from "../config";
+interface Props {
+  venture: (typeof ventures)[number];
+  index: number;
+}
+const { venture, index } = Astro.props;
+---
+
+<a
+  class:list={["venture-card", venture.tone]}
+  href={`/ventures/#${venture.name.toLowerCase()}`}
+>
+  <div class="card-top">
+    <span class="mono">
+      0{index + 1} / {venture.category}
+    </span>
+    <span aria-hidden="true">↗</span>
+  </div>
+  <VentureLogo venture={venture} />
+  <h3>{venture.name}</h3>
+  <p>{venture.description}</p>
+  <span class="status">
+    <i></i>
+    {venture.status}
+  </span>
+</a>
