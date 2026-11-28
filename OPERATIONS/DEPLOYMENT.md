@@ -7,7 +7,7 @@ Use the existing Cloudflare Pages project for nemunasts.com. Astro generates sta
 | Name | Location | Value |
 | --- | --- | --- |
 | `NODE_VERSION` | Pages build | Node 22.22.1, or a compatible version meeting `package.json` |
-| `PUBLIC_TURNSTILE_SITE_KEY` | Pages build | Public key for the managed Turnstile widget. Blank displays email and phone fallback. |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Pages build | Public key for the managed Turnstile widget. Blank leaves the form visible with submission disabled and directs visitors to email or phone. |
 | `TURNSTILE_SECRET_KEY` | Pages encrypted runtime secret | Secret for the same widget. Server verifies action `quote` and the request hostname. |
 | `RESEND_API_KEY` | Pages encrypted runtime secret | Sending-only Resend key scoped to the verified sender domain where available |
 | `REQUEST_FROM_EMAIL` | Pages runtime variable | Approved sender on the verified Resend domain, e.g. `Nemunas <requests@notify.nemunasts.com>` |

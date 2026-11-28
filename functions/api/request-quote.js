@@ -1,5 +1,5 @@
 import { ntsEmail } from '../../src/contact.js';
-import { budgets, fieldLabels, planOptions, serviceOptions } from '../../src/quote.js';
+import { assistantTasks, budgets, coverages, fieldLabels, planOptions, serviceOptions, validZip } from '../../src/quote.js';
 import { readFields, sendNotification } from '../_shared/forms.js';
 import { track } from '../_shared/analytics.js';
 
@@ -32,6 +32,11 @@ export async function handleQuote(request, env, send = fetch) {
   const email = read('email');
   const phone = read('phone');
   const service = serviceOptions.find(([slug]) => slug === read('service'));
+  const plan = read('plan');
+  const zip = read('zip');
+  const coverage = read('coverage');
+  const tasks = [...new Set(data.getAll('tasks'))];
+  const other = read('other');
   const budget = read('budget');
   const date = read('date');
   const description = read('description');
@@ -44,6 +49,11 @@ export async function handleQuote(request, env, send = fetch) {
     email: email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),
     phone: phone.length <= 32 && /^\+?[\d(). -]+$/.test(phone) && digits.length >= 7 && digits.length <= 15,
     service: Boolean(service),
+    plan: service?.[0] !== 'website-development' || !plan || planOptions.includes(plan),
+    zip: service?.[0] !== 'it-solutions' || !zip || validZip.test(zip),
+    coverage: service?.[0] !== 'ai-receptionists' || coverages.includes(coverage),
+    tasks: service?.[0] !== 'ai-receptionists' || (tasks.length > 0 && tasks.every(task => assistantTasks.includes(task))),
+    other: service?.[0] !== 'other' || (other.length > 0 && other.length <= 200),
     budget: budgets.includes(budget),
     date: !date || (Number.isFinite(timestamp) && new Date(timestamp).toISOString().slice(0, 10) === date && date >= '1900-01-01'),
     description: description.length >= 10 && description.length <= 5000,
@@ -71,13 +81,17 @@ export async function handleQuote(request, env, send = fetch) {
     return reply(503, 'The spam check is temporarily unavailable. Please try again shortly.');
   }
 
-  const plan = read('plan');
   const details = [
     `Full name: ${name}`, `Business: ${business}`, `Email: ${email}`, `Telephone: ${phone}`,
     `Service: ${service[1]}`, `Estimated budget: ${budget}`, `Desired completion date: ${date || 'Flexible'}`,
     'Privacy acknowledgment: Yes',
   ];
   if (service[0] === 'website-development' && planOptions.includes(plan)) details.push(`Package interest: ${plan}`);
+  if (service[0] === 'it-solutions' && zip) details.push(`Installation ZIP code: ${zip}`);
+  if (service[0] === 'ai-receptionists') {
+    details.push(`Call coverage: ${coverage}`, `Receptionist tasks: ${tasks.join(', ')}`);
+  }
+  if (service[0] === 'other') details.push(`Other service or need: ${other}`);
   details.push(`Project description: ${description}`);
   try {
     await sendNotification(env, {

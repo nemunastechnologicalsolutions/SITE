@@ -1319,3 +1319,17 @@ p {
 .commercial-detail h2, .commercial-detail p { margin-block-end: .75rem; }
 .commercial-detail > ul { padding-inline-start: 1.4em; }
 .commercial-detail li + li { margin-block-start: .35rem; }
+
+.quote-form fieldset {
+  min-inline-size: 0;
+  border: 1px solid var(--line);
+  padding: 1rem;
+}
+.quote-form fieldset legend { padding-inline: .25rem; }
+.quote-form .assistant-tasks {
+  margin-block-start: 1rem;
+  padding: 0;
+  border: 0;
+}
+.quote-form .assistant-tasks legend { padding: 0; }
+.quote-form .assistant-tasks label { margin-block-start: .6rem; }

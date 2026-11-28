@@ -2,7 +2,8 @@
 import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import ContactDetails from "../components/ContactDetails.astro";
-import { budgets, serviceOptions } from "../quote.js";
+import { websitePlans } from "../services.js";
+import { assistantTasks, budgets, coverages, serviceOptions, zipPattern } from "../quote.js";
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 <Layout title="Request a Quote" description="Request a free consultation with Nemunas for website development, AI receptionists, IT, business automation, or creative services.">
@@ -13,8 +14,8 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
       <p>A consultation is free. We’ll confirm pricing and availability once we understand the work.</p>
       <ContactDetails />
     </aside>
-    {siteKey ? <form class="panel quote-form" id="quote-form" action="/api/request-quote" method="post">
-      <p>All fields are required except the completion date. Please keep passwords, payment details, and other sensitive information out of your description.</p>
+    <form class="panel quote-form" id="quote-form" action="/api/request-quote" method="post">
+      <p>Complete the required fields and choose the options that fit your project. Please keep passwords, payment details, and other sensitive information out of your description.</p>
       <label for="name">Full name<input id="name" name="name" autocomplete="name" required maxlength="120" /></label>
       <label for="business">Business name<input id="business" name="business" autocomplete="organization" required maxlength="160" /></label>
       <label for="email">Email address<input id="email" name="email" type="email" autocomplete="email" required maxlength="254" /></label>
@@ -23,6 +24,34 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
         <option value="">Choose a service</option>
         {serviceOptions.map(([value, label]) => <option value={value}>{label}</option>)}
       </select></label>
+      <fieldset data-for-service="website-development" hidden disabled>
+        <legend>Website options</legend>
+        <label for="plan">Website package (optional)<select id="plan" name="plan">
+          <option value="">Help me choose</option>
+          {websitePlans.map(({ name, price }) => <option value={name.toLowerCase()}>{name} — {price}</option>)}
+        </select></label>
+      </fieldset>
+      <fieldset data-for-service="ai-receptionists" hidden disabled>
+        <legend>AI phone answering options</legend>
+        <label for="coverage">When do you need calls answered?<select id="coverage" name="coverage" required>
+          <option value="">Choose coverage</option>
+          {coverages.map(coverage => <option>{coverage}</option>)}
+        </select></label>
+        <fieldset class="assistant-tasks">
+          <legend>What should the receptionist do? Select at least one.</legend>
+          {assistantTasks.map((task, index) => <label class="privacy-choice">
+            <input id={index === 0 ? "tasks" : undefined} type="checkbox" name="tasks" value={task} /> {task}
+          </label>)}
+        </fieldset>
+      </fieldset>
+      <fieldset data-for-service="it-solutions" hidden disabled>
+        <legend>On-site IT options</legend>
+        <label for="zip">ZIP code for on-site work (optional)<input id="zip" name="zip" autocomplete="postal-code" pattern={zipPattern} maxlength="10" /></label>
+      </fieldset>
+      <fieldset data-for-service="other" hidden disabled>
+        <legend>Other or unsure</legend>
+        <label for="other">What would you like help with?<input id="other" name="other" placeholder="For example, connect my scheduling and invoicing tools" required maxlength="200" /></label>
+      </fieldset>
       <label for="budget">Estimated budget<select id="budget" name="budget" required>
         <option value="">Choose a budget range</option>
         {budgets.map(budget => <option>{budget}</option>)}
@@ -32,14 +61,14 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
       <div class="privacy-choice"><input type="checkbox" name="privacy" id="privacy" value="yes" required />
         <label for="privacy"><span>I have read the <a href="/privacy-policy/">Privacy Policy</a> and understand my details will be used to respond to my request.</span></label>
       </div>
-      <input type="hidden" name="plan" />
       <div class="form-trap" aria-hidden="true"><label>Leave blank<input name="website" tabindex="-1" autocomplete="off" /></label></div>
-      <div class="cf-turnstile" data-sitekey={siteKey} data-action="quote" data-size="flexible"></div>
+      {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-action="quote" data-size="flexible"></div>}
       <noscript><p>The spam check requires JavaScript. You can also contact us using the email or telephone number on this page.</p></noscript>
       <p id="quote-status" role="status" tabindex="-1"></p>
       <ul id="quote-errors" hidden></ul>
-      <button class="button" type="submit">Send consultation request</button>
-    </form> : <div class="panel commercial-card"><h2>Contact us for a quote</h2><p>Online requests are currently unavailable. Please call or email us to arrange your free consultation.</p></div>}
+      {!siteKey && <p>Online requests are currently unavailable. Please call or email us to arrange your free consultation.</p>}
+      <button class="button" type="submit" disabled={!siteKey}>Send consultation request</button>
+    </form>
     {siteKey && <script is:inline async defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>}
   </section>
 </Layout>

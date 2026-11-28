@@ -4,26 +4,38 @@ import { attribution } from "./telemetry";
 const form = document.querySelector<HTMLFormElement>("#quote-form");
 if (form) {
   const service = form.querySelector<HTMLSelectElement>("#service")!;
-  const plan = form.querySelector<HTMLInputElement>('[name="plan"]')!;
+  const plan = form.querySelector<HTMLSelectElement>("#plan")!;
+  const groups = form.querySelectorAll<HTMLFieldSetElement>("[data-for-service]");
+  const tasks = [...form.querySelectorAll<HTMLInputElement>('input[name="tasks"]')];
   const query = new URLSearchParams(location.search);
   const requested = query.get("service");
   const requestedPlan = query.get("plan");
-  if ([...service.options].some(option => option.value === requested)) service.value = requested!;
-  if (service.value === "website-development" && requestedPlan && planOptions.includes(requestedPlan)) {
-    plan.value = requestedPlan;
-    const label = document.createElement("p");
-    label.textContent = `Website package of interest: ${requestedPlan[0].toUpperCase()}${requestedPlan.slice(1)}`;
-    service.parentElement?.after(label);
-    service.addEventListener("change", () => {
-      label.hidden = service.value !== "website-development";
-      plan.value = label.hidden ? "" : requestedPlan;
-    });
+  if (requested && [...service.options].some(option => option.value === requested)) service.value = requested;
+  if (service.value === "website-development" && requestedPlan && planOptions.includes(requestedPlan)) plan.value = requestedPlan;
+
+  function updateTasks() {
+    tasks[0].setCustomValidity(
+      service.value === "ai-receptionists" && !tasks.some(task => task.checked)
+        ? "Select at least one receptionist task."
+        : "",
+    );
   }
+  function updateService() {
+    for (const group of groups) {
+      group.hidden = group.dataset.forService !== service.value;
+      group.disabled = group.hidden;
+    }
+    updateTasks();
+  }
+  service.addEventListener("change", updateService);
+  tasks.forEach(task => task.addEventListener("change", updateTasks));
+  updateService();
   const status = document.querySelector<HTMLElement>("#quote-status")!;
   const errors = document.querySelector<HTMLUListElement>("#quote-errors")!;
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   form.addEventListener("submit", async event => {
     event.preventDefault();
+    if (button.disabled) return;
     const data = new URLSearchParams();
     new FormData(form).forEach((value, key) => data.append(key, String(value)));
     const campaign = attribution();
@@ -45,7 +57,7 @@ if (form) {
       status.textContent = result.message;
       if (response.ok) {
         form.reset();
-        service.dispatchEvent(new Event("change"));
+        updateService();
       } else if (Array.isArray(result.errors)) {
         for (const key of result.errors) {
           const field = document.getElementById(key);

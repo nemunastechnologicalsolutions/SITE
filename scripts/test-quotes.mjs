@@ -65,3 +65,31 @@ assert.equal((await handleEvents({ request: request('/api/events', { event: 'ser
 assert.equal((await handleEvents({ request: request('/api/events', { event: 'quote_accepted', path: '/services/' }), env })).status, 400);
 assert.equal(points.length, 2);
 console.log('PASS: Quote validation, Turnstile, configurable delivery, provider failure, HTML fallback, and analytics.');
+
+for (const [changes, field] of [
+  [{ plan: 'invalid' }, 'plan'],
+  [{ service: 'it-solutions', zip: '318' }, 'zip'],
+  [{ service: 'ai-receptionists', tasks: 'Route calls' }, 'coverage'],
+  [{ service: 'ai-receptionists', coverage: 'Both' }, 'tasks'],
+  [{ service: 'other' }, 'other'],
+]) {
+  const result = await handleQuote(quote(changes), env, forbid);
+  assert.equal(result.status, 400);
+  assert.ok((await result.json()).errors.includes(field));
+}
+
+for (const [changes, expected] of [
+  [{ service: 'ai-receptionists', coverage: 'Both', tasks: 'Route calls' }, 'Receptionist tasks: Route calls'],
+  [{ service: 'it-solutions', zip: '71101' }, 'Installation ZIP code: 71101'],
+  [{ service: 'other', other: 'Help selecting a scheduling tool' }, 'Other service or need: Help selecting a scheduling tool'],
+]) {
+  const result = await handleQuote(quote(changes), env, async (url, config) => {
+    if (url.endsWith('/siteverify')) return verify.clone();
+    const notification = JSON.parse(config.body);
+    assert.ok(notification.text.includes(expected));
+    assert.ok(!notification.text.includes('Package interest:'));
+    return Response.json({ id: 'accepted' });
+  });
+  assert.equal(result.status, 200);
+}
+console.log('PASS: Service-specific choices are validated and included in notifications.');
