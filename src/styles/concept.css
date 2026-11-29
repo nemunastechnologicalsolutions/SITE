@@ -1,4 +1,5 @@
 @import "./concept-art.css";
+@import "./navigation-motion.css";
 * { box-sizing: border-box; }
 html { scroll-padding: 1rem; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }

@@ -1,4 +1,5 @@
 @import "./concept-art.css";
+@import "./navigation-motion.css";
 :root {
   color-scheme: dark;
   --bg: #0b1018;
@@ -218,7 +219,6 @@ p {
 }
 .button:hover {
   background: #146bd0;
-  transform: translateY(-2px);
 }
 .button.secondary {
   background: transparent;
@@ -442,7 +442,6 @@ p {
     border-color 0.25s;
 }
 .venture-card:hover {
-  transform: translateY(-5px);
   border-color: #6e95b9;
 }
 .card-top {
@@ -1285,7 +1284,8 @@ p {
 .commercial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
 .commercial-card { min-width: 0; padding: clamp(1.25rem, 3vw, 2rem); }
 .commercial-card h3 { margin-block: .5rem; }
-.commercial-card h3 a { text-decoration: underline; text-underline-offset: .2em; }
+.option-card h3 { text-decoration: underline; text-underline-offset: .2em; }
+.option-card:hover { border-color: var(--accent); }
 .commercial-card ul { padding-inline-start: 1.25em; }
 .commercial-grid.plans { margin-block: 1.5rem; }
 .quote-form { padding: clamp(1.25rem, 4vw, 2.5rem); display: grid; gap: 1.125rem; min-width: 0; }

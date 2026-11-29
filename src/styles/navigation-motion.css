@@ -1,0 +1,44 @@
+/* Same-origin links keep normal document navigation and opt into native transitions. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .site-header { view-transition-name: site-navigation; }
+
+  ::view-transition-group(site-navigation),
+  ::view-transition-group(root) {
+    animation-duration: 240ms;
+    animation-timing-function: ease-out;
+  }
+
+  ::view-transition-old(root) {
+    animation: 240ms ease-out both page-fade-out;
+  }
+
+  ::view-transition-new(root) {
+    animation: 240ms ease-out both page-fade-in;
+  }
+
+  @keyframes page-fade-out {
+    to { opacity: 0; }
+  }
+
+  @keyframes page-fade-in {
+    from { opacity: 0; }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  main :is(.button, .text-link, .option-card, .venture-card, .demo-button) {
+    transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+
+  main :is(.button, .text-link, .option-card, .venture-card, .demo-button):hover {
+    transform: translateY(-3px);
+  }
+
+  main :is(.button, .text-link, .option-card, .venture-card, .demo-button):active {
+    transform: translateY(0);
+  }
+}
