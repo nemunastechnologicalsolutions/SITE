@@ -1,0 +1,24 @@
+---
+import type { ConceptPhoto } from "../concepts";
+
+interface Props {
+  photo: ConceptPhoto;
+  sizes: string;
+  priority?: boolean;
+  decorative?: boolean;
+}
+
+const { photo, sizes, priority = false, decorative = false } = Astro.props;
+const base = `/demo-media/${photo.file}`;
+---
+<img
+  src={`${base}.webp`}
+  srcset={`${base}-640.webp ${photo.smallWidth}w, ${base}.webp ${photo.width}w`}
+  sizes={sizes}
+  width={photo.width}
+  height={photo.height}
+  alt={decorative ? "" : photo.alt}
+  loading={priority ? "eager" : "lazy"}
+  fetchpriority={priority ? "high" : undefined}
+  decoding="async"
+/>

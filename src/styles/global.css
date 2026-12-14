@@ -1,4 +1,3 @@
-@import "./concept-art.css";
 @import "./navigation-motion.css";
 :root {
   color-scheme: dark;
@@ -1301,7 +1300,14 @@ p {
 .quote-form button:disabled { cursor: wait; opacity: .7; }
 .form-trap { position: absolute; inset-inline-start: -10000px; }
 
-.concept-preview .concept-art { margin-bottom: 1rem; }
+.concept-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  margin-bottom: 1rem;
+}
 .site-header nav { gap: clamp(.75rem, 2vw, 2rem); }
 .site-header nav a { white-space: nowrap; }
 @media (min-width: 761px) and (max-width: 940px) {

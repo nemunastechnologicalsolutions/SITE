@@ -1,4 +1,5 @@
 ---
+import NavigationTransitionHead from "../components/NavigationTransitionHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
@@ -51,6 +52,7 @@ const structuredData = {
 <!doctype html>
 <html lang="en" data-analytics={!noindex && import.meta.env.PUBLIC_NTS_ANALYTICS === "true" ? "true" : undefined}>
   <head>
+    <NavigationTransitionHead />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION} />}

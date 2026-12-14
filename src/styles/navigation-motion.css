@@ -1,9 +1,4 @@
-/* Same-origin links keep normal document navigation and opt into native transitions. */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-
   .site-header { view-transition-name: site-navigation; }
 
   ::view-transition-group(site-navigation),

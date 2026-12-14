@@ -1,14 +1,19 @@
 ---
+import NavigationTransitionHead from "../../components/NavigationTransitionHead.astro";
 import { concepts } from "../../concepts";
 import { company } from "../../config";
+import ConceptPhoto from "../../components/ConceptPhoto.astro";
 import "../../styles/concept.css";
+
 export const getStaticPaths = () => concepts.map(concept => ({ params: { slug: concept.slug }, props: { concept } }));
 const { concept } = Astro.props;
 const canonical = new URL(`/portfolio/${concept.slug}/`, company.domain);
+const socialPhoto = new URL(`/demo-media/${concept.hero.file}.webp`, company.domain);
 ---
 <!doctype html>
 <html lang="en">
   <head>
+    <NavigationTransitionHead />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{concept.name} | NTS Concept Demonstration</title>
@@ -19,67 +24,138 @@ const canonical = new URL(`/portfolio/${concept.slug}/`, company.domain);
     <meta property="og:title" content={`${concept.name} | Concept Demonstration`} />
     <meta property="og:description" content={concept.intro} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL("/social-card.png", company.domain)} />
+    <meta property="og:image" content={socialPhoto} />
+    <meta property="og:image:alt" content={concept.hero.alt} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body data-theme={concept.slug}>
     <a class="demo-skip" href="#main">Skip to content</a>
-    <aside class="demo-banner"><span>Concept demonstration · Fictional business</span><a href="/portfolio/">Back to Nemunas portfolio</a></aside>
+    <aside class="demo-banner" aria-label="About this demonstration">
+      <div class="demo-shell">
+        <span>Concept demonstration · Fictional business</span>
+        <a href="/portfolio/">Back to Nemunas portfolio</a>
+      </div>
+    </aside>
     <header class="demo-shell demo-header">
-      <div class="demo-brand">{concept.name}</div>
-      <nav aria-label="Concept navigation"><a href="#services">Services</a><a href="#preview">{concept.action}</a></nav>
+      <a class="demo-brand" href={canonical.pathname}>{concept.name}</a>
+      <nav aria-label="Concept navigation">
+        <a href="#services">Services</a>
+        <a href="#process">What to expect</a>
+        <a class="demo-nav-cta" href="#preview">Try the demo</a>
+      </nav>
     </header>
-    <main id="main">
-      <section class="demo-shell demo-hero">
-        <div>
+    <main id="main" tabindex="-1">
+      <section class="demo-shell demo-hero" aria-labelledby="demo-title">
+        <div class="demo-hero-copy">
           <p class="demo-kicker">{concept.trade}</p>
-          <h1>{concept.headline}</h1>
-          <p>{concept.intro}</p>
-          <a class="demo-button" href="#preview">{concept.action}</a>
+          <h1 id="demo-title">{concept.headline}</h1>
+          <p class="demo-intro">{concept.intro}</p>
+          <div class="demo-actions">
+            <a class="demo-button" href="#preview">{concept.action}</a>
+            <a class="demo-text-link" href="#services">Explore services</a>
+          </div>
         </div>
-        <div class="concept-art" aria-hidden="true"><span></span></div>
-      </section>
-      <section class="demo-shell demo-section" id="services">
-        <h2>{concept.slug === "detailing" ? "Detail packages" : "Services"}</h2>
-        <div class="demo-features">
-          {concept.features.map(([title, description]) => <article><h3>{title}</h3><p>{description}</p></article>)}
+        <div class="demo-hero-photo">
+          <ConceptPhoto photo={concept.hero} sizes="(max-width: 768px) calc(100vw - 32px), (max-width: 1240px) 52vw, 690px" priority />
         </div>
       </section>
-      <section class="demo-shell demo-section demo-workflow" id="preview">
-        <div><h2>{concept.action}</h2><p>Try the sample workflow. Selections stay on this page. Estimates and appointments are illustrative.</p></div>
-        <form id="concept-form" data-concept={concept.slug}>
-          <label>{concept.choice}<select name="choice" required>{concept.options.map(option => <option>{option}</option>)}</select></label>
-          <label>{concept.extra}<select name="extra" required>{concept.extras.map(option => <option>{option}</option>)}</select></label>
-          <button class="demo-button" type="submit">Show preview</button>
-          <p role="status" id="concept-result"></p>
-        </form>
+      <section class="demo-service-band" id="services" aria-labelledby="demo-services">
+        <div class="demo-shell demo-section">
+          <div class="demo-section-heading">
+            <h2 id="demo-services">{concept.servicesHeading}</h2>
+            <p>{concept.servicesIntro}</p>
+          </div>
+          <div class="demo-features">
+            {concept.services.map(({ name, description, price, duration }) => (
+              <article class="demo-service">
+                <h3>{name}</h3>
+                {price !== undefined && <p class="demo-service-price">
+                  {duration ? `$${price} · ${duration} minutes` : `From $${price}`}
+                </p>}
+                <p class="demo-service-description">{description}</p>
+                <a class="demo-text-link" data-choose={name} href="#preview" aria-label={`Choose ${name}`}>Choose {name.toLowerCase()}</a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section class="demo-shell demo-section demo-process" id="process" aria-labelledby="demo-process">
+        <div class="demo-process-photo">
+          <ConceptPhoto photo={concept.detail} sizes="(max-width: 768px) calc(100vw - 32px), 520px" />
+        </div>
+        <div class="demo-process-copy">
+          <h2 id="demo-process">{concept.processHeading}</h2>
+          <dl>
+            {concept.process.map(({ name, description }) => (
+              <div><dt>{name}</dt><dd>{description}</dd></div>
+            ))}
+          </dl>
+        </div>
+      </section>
+      <section class="demo-preview-band" id="preview" aria-labelledby="demo-preview">
+        <div class="demo-shell demo-section demo-workflow">
+          <div>
+            <h2 id="demo-preview">{concept.action}</h2>
+            <p>{concept.previewIntro}</p>
+          </div>
+          <div>
+            <noscript><p>Enable JavaScript to try this interactive concept.</p></noscript>
+            <form id="concept-form" data-concept={concept.slug}>
+              <label for="demo-choice">{concept.choice}</label>
+              <select id="demo-choice" name="choice" required>
+                {concept.services.map(({ name, price, duration }) => <option data-price={price} data-duration={duration}>{name}</option>)}
+              </select>
+              <label for="demo-extra">{concept.extra}</label>
+              <select id="demo-extra" name="extra" required>
+                {concept.extras.map(option => <option>{option}</option>)}
+              </select>
+              <button class="demo-button" type="submit" disabled>{concept.previewButton}</button>
+            </form>
+            <p role="status" class="demo-result" id="concept-result"></p>
+          </div>
+        </div>
       </section>
     </main>
-    <footer class="demo-shell demo-footer"><a href="/request-a-quote/?service=website-development">Discuss a website for your business with Nemunas</a></footer>
+    <footer class="demo-shell demo-footer">
+      <div>
+        <p class="demo-footer-brand">{concept.name}</p>
+        <p>Website concept by Nemunas Technological Solutions.</p>
+      </div>
+      <a class="demo-text-link" href="/contact/">Discuss a website for your business</a>
+    </footer>
   </body>
 </html>
 <script>
   const form = document.querySelector<HTMLFormElement>("#concept-form")!;
+  const choice = form.querySelector<HTMLSelectElement>('[name="choice"]')!;
+  const extra = form.querySelector<HTMLSelectElement>('[name="extra"]')!;
   const result = document.querySelector<HTMLElement>("#concept-result")!;
-  const packages = new Map([["Exterior care", 89], ["Interior reset", 129], ["Complete detail", 199]]);
-  const appointment = new Map([["Classic cut", "35 minutes · $35"], ["Beard trim", "20 minutes · $20"], ["Cut & beard", "50 minutes · $50"]]);
+
+  document.querySelectorAll<HTMLAnchorElement>("[data-choose]").forEach(link => {
+    link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || !link.dataset.choose) return;
+      choice.value = link.dataset.choose;
+      result.textContent = "";
+    });
+  });
+
   form.addEventListener("submit", event => {
     event.preventDefault();
-    const fields = new FormData(form);
-    const choice = String(fields.get("choice"));
-    const extra = String(fields.get("extra"));
+    const { price, duration } = choice.selectedOptions[0].dataset;
     switch (form.dataset.concept) {
       case "detailing": {
-        const price = packages.get(choice) ?? 0;
-        result.textContent = `${choice} for a ${extra}. Example starting price $${price + (extra === "SUV / pickup" ? 30 : 0)}. Final pricing would depend on condition.`;
+        const estimate = Number(price) + (extra.value === "SUV / pickup" ? 30 : 0);
+        result.textContent = `${choice.value} · ${extra.value}\nExample starting price: $${estimate}. Final pricing would depend on condition.`;
         break;
       }
       case "barber":
-        result.textContent = `${choice} · ${extra} · ${appointment.get(choice)}. This sample time is unreserved.`;
+        result.textContent = `${choice.value} · ${extra.value}\n${duration} minutes · $${price}. This sample time is unreserved.`;
         break;
       default:
-        result.textContent = `Sample brief: ${choice}. Project stage: ${extra}. An estimate would start with an inspection and material review.`;
+        result.textContent = `Sample brief: ${choice.value}\nProject stage: ${extra.value}. An estimate would start with an inspection and material review.`;
     }
   });
+
   form.addEventListener("change", () => { result.textContent = ""; });
+  form.querySelector<HTMLButtonElement>('button[type="submit"]')!.disabled = false;
 </script>

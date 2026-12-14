@@ -1,10 +1,11 @@
 ---
 import { concepts } from "../concepts";
+import ConceptPhoto from "./ConceptPhoto.astro";
 ---
 <div class="commercial-grid">
   {concepts.map(concept => (
-    <a class="panel commercial-card concept-preview option-card" href={`/portfolio/${concept.slug}/`} data-theme={concept.slug}>
-      <div class="concept-art" aria-hidden="true"><span></span></div>
+    <a class="panel commercial-card concept-preview option-card" href={`/portfolio/${concept.slug}/`}>
+      <ConceptPhoto photo={concept.hero} sizes="(max-width: 640px) calc(100vw - 80px), (max-width: 920px) 40vw, 340px" decorative />
       <p class="mono">{concept.trade}</p>
       <h3>{concept.name}</h3>
       <p>Concept demonstration</p>
