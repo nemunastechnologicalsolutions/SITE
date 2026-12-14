@@ -22,6 +22,7 @@ const structuredData = {
       "@id": organizationId,
       name: company.name,
       legalName: company.legalName,
+      founder: { "@type": "Person", name: company.founder },
       url: company.domain,
       logo: new URL(company.logo, company.domain).href,
       email: company.email,
@@ -34,7 +35,7 @@ const structuredData = {
       },
     },
     {
-      "@type": Astro.url.pathname === "/contact/" ? "ContactPage" : "WebPage",
+      "@type": canonical.pathname === "/contact/" ? "ContactPage" : "WebPage",
       "@id": canonical.href,
       url: canonical.href,
       name: `${title} | NTS`,

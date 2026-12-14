@@ -1,10 +1,11 @@
 ---
 import { services } from "../services.js";
+interface Props { items: typeof services }
+const { items } = Astro.props;
 ---
 <div class="commercial-grid">
-  {services.map(({ slug, name, price, summary }) => (
+  {items.map(({ slug, name, summary }) => (
     <a class="panel commercial-card option-card" href={`/services/${slug}/`}>
-      <p class="mono">{price}</p>
       <h3>{name}</h3>
       <p>{summary}</p>
     </a>

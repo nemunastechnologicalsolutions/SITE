@@ -2,13 +2,19 @@
 import CorporateLogo from "./CorporateLogo.astro";
 const links = [
   ["/", "Home"],
-  ["/about/", "About"],
+  ["/solutions/", "Technology Solutions"],
+  ["/production/", "Production & Media"],
   ["/ventures/", "Ventures"],
-  ["/services/", "Services"],
-  ["/portfolio/", "Portfolio"],
+  ["/about/", "About"],
   ["/contact/", "Contact"],
-  ["/request-a-quote/", "Request a Quote"],
+  ["/contact/#project-inquiry", "Start a Project"],
 ];
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+function active(href: string) {
+  if (href === path) return "page";
+  if (href === "/solutions/" && path.startsWith("/services/")) return "location";
+  if (href === "/ventures/" && path.startsWith("/ventures/")) return "location";
+}
 ---
 
 <header class="site-header">
@@ -27,7 +33,7 @@ const links = [
       {links.map(([href, label]) => (
         <a
           href={href}
-          aria-current={Astro.url.pathname === href ? "page" : undefined}
+          aria-current={active(href)}
         >
           {label}
         </a>
@@ -57,7 +63,7 @@ const links = [
     }
   });
   // Reset disclosure state when switching between mobile and desktop navigation.
-  window.matchMedia("(max-width: 760px)").addEventListener("change", closeMenu);
+  window.matchMedia("(max-width: 940px)").addEventListener("change", closeMenu);
   document.addEventListener("click", (event) => {
     if (
       event.target instanceof Element &&

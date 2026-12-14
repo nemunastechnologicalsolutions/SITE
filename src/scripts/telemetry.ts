@@ -19,13 +19,19 @@ export function attribution() {
   return campaign;
 }
 
-if (document.documentElement.dataset.analytics === "true" && !privacyControl && navigator.doNotTrack !== "1") {
-  const send = (event: string) => {
-    const body = attribution();
-    body.set("event", event);
-    body.set("path", location.pathname.replace(/\/?$/, "/"));
-    void fetch("/api/events", { method: "POST", body, keepalive: true }).catch(() => {});
-  };
+function send(event: string, service?: string) {
+  const body = attribution();
+  body.set("event", event);
+  body.set("path", location.pathname.replace(/\/?$/, "/"));
+  if (service) body.set("service", service);
+  void fetch("/api/events", { method: "POST", body, keepalive: true }).catch(() => {});
+}
+
+function analyticsEnabled() {
+  return document.documentElement.dataset.analytics === "true" && !privacyControl && navigator.doNotTrack !== "1";
+}
+
+if (analyticsEnabled()) {
   send("page_view");
-  document.querySelector('a[href^="/request-a-quote/?service="].button')?.addEventListener("click", () => send("service_cta"));
+  for (const link of document.querySelectorAll('a[href^="/contact/?service="]')) link.addEventListener("click", () => send("service_cta"));
 }

@@ -1,0 +1,85 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
+import entries from "../content/production-portfolio.json";
+
+type Entry = {
+  category: "Property" | "Commercial" | "Portrait" | "Automotive" | "Events" | "Music" | "Cinematic";
+  title?: string;
+  description?: string;
+} & ({ type: "image"; file: string; alt: string } | {
+  type: "video"; file: string; title: string; width: number; height: number; poster?: string; captions?: string;
+});
+const images = import.meta.glob<ImageMetadata>("/src/assets/portfolio/*.{jpg,jpeg,png,webp,avif}", { eager: true, import: "default" });
+const mediaUrl = (file: string, extensions: RegExp) => {
+  if (!/^[a-zA-Z0-9_-]+\.[a-zA-Z0-9]+$/.test(file) || !extensions.test(file) ||
+      !existsSync(resolve("public/media/portfolio", file))) {
+    throw new Error(`Missing or invalid portfolio media file: ${file}`);
+  }
+  return `/media/portfolio/${file}`;
+};
+const categories = ["Property", "Commercial", "Portrait", "Automotive", "Events", "Music", "Cinematic"];
+const projects = (entries as Entry[]).map(entry => {
+  if (!categories.includes(entry.category)) throw new Error("Invalid production portfolio category.");
+  if (entry.type === "image") {
+    const image = images[`/src/assets/portfolio/${entry.file}`];
+    if (!image || !entry.alt?.trim()) throw new Error(`Portfolio image or alternative text missing: ${entry.file}`);
+    return { ...entry, image };
+  }
+  if (entry.type !== "video" || !entry.title?.trim() || !Number.isInteger(entry.width) || entry.width < 1 ||
+      !Number.isInteger(entry.height) || entry.height < 1) throw new Error("Invalid production portfolio video metadata.");
+  return {
+    ...entry, url: mediaUrl(entry.file, /\.(mp4|webm)$/),
+    posterUrl: entry.poster && mediaUrl(entry.poster, /\.(jpg|jpeg|png|webp|avif)$/),
+    captionsUrl: entry.captions && mediaUrl(entry.captions, /\.vtt$/),
+  };
+});
+---
+{projects.length > 0 && (
+  <section id="portfolio" class="container commercial-detail" aria-labelledby="portfolio-title">
+    <h2 id="portfolio-title">Production portfolio</h2>
+    <div class="commercial-grid media-grid">
+      {projects.map(project => <figure class="panel commercial-card media-study">
+        {project.type === "image" ? (
+          <a class="portfolio-image" href={project.image.src} data-portfolio-image aria-label={`Enlarge ${project.title || project.alt}`}>
+            <Image src={project.image} alt={project.alt} format="webp" widths={[480, 800, 1200].filter(width => width < project.image.width)} sizes="(max-width: 650px) 100vw, (max-width: 1000px) 50vw, 33vw" loading="lazy" decoding="async" />
+          </a>
+        ) : (
+          <video controls playsinline preload="none" src={project.url} poster={project.posterUrl} width={project.width} height={project.height} aria-label={project.title}>
+            {project.captionsUrl && <track kind="captions" srclang="en" label="English" src={project.captionsUrl} />}
+            <a href={project.url}>Download the video</a>
+          </video>
+        )}
+        <figcaption>
+          <p>{project.category}</p>
+          {project.title && <h3>{project.title}</h3>}
+          {project.description && <p>{project.description}</p>}
+        </figcaption>
+      </figure>)}
+    </div>
+    <dialog id="portfolio-lightbox" aria-label="Portfolio image">
+      <form method="dialog"><button type="submit" autofocus>Close image</button></form>
+      <img alt="" />
+    </dialog>
+  </section>
+)}
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#portfolio-lightbox");
+  const preview = dialog?.querySelector("img");
+  if (dialog && preview && typeof dialog.showModal === "function") {
+    for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-portfolio-image]")) {
+      link.addEventListener("click", event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const thumbnail = link.querySelector("img");
+        if (!thumbnail) return;
+        event.preventDefault();
+        preview.src = link.href;
+        preview.alt = thumbnail.alt;
+        dialog.showModal();
+        dialog.addEventListener("close", () => { preview.removeAttribute("src"); link.focus(); }, { once: true });
+      });
+    }
+  }
+</script>

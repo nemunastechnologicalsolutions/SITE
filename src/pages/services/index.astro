@@ -2,13 +2,19 @@
 import Layout from "../../layouts/Layout.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import ServiceCards from "../../components/ServiceCards.astro";
+import { services } from "../../services.js";
+import ServiceDivisions from "../../components/ServiceDivisions.astro";
 import ContactCTA from "../../components/ContactCTA.astro";
 ---
-<Layout title="Small-Business Technology Services" description="Explore Louisiana website development, AI receptionists, small-business IT, business automation, and creative services from Nemunas.">
-  <PageHeader eyebrow="SERVICES" title="Technology for your business." description="Build a better website, improve how customers reach you, or make everyday work easier for your team." />
-  <section class="container" aria-labelledby="services-heading">
+<Layout title="Technology & Media Services" description="Explore Nemunas technology services and WEARESANE Production & Media for commercial photography, videography, and creative direction.">
+  <PageHeader eyebrow="SERVICES" title="Technology and media for your business." description="Explore technology solutions for your operations and production services for the way you present your business." />
+  <section class="container commercial-detail" aria-labelledby="services-heading">
     <h2 id="services-heading" class="sr-only">Explore our services</h2>
-    <ServiceCards />
+    <ServiceDivisions />
+  </section>
+  <section class="container commercial-detail" aria-labelledby="service-directory">
+    <h2 id="service-directory">Service directory</h2>
+    <ServiceCards items={services.filter(({ slug }) => slug !== "creative-services")} />
   </section>
   <ContactCTA />
 </Layout>

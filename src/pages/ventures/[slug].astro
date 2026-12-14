@@ -13,7 +13,8 @@ const { venture } = Astro.props;
     <div class="prose">
       <h2>{venture.status}</h2>
       <p>{venture.detail}</p>
-      {venture.website && <p><a class="text-link" href={venture.website}>Visit WEARESANE</a></p>}
+      {venture.website && <p><a class="text-link" href={venture.website}>Visit the WEARESANE creator platform</a></p>}
+      {venture.website && <p><a class="text-link" href="/production/">Explore WEARESANE Production & Media at NTS</a></p>}
       <a class="text-link" href="/ventures/">Explore all NTS ventures</a>
     </div>
   </section>

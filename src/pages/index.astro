@@ -1,5 +1,5 @@
 ---
-import ServiceCards from "../components/ServiceCards.astro";
+import ServiceDivisions from "../components/ServiceDivisions.astro";
 import PortfolioCards from "../components/PortfolioCards.astro";
 import Layout from "../layouts/Layout.astro";
 import Button from "../components/Button.astro";
@@ -10,7 +10,7 @@ import { company, ventures } from "../config";
 
 <Layout
   title="Engineering the Future"
-  description="Nemunas Technological Solutions is a technology company developing hardware, software, and creative ventures alongside digital and media services."
+  description="Nemunas Technological Solutions builds and restores websites, develops business software, and delivers commercial photography and video through WEARESANE Production & Media."
 >
   <section class="hero container">
     <div class="hero-copy">
@@ -24,16 +24,11 @@ import { company, ventures } from "../config";
         the <span class="gradient-text">Future.</span>
       </h1>
       <p class="hero-description">
-        Technology with intention.
-        <br />
-        From emerging ideas to practical solutions, we’re building what comes
-        next.
+        Websites, software, and commercial media for businesses. Built and produced by Nemunas Technological Solutions.
       </p>
       <div class="button-row">
-        <Button href="/request-a-quote/">Request a free consultation</Button>
-        <Button href="/about/" secondary>
-          Meet NTS
-        </Button>
+        <Button href="/contact/#project-inquiry">Start a Project</Button>
+        <Button href="/services/" secondary>Explore our services</Button>
       </div>
       <div class="hero-footnote">
         <span class="line"></span>HARDWARE. SOFTWARE. CREATIVE.
@@ -109,17 +104,18 @@ import { company, ventures } from "../config";
   </section>
   <section class="container section-space" aria-labelledby="commercial-services">
     <div class="section-heading">
-      <h2 id="commercial-services">Technology for your business.</h2>
+      <h2 id="commercial-services">Technology and creative production.</h2>
       <a class="text-link" href="/services/">Explore our services ↗</a>
     </div>
-    <ServiceCards />
+    <ServiceDivisions />
   </section>
   <section class="container section-space" aria-labelledby="portfolio-preview">
     <div class="section-heading">
-      <h2 id="portfolio-preview">See what we can build.</h2>
+      <h2 id="portfolio-preview">Portfolio and demonstrations.</h2>
       <a class="text-link" href="/portfolio/">View the portfolio ↗</a>
     </div>
     <PortfolioCards />
+
   </section>
   <section class="ventures-section section-space">
     <div class="container">

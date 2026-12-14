@@ -1,49 +1,77 @@
-# Commercial launch deployment and maintenance
+# NTS website deployment and inquiry operations
 
-Use the existing Cloudflare Pages project for nemunasts.com. Astro generates static pages in `dist/`. Pages Functions in the repository root handle quote requests, the legacy request endpoint, and optional first-party analytics. `public/_routes.json` restricts Functions invocation to `/api/*`. No Astro runtime adapter or paid package is required.
+The existing GitHub repository is `nemunastechnologicalsolutions/SITE`. The existing Cloudflare Pages project is `nts-website`, with production branch `main` and domain `nemunasts.com`. Keep the existing DNS and project. Use Node 22.22 or newer, build command `npm run build`, and output directory `dist`. The public site is static Astro. Root `functions/` serves `/api/*`.
 
-## Configuration
+## Local development and tests
 
-| Name | Location | Value |
-| --- | --- | --- |
-| `NODE_VERSION` | Pages build | Node 22.22.1, or a compatible version meeting `package.json` |
-| `PUBLIC_TURNSTILE_SITE_KEY` | Pages build | Public key for the managed Turnstile widget. Blank leaves the form visible with submission disabled and directs visitors to email or phone. |
-| `TURNSTILE_SECRET_KEY` | Pages encrypted runtime secret | Secret for the same widget. Server verifies action `quote` and the request hostname. |
-| `RESEND_API_KEY` | Pages encrypted runtime secret | Sending-only Resend key scoped to the verified sender domain where available |
-| `REQUEST_FROM_EMAIL` | Pages runtime variable | Approved sender on the verified Resend domain, e.g. `Nemunas <requests@notify.nemunasts.com>` |
-| `REQUEST_TO_EMAIL` | Pages runtime variable | Optional single recipient for quote notifications. Defaults to the public NTS email in `src/contact.js`. |
-| `PUBLIC_GOOGLE_SITE_VERIFICATION` | Pages build | Optional Google Search Console URL-prefix property HTML meta token value |
-| `PUBLIC_NTS_ANALYTICS` | Pages build | Optional `true` enables first-party browser events and session campaign attribution. Default is off. |
-| `NTS_ANALYTICS` | Optional Pages Analytics Engine binding | Bind to dataset `nts_commercial` to collect events. Omit outside production unless using a distinct preview dataset. |
-
-Use separate Preview and Production variables and keys. Add the exact permitted hostnames to the matching Turnstile widget. Use a stable Pages preview branch alias so the preview hostname stays the same. Use a test inbox in preview. Keep real secrets in Pages encrypted variables and ignored `.dev.vars` for local Wrangler testing. Verify the Resend sending domain and publish the DNS records provided by Resend. Use a dedicated sending subdomain if needed to preserve existing mailbox DNS. [Turnstile setup](https://developers.cloudflare.com/turnstile/get-started/) · [Resend domains](https://resend.com/docs/dashboard/domains/introduction) · [Pages bindings](https://developers.cloudflare.com/pages/functions/bindings/)
-
-## Verification and release
-
-1. In the real Git checkout, run `git status --short`. Preserve existing edits and create the review branch with `git switch -c commercial-launch`. Apply or transfer the reviewed files from this workspace if working from a source snapshot.
-2. From the repository root with the required Node version, run `npm ci`, `npm run check`, `npm run test:requests`, `npm run test:quotes`, and `npm run build`. To build the fully configured form locally, supply the Preview widget site key at build time. To exercise Functions locally with Wrangler installed, run `npx wrangler pages dev dist` from the repository root. Use a widget permitted for the local hostname or test through the stable preview alias.
-3. In **Workers & Pages → existing NTS Pages project → Settings**, keep the current Git integration, production branch, and custom domain. Confirm the repository root, **Build command** `npm run build`, and **Build output directory** `dist`. Set the Preview variables and bindings above. Confirm the branch is covered by Preview branch deployments and use Access if the preview should be private.
-4. Commit reviewed files, then run `git push -u origin commercial-launch` and open a pull request against the existing production branch. Check the preview deployment and verify the quote response, real Turnstile verification, Resend acceptance and inbox receipt, and expected error cases. Check the header on the quote page includes the Turnstile CSP allowlist. Confirm the sitemap, canonical metadata, mobile layout, keyboard navigation, demo workflows, and analytics events.
-5. Obtain explicit production approval. Set Production variables and bindings with the production widget, verified sender, and intended recipient. Merge to the existing configured production branch. Watch the Pages build until it succeeds, then run the same smoke checks on `https://nemunasts.com`. For Search Console, verify the URL-prefix property and submit `https://nemunasts.com/sitemap-index.xml`. If the project uses existing Direct Upload instead of Git integration, keep that workflow and only after approval run `npx wrangler pages deploy dist --project-name <existing-pages-project> --branch <configured-production-branch>` from the repository root. The CLI includes the root `functions/` directory. [Pages preview deployments](https://developers.cloudflare.com/pages/configuration/preview-deployments/) · [Pages Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/) · [Pages headers](https://developers.cloudflare.com/pages/configuration/headers/)
-6. If the release breaks a production path, use the existing Pages deployment rollback and verify the domain and both request endpoints. Record the restored deployment and investigate provider settings, build output, or configuration before redeploying.
-
-## Measurement
-
-Data points use `blob1` for event, `blob2` for page path or selected service, and `blob3`–`blob7` for UTM source, medium, campaign, content, and term. Browser events honor Global Privacy Control and Do Not Track. Attribution uses tab-session storage for campaign slugs. Use tags like `utm_source=linkedin&utm_medium=organic&utm_campaign=commercial_launch`. Keep personal data out of tag values. Conversion is written by the server only after Resend accepts a quote notification, independent of page-view tracking. It represents provider acceptance. Monitor final delivery and bounce events in Resend. Browser events are directional and can be blocked or fabricated by a client.
-
-Query through the Cloudflare Analytics Engine SQL API with a read-scoped token stored outside the website. Use a reporting query such as:
-
-```sql
-SELECT blob1 AS event, blob2 AS dimension, blob3 AS source,
-       blob5 AS campaign, SUM(_sample_interval) AS events
-FROM nts_commercial
-WHERE timestamp >= NOW() - INTERVAL '7' DAY
-GROUP BY blob1, blob2, blob3, blob5
-ORDER BY events DESC
+```sh
+npm ci
+npm run check
+npm run test:requests
+npm run test:quotes
+npm run test:inquiries
+npm run build
+npm run preview -- --port 4321
 ```
 
-## Maintenance and recurring cost
+Open `http://localhost:4321/`. Use `npm run dev` while editing. The default build shows the inquiry form with submission disabled and the business contact details if a Turnstile site key is absent. Astro preview serves static files. The inquiry test runs the production migration and SQL against in-memory SQLite on Node, with mocked Turnstile and Resend. It creates no provider traffic.
 
-Check deployments, provider quotas, bounce reports, and mailbox access regularly. Restrict lead access, avoid recording request bodies in logs, and confirm the operational retention schedule with the owner. Review package pricing and each vendor’s limits before campaigns. Run the pre-release checks again when updating dependencies, configuration, or DNS. If delivery is disrupted, remove the public Turnstile site key and rebuild to present the contact fallback while restoring the service.
+## Inquiry architecture
 
-Estimated incremental infrastructure is **$0/month within free-tier allowances**, excluding the existing domain and mailbox, optional paid plan upgrades, and telephony. Cloudflare Pages static requests are free while Pages Functions share the Workers Free quota of 100,000 requests per day. Turnstile has a free plan. Resend Free allows 100 transactional emails per day and 3,000 per month. Analytics Engine documents a Workers Free allowance of 100,000 data points and 10,000 read queries per day. Live voice, booking, and telephony costs depend on selected providers and usage. [Pages pricing](https://developers.cloudflare.com/pages/functions/pricing/) · [Turnstile plans](https://developers.cloudflare.com/turnstile/plans/) · [Resend limits](https://resend.com/docs/knowledge-base/account-quotas-and-limits) · [Analytics Engine pricing](https://developers.cloudflare.com/analytics/analytics-engine/pricing/)
+`/contact/` accepts allowlisted service preselection. It submits URL-encoded POST data to the same-origin Pages Function `/api/inquiries`. The function caps the body, validates fields, rejects honeypot hits, verifies the Turnstile token and its hostname/action, and performs a parameterized atomic database insert. The same normalized inquiry from the same connection receives the existing reference ID during the 15-minute retry window. The database accepts at most five distinct inquiries in that window per keyed connection hash. The application does not store raw IP addresses. If protection or storage is unavailable, intake fails closed. Configure an additional Cloudflare rate-limiting rule for POSTs to `/api/inquiries` at the edge where available, to limit abusive traffic before Function and Turnstile processing.
+
+D1 is the system of record. The function returns a UUID only after durable write, and stores UTC timestamp, category, structured JSON, and stage `new`. Future CRM ingestion can use the UUID as its external key and map stages independently. Optional Resend email is queued after storage via Pages `waitUntil`. Notification status is `pending`, `accepted`, `failed`, or `unconfigured`. Acceptance concerns the provider API. It is not proof the designated inbox received the message. Email failure leaves the inquiry in D1.
+
+Prior public request URLs redirect to Contact. Existing API endpoints remain for legacy clients. Keep their current runtime settings while they are still in use. The new form does not depend on Formspree.
+
+## Cloudflare configuration for the approved release
+
+1. Create separate free-tier D1 databases for Preview and Production in the existing Cloudflare account. With authenticated Wrangler, run the checked-in schema for each database:
+
+   ```sh
+   npx wrangler d1 execute nts-inquiries-preview --remote --file=migrations/0001_inquiries.sql
+   npx wrangler d1 execute nts-inquiries-production --remote --file=migrations/0001_inquiries.sql
+   ```
+
+   Use the actual database names if different. In **Workers & Pages → nts-website → Settings → Bindings**, add a D1 database binding named `INQUIRY_DB` in each environment and select its matching database.
+
+2. Create a managed Turnstile widget for each environment. Use the exact project preview hostname (or stable preview alias) and the production domain `nemunasts.com` on the respective widget. The verification action is `inquiry`. Set the following in Pages. Preview and production should have separate credentials and databases.
+
+   | Setting | Location and value |
+   | --- | --- |
+   | `NODE_VERSION` | Build variable, `22.22.1` or newer compatible release |
+   | `PUBLIC_INQUIRY_TURNSTILE_SITE_KEY` | Build variable, the widget public site key |
+   | `INQUIRY_TURNSTILE_SECRET_KEY` | Encrypted Function secret, the matching widget secret |
+   | `INQUIRY_HASH_SECRET` | Encrypted Function secret, at least 32 random characters, e.g. generated with `openssl rand -hex 32` |
+   | `RESEND_API_KEY` | Optional encrypted Function secret for notifications |
+   | `REQUEST_FROM_EMAIL` | Optional approved sender address on an existing verified Resend domain |
+   | `INQUIRY_TO_EMAIL` | Optional authorized internal recipient. Required together with both Resend settings to enable notifications. |
+   | `PUBLIC_GOOGLE_SITE_VERIFICATION`, `PUBLIC_NTS_ANALYTICS` | Existing optional Build variables |
+   | `NTS_ANALYTICS` | Existing optional Analytics Engine binding |
+
+3. With release authorization, open a clean checkout of the existing repository, fetch `main`, and apply the reviewed patch. From that checkout run:
+
+   ```sh
+   git fetch origin
+   git switch -c corporate-expansion origin/main
+   git am /home/ntsdev/projects/nts-website/corporate-expansion.patch
+   git push -u origin corporate-expansion
+   ```
+
+   Open the Pages preview. The patch was prepared on `a94adec`; resolve any newer upstream changes before pushing. Confirm Cloudflare still treats `main` as the production branch.
+4. On Preview, use only founder-controlled test data and recipients. Submit one labeled test and confirm the on-screen reference ID and D1 row. If notifications are configured, confirm receipt in the intended inbox and inspect Reply-To. Check spam rejection, mobile navigation, and old URL redirects. Never use a prospect address for testing.
+5. After founder approval, merge to `main` and monitor the existing Pages deployment. Check the production routes, submission, admin record, and email if enabled. To roll back, use the Pages deployment rollback. Preserve D1 records during rollback.
+
+## Administrative retrieval and privacy
+
+Use the Cloudflare dashboard's D1 Console for the bound database with an authorized account and limited permissions. There is no public inquiry lookup. Review references and notification status first, then inspect a specific record only when needed:
+
+```sql
+SELECT id, created_at, service, category, stage, notification_status
+FROM inquiries
+ORDER BY created_at DESC LIMIT 25;
+```
+
+Look up a known reference by `id` in the Console to view its payload. Inspect pending or failed notifications in D1 and the provider dashboard, and arrange internal follow-up where needed. Review account access, retention and deletion practices, privacy copy, and terms with the founder before production. Avoid exporting inquiry payloads unless necessary and authorized. Use verified corporate social profiles when supplied. See [portfolio management](PORTFOLIO.md).
+
+[Pages D1 bindings](https://developers.cloudflare.com/pages/functions/bindings/#d1-databases) · [D1 migrations](https://developers.cloudflare.com/d1/reference/migrations/) · [Turnstile verification](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/)

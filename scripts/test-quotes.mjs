@@ -93,3 +93,14 @@ for (const [changes, expected] of [
   assert.equal(result.status, 200);
 }
 console.log('PASS: Service-specific choices are validated and included in notifications.');
+
+const browserConversion = request('/api/events', {
+  event: 'quote_accepted', path: '/request-a-quote/', service: 'other', utm_source: 'qa',
+});
+assert.equal((await handleEvents({ request: browserConversion.clone(), env })).status, 204);
+assert.deepEqual(points.at(-1).blobs, ['quote_accepted', 'other', 'qa', '', '', '', '']);
+const priorCount = points.length;
+const optedOut = new Request(browserConversion, { headers: { ...Object.fromEntries(browserConversion.headers), 'sec-gpc': '1' } });
+assert.equal((await handleEvents({ request: optedOut, env })).status, 204);
+assert.equal(points.length, priorCount);
+console.log('PASS: Browser conversion analytics validates the service and honors privacy signals.');

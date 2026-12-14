@@ -4,9 +4,12 @@ import PageHeader from "../../components/PageHeader.astro";
 import PortfolioCards from "../../components/PortfolioCards.astro";
 import ContactCTA from "../../components/ContactCTA.astro";
 ---
-<Layout title="Portfolio & Demonstrations" description="Explore fictional business website concepts for construction, automotive detailing, and barbering, plus a simulated AI receptionist.">
-  <PageHeader eyebrow="PORTFOLIO" title="See the work in practice." description="Explore three fictional businesses and try the customer workflows in each concept." />
-  <section class="container" aria-label="Business website concepts"><PortfolioCards /></section>
+<Layout title="Portfolio & Demonstrations" description="Explore fictional business website concepts and an AI receptionist simulation.">
+  <PageHeader eyebrow="PORTFOLIO" title="See the work in practice." description="Explore interactive website and AI receptionist demonstrations." />
+  <section class="container" aria-labelledby="website-concepts">
+    <h2 id="website-concepts">Website concepts</h2>
+    <PortfolioCards />
+  </section>
   <section class="container section-space">
     <h2>Try an AI receptionist.</h2>
     <p>Walk through common questions, scheduling, and human escalation using a text simulation.</p>

@@ -1,0 +1,14 @@
+/request-a-solution /contact/ 301
+/request-a-solution/ /contact/ 301
+/request-a-quote /contact/ 301
+/request-a-quote/ /contact/ 301
+/services/technology /solutions/ 301
+/services/technology/ /solutions/ 301
+/services/creative-services /production/ 301
+/services/creative-services/ /production/ 301
+/portfolio/media /production/ 301
+/portfolio/media/ /production/ 301
+/privacy-policy /privacy/ 301
+/privacy-policy/ /privacy/ 301
+/terms-of-service /terms/ 301
+/terms-of-service/ /terms/ 301

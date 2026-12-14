@@ -1,0 +1,22 @@
+---
+const divisions = [
+  {
+    name: "NTS Technology Solutions",
+    href: "/solutions/",
+    summary: "Develop or restore a website, build custom software, automate a workflow, or get help with business IT.",
+  },
+  {
+    name: "WEARESANE Production & Media",
+    href: "/production/",
+    summary: "Plan and produce commercial photography and video for properties, products, people, and events.",
+  },
+];
+---
+<div class="division-grid">
+  {divisions.map(({ name, href, summary }) => (
+    <a class="panel commercial-card option-card division-card" href={href}>
+      <h3>{name}</h3>
+      <p>{summary}</p>
+    </a>
+  ))}
+</div>

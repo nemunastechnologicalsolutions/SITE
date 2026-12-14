@@ -8,7 +8,7 @@ import { ventures } from "../config";
 
 <Layout
   title="Our ventures"
-  description="Explore AVENOR, NTS’s Intelligent Hardware venture in development; VEYRA, an early software prototype; and WEARESANE, NTS’s creative media venture."
+  description="Explore AVENOR, NTS’s Intelligent Hardware venture in development; VEYRA, an early software prototype; and WEARESANE, a creator platform in development."
 >
   <PageHeader
     eyebrow="02 / THE NTS ECOSYSTEM"
@@ -40,9 +40,10 @@ import { ventures } from "../config";
               ? "Future product direction · No products offered for sale"
               : index === 1
                 ? "Prototype stage · No public release announced"
-                : "Creative media · Inquiries subject to scope and availability"}
+                : "Creator platform · In development"}
           </p>
           <p><a class="text-link" href={`/ventures/${venture.name.toLowerCase()}/`}>Explore {venture.name}</a></p>
+          {venture.website && <p><a class="text-link" href="/production/">Explore commercial photography and video production at NTS</a></p>}
           {venture.website && (
             <a
               class="text-link venture-external"

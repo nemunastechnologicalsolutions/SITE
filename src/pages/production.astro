@@ -1,0 +1,45 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Button from "../components/Button.astro";
+import VentureLogo from "../components/VentureLogo.astro";
+import ProductionPortfolio from "../components/ProductionPortfolio.astro";
+import { ventures } from "../config";
+const wearesane = ventures.find(venture => venture.name === "WEARESANE")!;
+const services = [
+  ["Property & Architecture", "property-media", "Apartment interiors, residential and commercial properties, exteriors, amenities, and walkthrough videos for leasing and property marketing."],
+  ["Commercial Production", "commercial", "Brand and product photography, promotional video, advertising content, and assets for business websites and social channels."],
+  ["Portraits & Editorial", "portrait-photography", "Professional portraits, lifestyle and editorial photography, and creative portrait sessions."],
+  ["Events & Entertainment", "event-coverage", "Event photography and video, music videos, artist promotional content, and performance recordings."],
+  ["Creative Direction", "creative-direction", "Visual concepts, shot planning, photography and video coordination, and visual storytelling."],
+];
+---
+<Layout title="WEARESANE Production & Media" serviceName="WEARESANE Production & Media" description="Commercial photography and video production through Nemunas, including apartment interiors, property walkthroughs, promotional videos, and event coverage in Louisiana.">
+  <section class="container production-hero">
+    <div class="production-mark"><VentureLogo venture={wearesane} detail /></div>
+    <div>
+      <p class="eyebrow">WEARESANE PRODUCTION & MEDIA</p>
+      <h1>Visual production with purpose.</h1>
+      <p class="lead">Professional photography, cinematography, and creative production for businesses, brands, and individuals.</p>
+      <p>A commercial service of Nemunas Technological Solutions.</p>
+      <div class="button-row"><Button href="/contact/?service=commercial">Start a production project</Button></div>
+    </div>
+  </section>
+  <section class="container commercial-detail" aria-labelledby="production-services">
+    <h2 id="production-services">Production services</h2>
+    <div class="production-services">
+      {services.map(([name, service, details]) => (
+        <article>
+          <div><h3>{name}</h3><p>{details}</p></div>
+          <a class="text-link" href={`/contact/?service=${service}`}>Inquire about {name.toLowerCase()}</a>
+        </article>
+      ))}
+    </div>
+  </section>
+  <ProductionPortfolio />
+  <section class="container commercial-detail" aria-labelledby="combined-projects">
+    <h2 id="combined-projects">Website and media, in one project.</h2>
+    <p>For a property launch or business rebrand, we can scope website development, photography, and video together so the final assets suit the website and the channels where you’ll use them.</p>
+    <Button href="/contact/?service=combined">Discuss a combined project</Button>
+    <p>Explore the separate <a class="text-link" href="/ventures/wearesane/">WEARESANE creator platform</a> in development at wearesane.co.</p>
+  </section>
+</Layout>

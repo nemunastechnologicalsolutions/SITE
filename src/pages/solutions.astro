@@ -1,0 +1,27 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Button from "../components/Button.astro";
+const categories = [
+  { name: "Website Development", service: "website", details: "Responsive business and corporate websites, redesign, restoration, and ongoing maintenance.", related: [["Website development", "/services/website-development/"], ["Restoration and redevelopment", "/services/website-restoration/"]] },
+  { name: "Software Development", service: "software", details: "Custom web applications, internal business tools, workflow systems, and software integrations.", related: [["Custom software and applications", "/services/software-development/"]] },
+  { name: "Artificial Intelligence & Automation", service: "automation", details: "AI-powered inquiry systems, receptionists, lead intake, and business workflow automation.", related: [["AI solutions", "/services/ai-solutions/"], ["Business automation", "/services/business-automation/"], ["AI receptionists", "/services/ai-receptionists/"]] },
+  { name: "IT & Infrastructure", service: "infrastructure", details: "Technical consulting, computers and networking, infrastructure planning, and implementation.", related: [["IT services", "/services/it-solutions/"]] },
+];
+---
+<Layout title="Technology Solutions" serviceName="NTS Technology Solutions" description="Website development and restoration, business software, AI and automation, and IT infrastructure from Nemunas Technological Solutions.">
+  <PageHeader eyebrow="NEMUNAS TECHNOLOGICAL SOLUTIONS" title="Technology Solutions" description="Build, restore, or connect the systems your business depends on. Each project starts with a discussion of your goals, existing tools, and scope." />
+  <section class="container commercial-detail" aria-labelledby="technology-services">
+    <h2 id="technology-services">Technology services</h2>
+    <div class="division-grid">
+      {categories.map(({ name, service, details, related }) => (
+        <article class="panel commercial-card">
+          <h3>{name}</h3>
+          <p>{details}</p>
+          <ul>{related.map(([label, href]) => <li><a class="text-link" href={href}>{label}</a></li>)}</ul>
+          <Button href={`/contact/?service=${service}`}>Discuss {name.toLowerCase()}</Button>
+        </article>
+      ))}
+    </div>
+  </section>
+</Layout>

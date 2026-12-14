@@ -1,3 +1,13 @@
+export const mediaServices = [
+  { slug: 'property-photography', name: 'Property & Architectural Photography', summary: 'Exterior, architectural, and apartment interior photography for property listings and marketing.' },
+  { slug: 'product-photography', name: 'Product Photography', summary: 'Studio-style photography for product catalogs, e-commerce listings, and campaigns.' },
+  { slug: 'portrait-photography', name: 'Portrait Photography', summary: 'Portraits for business profiles, editorial use, and artist materials.' },
+  { slug: 'commercial-video', name: 'Commercial Video & Promotional Production', summary: 'Professional videography, launch films, and short promotional edits planned around your audience and channels.' },
+  { slug: 'event-coverage', name: 'Event Photography & Videography', summary: 'Photo and video coverage scoped around the schedule, key moments, and delivery needs.' },
+  { slug: 'music-production-media', name: 'Music & Entertainment Production', summary: 'Visual production for artists, performances, and entertainment releases.' },
+  { slug: 'creative-direction', name: 'Creative Direction', summary: 'Concept development, shot planning, visual references, and delivery specifications.' },
+];
+
 export const services = [
   {
     slug: 'website-development', name: 'Website Development', price: 'From $499',
@@ -24,10 +34,28 @@ export const services = [
     features: ['Workflow automation', 'Appointment management', 'Customer intake systems', 'Administrative automation', 'AI integration', 'Custom software solutions'],
   },
   {
-    slug: 'creative-services', name: 'Creative Services', price: 'By quotation',
-    summary: 'Photography, video, and visual content shaped around the people and work behind your business.',
-    description: 'Photography and video production for businesses, brands, and projects.',
-    features: ['Photography for people, projects, and brands', 'Videography shaped around your message and audience', 'Production planning, delivery formats, and usage rights agreed during scoping'],
+    slug: 'website-restoration', name: 'Website Restoration & Redevelopment', price: 'By quotation',
+    summary: 'Recover, migrate, or rebuild a neglected or unreliable website.',
+    description: 'Restore a business website after a failed migration, platform change, or loss of access to existing content.',
+    features: ['Review ownership, backups, and available assets', 'Recover and migrate accessible content', 'Rebuild affected pages and test forms, redirects, and mobile layouts'],
+    note: 'Recovery depends on available backups, account access, and what can be verified during an initial assessment.',
+  },
+  {
+    slug: 'software-development', name: 'Custom Software & Web Applications', price: 'By quotation',
+    summary: 'Build tools around your operations, from internal dashboards to customer-facing web applications.',
+    description: 'Scope and build custom software and web applications around your business workflows.',
+    features: ['Requirements and workflow design', 'Internal dashboards and customer-facing tools', 'API and data integration', 'Testing, deployment, and handoff'],
+  },
+  {
+    slug: 'ai-solutions', name: 'Artificial Intelligence Solutions', price: 'By quotation',
+    summary: 'Apply AI to a defined business task with clear review and escalation paths.',
+    description: 'Evaluate and implement AI-assisted tools for business operations, knowledge retrieval, and inquiry handling.',
+    features: ['Assess workflow and data suitability', 'Integrate assistants with approved business tools', 'Define quality checks, review, and fallback handling'],
+  },
+  {
+    slug: 'creative-services', name: 'WEARESANE Production & Media', price: 'By quotation',
+    summary: 'Commercial photography, videography, and creative direction from Nemunas.',
+    description: 'WEARESANE Production & Media offers commercial photography, professional videography, and creative direction through Nemunas Technological Solutions.',
   },
 ];
 

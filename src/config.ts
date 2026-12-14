@@ -1,6 +1,7 @@
 import { ntsEmail } from "./contact.js";
 export const company = {
   name: "Nemunas Technological Solutions",
+  founder: "Cali Harrison",
   legalName: "Nemunas Technological Solutions, LLC",
   domain: "https://nemunasts.com",
   tagline: "Engineering the Future.",
@@ -24,7 +25,7 @@ export const ventures = [
     category: "Intelligent Hardware",
     status: "In development",
     description:
-      "An emerging hardware venture exploring the physical side of artificial intelligence.",
+      "A computing infrastructure and experimental technology initiative.",
     detail:
       "AVENOR is in development. Product specifications, release dates, and commercial availability have not been announced.",
     tone: "avenor",
@@ -38,7 +39,7 @@ export const ventures = [
     category: "Artificial Intelligence",
     status: "Early software prototype",
     description:
-      "A software assistant concept, taking shape through early prototyping.",
+      "An experimental AI initiative focused on intelligent assistance and technical automation.",
     detail:
       "VEYRA is an early prototype. This website does not connect to or depend on its backend.",
     tone: "veyra",
@@ -49,12 +50,12 @@ export const ventures = [
     logoSet:
       "/brand/optimized/wearesane-256.webp 256w, /brand/optimized/wearesane-512.webp 512w, /brand/optimized/wearesane-1024.webp 1024w",
     website: "https://wearesane.co/",
-    category: "Creative Media",
-    status: "Creative venture",
+    category: "Creator Platform",
+    status: "In development",
     description:
-      "A creative media venture at the intersection of visual storytelling and digital culture.",
+      "A creator-facing platform in development for portfolios, discovery, booking requests, and private client galleries.",
     detail:
-      "WEARESANE represents the creative media side of NTS. Project scope and availability are confirmed by inquiry.",
+      "The WEARESANE creator platform is being developed at wearesane.co. Commercial production inquiries go through WEARESANE Production & Media at Nemunas.",
     tone: "wearesane",
   },
 ];

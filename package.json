@@ -10,7 +10,8 @@
     "check": "node scripts/astro.mjs check",
     "test:requests": "node scripts/test-requests.mjs",
     "preview:requests": "node scripts/requests-local.mjs",
-    "test:quotes": "node scripts/test-quotes.mjs"
+    "test:quotes": "node scripts/test-quotes.mjs",
+    "test:inquiries": "node --disable-warning=ExperimentalWarning scripts/test-inquiries.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.0.0",
