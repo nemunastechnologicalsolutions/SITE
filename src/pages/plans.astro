@@ -1,0 +1,42 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Button from "../components/Button.astro";
+import { annualDiscount, monthlyPlans, trialDays } from "../services.js";
+---
+<Layout
+  title="Monthly Website & Local Marketing Plans"
+  serviceName="NTS Monthly Plans"
+  description="Monthly plans from Nemunas Technological Solutions: a managed website with chat and missed-call text-back, local SEO and Google Maps visibility, and Google Ads management."
+>
+  <PageHeader
+    eyebrow="MONTHLY PLANS"
+    title="One monthly plan. Fewer missed customers."
+    description={`Try any plan free for ${trialDays} days. Each plan includes everything in the plan before it, and paying yearly saves ${annualDiscount}.`}
+  />
+  <section class="container commercial-detail" aria-labelledby="plan-options">
+    <h2 id="plan-options" class="sr-only">Plan options</h2>
+    <div class="commercial-grid plans">
+      {monthlyPlans.map((plan, index) => (
+        <article class="panel commercial-card plan-card">
+          <p class="eyebrow">TIER {index + 1}</p>
+          <h3>{plan.name}</h3>
+          <p class="plan-price"><strong>{plan.price}</strong><span>/month</span></p>
+          <p class="plan-yearly">or {plan.yearly}/year, billed annually (save {annualDiscount})</p>
+          <p>{plan.summary}</p>
+          {plan.includes && <p class="plan-includes">Everything in {plan.includes}, plus:</p>}
+          <ul>{plan.features.map((feature) => <li>{feature}</li>)}</ul>
+          <Button href={`/contact/?service=${plan.service}&plan=${plan.name.toLowerCase()}#project-inquiry`}>Start your free {trialDays} days</Button>
+        </article>
+      ))}
+    </div>
+    <h2>Good to know</h2>
+    <ul>
+      <li>Your first {trialDays} days are free. If the plan isn't right for you, cancel before the trial ends and you owe nothing.</li>
+      <li>After the trial, pay monthly, or pay yearly and save {annualDiscount}. Yearly plans renew each year.</li>
+      <li>Google Ads spend is paid directly to Google and billed separately from the {monthlyPlans[2].name} plan fee.</li>
+      <li>Search rankings and Maps placement depend on Google. We do the work that improves visibility; we do not guarantee positions.</li>
+      <li>Text messages go to the phone number you choose.</li>
+    </ul>
+  </section>
+</Layout>

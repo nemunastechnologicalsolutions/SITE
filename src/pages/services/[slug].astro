@@ -2,7 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import Button from "../../components/Button.astro";
-import { services, websitePlans } from "../../services.js";
+import { monthlyPlans, services, trialDays } from "../../services.js";
 export const getStaticPaths = () => services.filter(service => service.slug !== "creative-services").map(service => ({ params: { slug: service.slug }, props: { service } }));
 const { service } = Astro.props;
 const quote = `/contact/?service=${service.slug}`;
@@ -10,18 +10,13 @@ const quote = `/contact/?service=${service.slug}`;
 <Layout title={service.seoTitle ?? service.name} description={service.seoDescription ?? service.description} serviceName={service.name}>
   <PageHeader eyebrow="NTS TECHNOLOGY SOLUTIONS" title={service.name} description={service.description} />
   <section class="container prose commercial-detail">
-    <h2>{service.slug === "website-development" ? "Website packages" : "What we can scope"}</h2>
+    <h2>{service.slug === "website-development" ? "Monthly website plans" : "What we can scope"}</h2>
     {service.features && <ul>{service.features.map(feature => <li>{feature}</li>)}</ul>}
     {service.note && <p>{service.note}</p>}
     {service.slug === "website-development" && <>
-      <div class="commercial-grid plans">
-        {websitePlans.map(plan => <article class="panel commercial-card">
-          <h3>{plan.name}</h3>
-          <ul>{plan.features.map(feature => <li>{feature}</li>)}</ul>
-          <a class="text-link" href={`${quote}&plan=${plan.name.toLowerCase()}`}>Discuss the {plan.name} package</a>
-        </article>)}
-      </div>
-      <p>Third-party subscriptions, domain registration, extensive revisions, and functionality outside the agreed scope may incur additional charges.</p>
+      <p>Websites are offered as monthly plans that include hosting, updates and support. Your first {trialDays} days are free.</p>
+      <ul>{monthlyPlans.map(plan => <li><strong>{plan.name}</strong>, {plan.price}/month: {plan.summary}</li>)}</ul>
+      <a class="text-link" href="/plans/">Compare monthly plans ↗</a>
     </>}
     <div class="button-row">
       <Button href={quote}>Start a Project</Button>
