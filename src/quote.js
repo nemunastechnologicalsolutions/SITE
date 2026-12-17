@@ -1,4 +1,4 @@
-import { mediaServices, services, websitePlans } from './services.js';
+import { mediaServices, monthlyPlans, services } from './services.js';
 
 export const serviceGroups = [
   { label: 'NTS Technology Solutions', options: services.filter(service => service.slug !== 'creative-services') },
@@ -10,7 +10,7 @@ export const serviceOptions = [
 ];
 export const budgets = ['Under $500', '$500–$999', '$1,000–$2,499', '$2,500–$4,999', '$5,000+', 'Need guidance'];
 export const timelines = ['As soon as possible', 'Within 1 month', 'Within 1–3 months', 'In 3+ months', 'Flexible / still planning'];
-export const planOptions = websitePlans.map(({ name }) => name.toLowerCase());
+export const planOptions = monthlyPlans.map(({ name }) => name.toLowerCase());
 export const coverages = ['After hours', 'When the team is busy', 'Both'];
 export const assistantTasks = ['Answer common questions', 'Take messages', 'Route calls'];
 export const zipPattern = '[0-9]{5}(-[0-9]{4})?';

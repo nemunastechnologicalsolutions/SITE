@@ -4,7 +4,7 @@ import PageHeader from "../components/PageHeader.astro";
 import ContactDetails from "../components/ContactDetails.astro";
 import { contactMethods, inquiryBudgets, inquiryGroups, production, technology } from "../inquiry.js";
 import { assistantTasks, coverages, timelines, zipPattern } from "../quote.js";
-import { websitePlans } from "../services.js";
+import { monthlyPlans } from "../services.js";
 const siteKey = import.meta.env.PUBLIC_INQUIRY_TURNSTILE_SITE_KEY;
 ---
 <Layout title="Contact & Project Inquiry" description="Start a project with Nemunas Technological Solutions. Send an inquiry about technology, commercial photography, video, or a combined project.">
@@ -36,9 +36,9 @@ const siteKey = import.meta.env.PUBLIC_INQUIRY_TURNSTILE_SITE_KEY;
       </fieldset>
       <fieldset data-for-service="website-development" hidden disabled>
         <legend>Website options</legend>
-        <label for="plan">Package interest (optional)<select id="plan" name="plan">
+        <label for="plan">Monthly plan interest (optional)<select id="plan" name="plan">
           <option value="">Help me choose</option>
-          {websitePlans.map(({ name }) => <option value={name.toLowerCase()}>{name}</option>)}
+          {monthlyPlans.map(({ name, price }) => <option value={name.toLowerCase()}>{name} ({price}/month)</option>)}
         </select></label>
       </fieldset>
       <fieldset data-for-service="ai-receptionists" hidden disabled>

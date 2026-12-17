@@ -10,7 +10,7 @@ export const mediaServices = [
 
 export const services = [
   {
-    slug: 'website-development', seoTitle: 'Website Development in Shreveport & Louisiana', seoDescription: 'Responsive small-business websites with clear content, inquiry forms, and room to grow, built for businesses in Shreveport, Bossier City, and across Louisiana.', name: 'Website Development', price: 'From $499',
+    slug: 'website-development', seoTitle: 'Website Development in Shreveport & Louisiana', seoDescription: 'Responsive small-business websites with clear content, inquiry forms, and room to grow, built for businesses in Shreveport, Bossier City, and across Louisiana.', name: 'Website Development', price: 'From $297/month',
     summary: 'Responsive business websites with clear content, inquiry forms, and room to grow.',
     description: 'Website development for small businesses in Shreveport, Bossier City, and across Louisiana.',
   },
@@ -59,15 +59,12 @@ export const services = [
   },
 ];
 
-export const websitePlans = [
-  { name: 'Essential', price: '$499', maintenance: '$49/month', features: ['Single-page business website', 'Responsive mobile design', 'Contact form', 'Basic SEO', 'Domain and hosting configuration', 'One revision round'] },
-  { name: 'Professional', price: '$799', maintenance: '$79/month', features: ['Up to five pages', 'Customized business design', 'Responsive mobile design', 'Appointment booking integration', 'Analytics integration', 'Contact and inquiry forms', 'Basic SEO', 'Two revision rounds'] },
-  { name: 'Business', price: 'From $1,499', maintenance: 'from $149/month', features: ['Advanced website development', 'Custom integrations', 'Business process automation', 'Advanced functionality', 'Individually defined project scope'] },
-];
-
 // Monthly plans. Each tier includes everything in the tier before it.
+// Yearly = 12 months less 15%, rounded down to the dollar. First 30 days free.
+export const annualDiscount = '15%';
+export const trialDays = 30;
 export const monthlyPlans = [
-  { name: 'Launch', price: '$297', service: 'website-development', summary: 'A professional website that answers customers when you can’t.', features: ['Managed business website, hosted and maintained', 'Website chat widget that texts each message to your phone', 'Missed-call text-back: callers you miss get an automatic text', 'Ongoing updates and support'] },
-  { name: 'Local', price: '$497', service: 'website-development', includes: 'Launch', summary: 'Get found by nearby customers searching on Google.', features: ['Local SEO for your website', 'Google Business Profile setup and management', 'Google Maps visibility work'] },
-  { name: 'Growth', price: '$997', service: 'website-development', includes: 'Local', summary: 'Put paid search to work alongside your local presence.', features: ['Google Ads campaign setup and management', 'Ongoing ad optimization', 'Ad spend billed separately'] },
+  { name: 'Launch', price: '$297', yearly: '$3,029', service: 'website-development', summary: 'A professional website that answers customers when you can’t.', features: ['Managed business website, hosted and maintained', 'Website chat widget that texts each message to your phone', 'Missed-call text-back: callers you miss get an automatic text', 'Ongoing updates and support'] },
+  { name: 'Local', price: '$497', yearly: '$5,069', service: 'website-development', includes: 'Launch', summary: 'Get found by nearby customers searching on Google.', features: ['Local SEO for your website', 'Google Business Profile setup and management', 'Google Maps visibility work'] },
+  { name: 'Growth', price: '$997', yearly: '$10,169', service: 'website-development', includes: 'Local', summary: 'Put paid search to work alongside your local presence.', features: ['Google Ads campaign setup and management', 'Ongoing ad optimization', 'Ad spend billed separately'] },
 ];

@@ -13,7 +13,7 @@ const data = {
   name: 'Example Name', business: 'Example Business', email: 'sample@example.com',
   phone: '(318) 555-0101', service: 'website-development', budget: 'Need guidance',
   date: '2027-02-28', description: 'We need a responsive website.', privacy: 'yes',
-  plan: 'professional', 'cf-turnstile-response': 'unit-test', utm_source: 'linkedin',
+  plan: 'local', 'cf-turnstile-response': 'unit-test', utm_source: 'linkedin',
   utm_campaign: 'commercial_launch', utm_content: 'sample@example.com',
 };
 const request = (path, body, headers = {}) => new Request(origin + path, {
@@ -46,7 +46,7 @@ const accepted = await handleQuote(quote(), env, async (url, config) => {
   const message = JSON.parse(config.body);
   assert.deepEqual(message.to, [env.REQUEST_TO_EMAIL]);
   assert.equal(message.reply_to, data.email);
-  assert.match(message.text, /Package interest: professional/);
+  assert.match(message.text, /Package interest: local/);
   return Response.json({ id: 'accepted' });
 });
 assert.equal(calls, 2);
