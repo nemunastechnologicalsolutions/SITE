@@ -64,3 +64,10 @@ export const websitePlans = [
   { name: 'Professional', price: '$799', maintenance: '$79/month', features: ['Up to five pages', 'Customized business design', 'Responsive mobile design', 'Appointment booking integration', 'Analytics integration', 'Contact and inquiry forms', 'Basic SEO', 'Two revision rounds'] },
   { name: 'Business', price: 'From $1,499', maintenance: 'from $149/month', features: ['Advanced website development', 'Custom integrations', 'Business process automation', 'Advanced functionality', 'Individually defined project scope'] },
 ];
+
+// Monthly plans. Each tier includes everything in the tier before it.
+export const monthlyPlans = [
+  { name: 'Launch', price: '$297', service: 'website-development', summary: 'A professional website that answers customers when you can’t.', features: ['Managed business website, hosted and maintained', 'Website chat widget that texts each message to your phone', 'Missed-call text-back: callers you miss get an automatic text', 'Ongoing updates and support'] },
+  { name: 'Local', price: '$497', service: 'website-development', includes: 'Launch', summary: 'Get found by nearby customers searching on Google.', features: ['Local SEO for your website', 'Google Business Profile setup and management', 'Google Maps visibility work'] },
+  { name: 'Growth', price: '$997', service: 'website-development', includes: 'Local', summary: 'Put paid search to work alongside your local presence.', features: ['Google Ads campaign setup and management', 'Ongoing ad optimization', 'Ad spend billed separately'] },
+];

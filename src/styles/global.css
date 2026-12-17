@@ -1394,3 +1394,10 @@ p {
   .production-mark { max-width: 22rem; }
   .production-services article { gap: .35rem; }
 }
+
+.plan-price { display: flex; align-items: baseline; gap: .25rem; margin-block: .25rem .75rem; }
+.plan-price strong { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1; }
+.plan-price span, .plan-includes { color: var(--muted); }
+.plan-card { display: flex; flex-direction: column; }
+.plan-card ul { flex: 1; }
+.plan-card .button { align-self: start; }
