@@ -9,22 +9,52 @@ interface Props {
   description: string;
   noindex?: boolean;
   serviceName?: string;
+  /** Full <title> override, used when the page title should not end in "| NTS". */
+  fullTitle?: string;
 }
-const { title, description, noindex = false, serviceName } = Astro.props;
+const { title, description, noindex = false, serviceName, fullTitle } = Astro.props;
+const pageTitle = fullTitle ?? `${title} | NTS`;
 const isNotFound = /^\/404(?:\.html|\/)?$/.test(Astro.url.pathname);
 const canonical = new URL(isNotFound ? "/404.html" : Astro.url.pathname.replace(/\/?$/, "/"), company.domain);
 const organizationId = `${company.domain}/#organization`;
+const websiteId = `${company.domain}/#website`;
+const areaServed = [
+  ...company.serviceCities.map(name => ({ "@type": "City", name, containedInPlace: { "@type": "State", name: "Louisiana" } })),
+  { "@type": "State", name: "Louisiana" },
+];
+const breadcrumbLabels: Record<string, string> = {
+  services: "Services", ventures: "Ventures", portfolio: "Portfolio",
+};
+const segments = canonical.pathname.split("/").filter(Boolean);
+const breadcrumb = !isNotFound && segments.length > 0 ? {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${company.domain}/` },
+    ...segments.map((segment, index) => ({
+      "@type": "ListItem",
+      position: index + 2,
+      name: index === segments.length - 1 ? title : (breadcrumbLabels[segment] ?? segment),
+      item: `${company.domain}/${segments.slice(0, index + 1).join("/")}/`,
+    })),
+  ],
+} : null;
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": ["Organization", "ProfessionalService"],
       "@id": organizationId,
       name: company.name,
       legalName: company.legalName,
       founder: { "@type": "Person", name: company.founder },
       url: company.domain,
       logo: new URL(company.logo, company.domain).href,
+      image: new URL("/social-card.png", company.domain).href,
+      description: company.description,
+      slogan: company.tagline,
+      address: { "@type": "PostalAddress", addressRegion: "LA", addressCountry: "US" },
+      areaServed,
+      knowsAbout: company.knowsAbout,
       email: company.email,
       telephone: company.phoneE164,
       contactPoint: {
@@ -35,16 +65,26 @@ const structuredData = {
       },
     },
     {
-      "@type": canonical.pathname === "/contact/" ? "ContactPage" : "WebPage",
+      "@type": "WebSite",
+      "@id": websiteId,
+      url: `${company.domain}/`,
+      name: company.name,
+      alternateName: "NTS",
+      publisher: { "@id": organizationId },
+    },
+    {
+      "@type": canonical.pathname === "/contact/" ? "ContactPage" : canonical.pathname === "/about/" ? "AboutPage" : "WebPage",
       "@id": canonical.href,
       url: canonical.href,
-      name: `${title} | NTS`,
+      name: pageTitle,
       description,
+      isPartOf: { "@id": websiteId },
       about: { "@id": organizationId },
     },
+    ...(breadcrumb ? [breadcrumb] : []),
     ...(serviceName ? [{
       "@type": "Service", name: serviceName, description, url: canonical.href,
-      provider: { "@id": organizationId }, areaServed: "Louisiana",
+      provider: { "@id": organizationId }, areaServed,
     }] : []),
   ],
 };
@@ -58,7 +98,7 @@ const structuredData = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION} />}
     <meta name="theme-color" content="#0B1018" />
-    <title>{title} | NTS</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     {!isNotFound && <link rel="canonical" href={canonical} />}
@@ -67,7 +107,8 @@ const structuredData = {
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={company.name} />
-    <meta property="og:title" content={`${title} | NTS`} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta
@@ -81,6 +122,8 @@ const structuredData = {
       content="Nemunas Technological Solutions — Engineering the Future."
     />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
     {!noindex && (
       <script
         type="application/ld+json"

@@ -7,7 +7,7 @@ export const getStaticPaths = () => services.filter(service => service.slug !== 
 const { service } = Astro.props;
 const quote = `/contact/?service=${service.slug}`;
 ---
-<Layout title={service.name} description={service.description} serviceName={service.name}>
+<Layout title={service.seoTitle ?? service.name} description={service.seoDescription ?? service.description} serviceName={service.name}>
   <PageHeader eyebrow="NTS TECHNOLOGY SOLUTIONS" title={service.name} description={service.description} />
   <section class="container prose commercial-detail">
     <h2>{service.slug === "website-development" ? "Website packages" : "What we can scope"}</h2>
