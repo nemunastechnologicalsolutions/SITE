@@ -6,6 +6,14 @@ export const company = {
   domain: "https://nemunasts.com",
   tagline: "Engineering the Future.",
   location: "Louisiana, USA",
+  description:
+    "Nemunas Technological Solutions builds and restores websites, develops business software and automation, and produces commercial photography and video for businesses in Louisiana.",
+  // Cities already named in the site's service copy. Update if the service area changes.
+  serviceCities: ["Shreveport", "Bossier City"],
+  knowsAbout: [
+    "Website development", "Website restoration", "Custom software", "Business automation",
+    "AI receptionists", "IT solutions", "Commercial photography", "Video production",
+  ],
   // Official business contact details supplied by the owner.
   email: ntsEmail,
   phone: "(732) 239-3230",

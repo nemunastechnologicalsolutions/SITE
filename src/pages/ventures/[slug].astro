@@ -6,7 +6,7 @@ import { ventures } from "../../config";
 export const getStaticPaths = () => ventures.map(venture => ({ params: { slug: venture.name.toLowerCase() }, props: { venture } }));
 const { venture } = Astro.props;
 ---
-<Layout title={venture.name} description={venture.description}>
+<Layout title={`${venture.name}: ${venture.category}`} description={venture.description}>
   <PageHeader eyebrow={venture.category} title={venture.name} description={venture.description} />
   <section class="container venture-detail">
     <VentureLogo venture={venture} detail />
