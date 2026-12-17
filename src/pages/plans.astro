@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Button from "../components/Button.astro";
-import { annualDiscount, monthlyPlans, trialDays } from "../services.js";
+import { annualDiscount, monthlyPlans } from "../services.js";
 ---
 <Layout
   title="Monthly Website & Local Marketing Plans"
@@ -12,7 +12,7 @@ import { annualDiscount, monthlyPlans, trialDays } from "../services.js";
   <PageHeader
     eyebrow="MONTHLY PLANS"
     title="One monthly plan. Fewer missed customers."
-    description={`Try any plan free for ${trialDays} days. Each plan includes everything in the plan before it, and paying yearly saves ${annualDiscount}.`}
+    description={`We build your new site first and show you how it improves on your old one. You pay only if you want it. Each plan includes everything in the plan before it, and paying yearly saves ${annualDiscount}.`}
   />
   <section class="container commercial-detail" aria-labelledby="plan-options">
     <h2 id="plan-options" class="sr-only">Plan options</h2>
@@ -26,14 +26,14 @@ import { annualDiscount, monthlyPlans, trialDays } from "../services.js";
           <p>{plan.summary}</p>
           {plan.includes && <p class="plan-includes">Everything in {plan.includes}, plus:</p>}
           <ul>{plan.features.map((feature) => <li>{feature}</li>)}</ul>
-          <Button href={`/contact/?service=${plan.service}&plan=${plan.name.toLowerCase()}#project-inquiry`}>Start your free {trialDays} days</Button>
+          <Button href={`/contact/?service=${plan.service}&plan=${plan.name.toLowerCase()}#project-inquiry`}>Ask about {plan.name}</Button>
         </article>
       ))}
     </div>
     <h2>Good to know</h2>
     <ul>
-      <li>Your first {trialDays} days are free. If the plan isn't right for you, cancel before the trial ends and you owe nothing.</li>
-      <li>After the trial, pay monthly, or pay yearly and save {annualDiscount}. Yearly plans renew each year.</li>
+      <li>We build your new site first and show you how it compares with your current one. If you don't want it, you don't pay.</li>
+      <li>Pay monthly, or pay yearly and save {annualDiscount}. Yearly plans renew each year.</li>
       <li>Google Ads spend is paid directly to Google and billed separately from the {monthlyPlans[2].name} plan fee.</li>
       <li>Search rankings and Maps placement depend on Google. We do the work that improves visibility; we do not guarantee positions.</li>
       <li>Text messages go to the phone number you choose.</li>

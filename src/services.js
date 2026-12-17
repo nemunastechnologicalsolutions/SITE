@@ -60,9 +60,8 @@ export const services = [
 ];
 
 // Monthly plans. Each tier includes everything in the tier before it.
-// Yearly = 12 months less 15%, rounded down to the dollar. First 30 days free.
+// Yearly = 12 months less 15%, rounded down to the dollar. We build the site first; the client pays only if they want it.
 export const annualDiscount = '15%';
-export const trialDays = 30;
 export const monthlyPlans = [
   { name: 'Launch', price: '$297', yearly: '$3,029', service: 'website-development', summary: 'A professional website that answers customers when you can’t.', features: ['Managed business website, hosted and maintained', 'Website chat widget that texts each message to your phone', 'Missed-call text-back: callers you miss get an automatic text', 'Ongoing updates and support'] },
   { name: 'Local', price: '$497', yearly: '$5,069', service: 'website-development', includes: 'Launch', summary: 'Get found by nearby customers searching on Google.', features: ['Local SEO for your website', 'Google Business Profile setup and management', 'Google Maps visibility work'] },

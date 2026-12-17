@@ -2,7 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import Button from "../../components/Button.astro";
-import { monthlyPlans, services, trialDays } from "../../services.js";
+import { monthlyPlans, services } from "../../services.js";
 export const getStaticPaths = () => services.filter(service => service.slug !== "creative-services").map(service => ({ params: { slug: service.slug }, props: { service } }));
 const { service } = Astro.props;
 const quote = `/contact/?service=${service.slug}`;
@@ -14,7 +14,7 @@ const quote = `/contact/?service=${service.slug}`;
     {service.features && <ul>{service.features.map(feature => <li>{feature}</li>)}</ul>}
     {service.note && <p>{service.note}</p>}
     {service.slug === "website-development" && <>
-      <p>Websites are offered as monthly plans that include hosting, updates and support. Your first {trialDays} days are free.</p>
+      <p>Websites are offered as monthly plans that include hosting, updates and support. We build your new site first, and you pay only if you want it.</p>
       <ul>{monthlyPlans.map(plan => <li><strong>{plan.name}</strong>, {plan.price}/month: {plan.summary}</li>)}</ul>
       <a class="text-link" href="/plans/">Compare monthly plans ↗</a>
     </>}
