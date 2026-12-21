@@ -1,0 +1,236 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Button from "../../components/Button.astro";
+import VentureLogo from "../../components/VentureLogo.astro";
+import { ventures } from "../../config";
+const veyra = ventures.find(venture => venture.name === "VEYRA")!;
+const pillars = [
+  ["See it think", "A live visualizer turns every reply into light. A glowing timeline flares as each layer of the model works, branches split off as it weighs its options, and you can zoom all the way in to the individual neurons firing in real time."],
+  ["Local first", "VEYRA runs an open AI model on a single desktop graphics card. Everyday questions are answered on the machine itself. Heavier work goes to a faster cloud model, and if either one is unavailable, the other takes over."],
+  ["Learns new abilities, on your terms", "Ask for something it can't do yet and VEYRA writes the new ability, tests it in a locked-down sandbox, installs it, and tells you when it's ready. Upgrades it thinks of on its own wait for your approval."],
+];
+const guardrails = [
+  "Asks before it deletes, sends, or pays for anything.",
+  "Cannot give itself administrator access.",
+  "Tests every new ability in an offline sandbox first.",
+  "Logs every change, and every change can be undone.",
+];
+---
+<Layout title="VEYRA: Intelligence Beyond" description="VEYRA is an early AI prototype from Nemunas Technological Solutions: a local-first assistant you can watch think, that builds its own abilities with your approval.">
+  <section class="veyra-hero" aria-labelledby="veyra-title">
+    <video class="veyra-hero-video" autoplay muted loop playsinline preload="metadata" poster="/ventures/veyra/veyra-hero-poster.webp" aria-hidden="true">
+      <source src="/ventures/veyra/veyra-hero.mp4" type="video/mp4" />
+    </video>
+    <div class="container veyra-hero-copy">
+      <p class="eyebrow">VEYRA · {veyra.category} · Early prototype</p>
+      <h1 id="veyra-title">Intelligence Beyond.</h1>
+      <p class="lead">An AI you can watch think. VEYRA runs on its own hardware, shows every thought as it forms, and learns new skills only when you say yes.</p>
+      <div class="button-row">
+        <Button href="#how-it-works">See how it works</Button>
+        <Button href="/contact/" secondary>Talk to NTS</Button>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="container veyra-pillars" aria-label="What VEYRA does">
+    {pillars.map(([name, details], index) => (
+      <article>
+        <span class="mono">0{index + 1}</span>
+        <h2>{name}</h2>
+        <p>{details}</p>
+      </article>
+    ))}
+  </section>
+
+  <section class="container veyra-showcase" aria-labelledby="veyra-visualizer">
+    <div>
+      <p class="eyebrow">The visualizer</p>
+      <h2 id="veyra-visualizer">Every answer, in motion.</h2>
+      <p>Most AI is a black box. VEYRA's monitor shows the model at work: the bright core is the path to the answer, the branches are the possibilities it considered, and the brightest points are neurons firing right now.</p>
+    </div>
+    <figure>
+      <img src="/ventures/veyra/veyra-timeline.webp" width="1920" height="1080" loading="lazy" alt="VEYRA's visualizer: a glowing violet timeline with branching fibers on a deep indigo background." />
+      <figcaption>The timeline flares as each layer of the model works.</figcaption>
+    </figure>
+    <figure>
+      <img src="/ventures/veyra/veyra-neurons.webp" width="1920" height="1080" loading="lazy" alt="A close-up of VEYRA's visualizer showing individual glowing points, each one a neuron in the model." />
+      <figcaption>Zoomed in: each point is one neuron, and the white ones are firing.</figcaption>
+    </figure>
+  </section>
+
+  <section class="container veyra-guardrails" aria-labelledby="veyra-rules">
+    <div>
+      <VentureLogo venture={veyra} detail />
+    </div>
+    <div>
+      <h2 id="veyra-rules">Capable, with rules.</h2>
+      <p>VEYRA can extend itself, so the limits are built in from the start.</p>
+      <ul>
+        {guardrails.map(rule => <li>{rule}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="container commercial-detail veyra-status" aria-labelledby="veyra-today">
+    <h2 id="veyra-today">Where VEYRA is today</h2>
+    <p>VEYRA is a working prototype running on one workstation at NTS. It isn't for sale, there's no public access yet, and no release date has been announced. This website doesn't connect to it.</p>
+    <p>Want AI working in your business now? NTS already builds website chat assistants, missed-call text-back, and business automation.</p>
+    <div class="button-row">
+      <Button href="/contact/">Talk to NTS</Button>
+      <a class="text-link" href="/ventures/">Explore all NTS ventures</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .veyra-hero {
+    position: relative;
+    min-height: min(88vh, 820px);
+    display: grid;
+    align-items: end;
+    overflow: hidden;
+    background: #07040f;
+    border-bottom: 1px solid #59437f;
+  }
+  .veyra-hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .veyra-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(7, 4, 15, 0.82) 0%, rgba(7, 4, 15, 0.45) 45%, rgba(7, 4, 15, 0) 75%),
+      linear-gradient(180deg, rgba(7, 4, 15, 0) 0%, rgba(7, 4, 15, 0.1) 40%, rgba(11, 16, 24, 0.92) 100%);
+  }
+  .veyra-hero-copy {
+    position: relative;
+    z-index: 1;
+    padding-block: clamp(3rem, 8vw, 6rem);
+  }
+  .veyra-hero h1 {
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    margin-block: 0.5rem 1rem;
+    background: linear-gradient(90deg, #f3eaff, #b983ff 55%, #4f9bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .veyra-hero .lead {
+    max-width: 46ch;
+    color: #d9d2ea;
+  }
+  @media (max-width: 760px) {
+    .veyra-hero::after {
+      background: linear-gradient(180deg, rgba(7, 4, 15, 0.1) 0%, rgba(7, 4, 15, 0.7) 45%, rgba(11, 16, 24, 0.96) 100%);
+    }
+  }
+  .veyra-hero .eyebrow {
+    color: #b983ff;
+  }
+  .veyra-pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    margin-block: clamp(2.5rem, 6vw, 4.5rem);
+    background: #59437f;
+    border: 1px solid #59437f;
+  }
+  .veyra-pillars article {
+    padding: clamp(1.4rem, 3vw, 2.2rem);
+    background: linear-gradient(160deg, #1b1530, #111b27 80%);
+  }
+  .veyra-pillars .mono {
+    color: #b983ff;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+  }
+  .veyra-pillars h2 {
+    font-size: 1.35rem;
+    margin-block: 0.6rem 0.75rem;
+  }
+  .veyra-pillars p,
+  .veyra-showcase p,
+  .veyra-guardrails p,
+  .veyra-guardrails li {
+    color: var(--muted);
+  }
+  .veyra-showcase {
+    display: grid;
+    gap: clamp(1.2rem, 3vw, 2rem);
+    padding-block: clamp(2rem, 5vw, 4rem);
+  }
+  .veyra-showcase > div {
+    max-width: 62ch;
+  }
+  .veyra-showcase h2,
+  .veyra-guardrails h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    margin-block: 0.5rem 1rem;
+  }
+  .veyra-showcase figure {
+    margin: 0;
+  }
+  .veyra-showcase img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #59437f;
+    border-radius: 6px;
+    box-shadow: 0 0 60px rgba(138, 92, 255, 0.18);
+  }
+  .veyra-showcase figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .veyra-guardrails {
+    display: grid;
+    grid-template-columns: minmax(0, 220px) 1fr;
+    gap: clamp(1.5rem, 5vw, 4rem);
+    align-items: center;
+    padding-block: clamp(2rem, 5vw, 4rem);
+    border-block: 1px solid #59437f;
+  }
+  .veyra-guardrails ul {
+    margin: 1.2rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.7rem;
+  }
+  .veyra-guardrails li {
+    padding-left: 1.6rem;
+    position: relative;
+  }
+  .veyra-guardrails li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 0.7rem;
+    height: 2px;
+    background: linear-gradient(90deg, #8a5cff, #4f9bff);
+  }
+  .veyra-status .button-row {
+    align-items: center;
+    gap: 1.5rem;
+  }
+  @media (max-width: 760px) {
+    .veyra-guardrails {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .veyra-hero-video {
+      display: none;
+    }
+    .veyra-hero {
+      background: #07040f url("/ventures/veyra/veyra-hero-poster.webp") center / cover;
+    }
+  }
+</style>
