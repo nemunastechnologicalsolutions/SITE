@@ -3,7 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import VentureLogo from "../../components/VentureLogo.astro";
 import { ventures } from "../../config";
-export const getStaticPaths = () => ventures.map(venture => ({ params: { slug: venture.name.toLowerCase() }, props: { venture } }));
+export const getStaticPaths = () => ventures.filter(venture => venture.name !== "VEYRA").map(venture => ({ params: { slug: venture.name.toLowerCase() }, props: { venture } }));
 const { venture } = Astro.props;
 ---
 <Layout title={`${venture.name}: ${venture.category}`} description={venture.description}>
