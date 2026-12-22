@@ -10,25 +10,25 @@ export const mediaServices = [
 
 export const services = [
   {
-    slug: 'website-development', seoTitle: 'Website Development in Shreveport & Louisiana', seoDescription: 'Responsive small-business websites with clear content, inquiry forms, and room to grow, built for businesses in Shreveport, Bossier City, and across Louisiana.', name: 'Website Development', price: 'From $297/month',
+    slug: 'website-development', seoTitle: 'Website Development for Small Businesses', seoDescription: 'Responsive small-business websites with clear content, inquiry forms, and room to grow, built for businesses nationwide.', name: 'Website Development', price: 'From $297/month',
     summary: 'Responsive business websites with clear content, inquiry forms, and room to grow.',
-    description: 'Website development for small businesses in Shreveport, Bossier City, and across Louisiana.',
+    description: 'Website development for small businesses nationwide.',
   },
   {
-    slug: 'ai-receptionists', seoTitle: 'AI Receptionists for Small Businesses', seoDescription: 'AI phone answering for Louisiana small businesses, set up around your hours, common questions, appointment scheduling, and human escalation rules.', name: 'AI Receptionists', price: 'From $299 setup + $149/month',
+    slug: 'ai-receptionists', seoTitle: 'AI Receptionists for Small Businesses', seoDescription: 'AI phone answering for small businesses nationwide, set up around your hours, common questions, appointment scheduling, and human escalation rules.', name: 'AI Receptionists', price: 'From $299 setup + $149/month',
     summary: 'Automated phone answering configured around your business hours, questions, and escalation rules.',
     description: 'Set up AI phone answering around the way your team handles calls.',
     features: ['Automated telephone answering', 'Business-specific knowledge and frequently asked questions', 'Appointment scheduling', 'Call summaries', 'Human escalation', 'Ongoing configuration and management'],
     note: 'Capabilities depend on the selected provider and integrations. Your quote will specify included usage, how it is measured, and overage fees before service can be purchased.',
   },
   {
-    slug: 'it-solutions', seoTitle: 'IT Solutions for Louisiana Small Businesses', name: 'IT Solutions', price: 'By quotation',
+    slug: 'it-solutions', seoTitle: 'IT Solutions for Small Businesses', name: 'IT Solutions', price: 'By quotation',
     summary: 'Help setting up workstations, small-business networks, and the systems your team uses every day.',
-    description: 'Small-business IT solutions in Louisiana, from workstation setup to technology consulting.',
+    description: 'Small-business IT solutions, from workstation setup to technology consulting.',
     features: ['Computer and workstation installation', 'Small-business network configuration', 'Technical troubleshooting', 'Technology consulting', 'Hardware and software integration', 'Contractor-coordinated on-site services, subject to location, scope, and verified contractor availability'],
   },
   {
-    slug: 'business-automation', seoTitle: 'Business Automation & Workflow Tools', seoDescription: 'Business automation for Louisiana small businesses: connect the tools you already use for customer intake, scheduling, and day-to-day admin work.', name: 'Business Automation', price: 'By quotation',
+    slug: 'business-automation', seoTitle: 'Business Automation & Workflow Tools', seoDescription: 'Business automation for small businesses nationwide: connect the tools you already use for customer intake, scheduling, and day-to-day admin work.', name: 'Business Automation', price: 'By quotation',
     summary: 'Connect the tools your team already uses and reduce repetitive administrative work.',
     description: 'Business automation for customer intake, scheduling, and day-to-day workflows.',
     features: ['Workflow automation', 'Appointment management', 'Customer intake systems', 'Administrative automation', 'AI integration', 'Custom software solutions'],
@@ -41,7 +41,7 @@ export const services = [
     note: 'Recovery depends on available backups, account access, and what can be verified during an initial assessment.',
   },
   {
-    slug: 'software-development', seoTitle: 'Custom Software & Web Apps', seoDescription: 'Custom software and web applications scoped around your business workflows, from internal dashboards to customer-facing tools, for Louisiana teams.', name: 'Custom Software & Web Applications', price: 'By quotation',
+    slug: 'software-development', seoTitle: 'Custom Software & Web Apps', seoDescription: 'Custom software and web applications scoped around your business workflows, from internal dashboards to customer-facing tools, for teams nationwide.', name: 'Custom Software & Web Applications', price: 'By quotation',
     summary: 'Build tools around your operations, from internal dashboards to customer-facing web applications.',
     description: 'Scope and build custom software and web applications around your business workflows.',
     features: ['Requirements and workflow design', 'Internal dashboards and customer-facing tools', 'API and data integration', 'Testing, deployment, and handoff'],
