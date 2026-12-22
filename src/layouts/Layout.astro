@@ -18,10 +18,7 @@ const isNotFound = /^\/404(?:\.html|\/)?$/.test(Astro.url.pathname);
 const canonical = new URL(isNotFound ? "/404.html" : Astro.url.pathname.replace(/\/?$/, "/"), company.domain);
 const organizationId = `${company.domain}/#organization`;
 const websiteId = `${company.domain}/#website`;
-const areaServed = [
-  ...company.serviceCities.map(name => ({ "@type": "City", name, containedInPlace: { "@type": "State", name: "Louisiana" } })),
-  { "@type": "State", name: "Louisiana" },
-];
+const areaServed = { "@type": "Country", name: "United States" };
 const breadcrumbLabels: Record<string, string> = {
   services: "Services", ventures: "Ventures", portfolio: "Portfolio",
 };
@@ -52,7 +49,7 @@ const structuredData = {
       image: new URL("/social-card.png", company.domain).href,
       description: company.description,
       slogan: company.tagline,
-      address: { "@type": "PostalAddress", addressRegion: "LA", addressCountry: "US" },
+      address: { "@type": "PostalAddress", addressCountry: "US" },
       areaServed,
       knowsAbout: company.knowsAbout,
       email: company.email,
