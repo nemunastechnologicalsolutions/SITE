@@ -74,10 +74,13 @@ async function startMark(root: HTMLElement) {
   root.replaceChildren(group);
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) draw(3);
   else {
+    // Start with the whole word showing, so a page opened in the background is never blank.
+    const from = 0.8;
     let start = 0;
+    draw(from);
     const step = (time: number) => {
       start ||= time;
-      draw(Math.min(3, (time - start) / 1000));
+      draw(Math.min(3, from + (time - start) / 1000));
       if (now < 3) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
