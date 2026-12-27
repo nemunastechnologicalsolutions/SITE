@@ -1,55 +1,45 @@
 export {};
-/* The opening film: plays silently, rests on the logo at the end, and starts over with sound when asked. */
-const film = document.querySelector<HTMLVideoElement>("#boss-film");
-if (film) {
-  const hero = film.closest<HTMLElement>(".boss-hero")!;
-  const sound = hero.querySelector<HTMLButtonElement>("#boss-sound")!;
-  const pause = hero.querySelector<HTMLButtonElement>("#boss-pause")!;
-  const turnsWhite = 28.3; // When the film cuts from the dark shop to the white logo.
+/* The opening: a silent scene loops behind the title, and the corner button opens the full ad with sound. */
+const scene = document.querySelector<HTMLVideoElement>("#boss-scene");
+const dialog = document.querySelector<HTMLDialogElement>("#boss-ad");
+if (scene && dialog) {
+  const pause = document.querySelector<HTMLButtonElement>("#boss-pause")!;
+  const ad = dialog.querySelector("video")!;
+  const icon = pause.querySelector("path")!;
+  const bars = icon.getAttribute("d")!;
   let stopped = false; // The visitor paused it, so scrolling back must not restart it.
-  let resting = false; // Showing the still because the film has not been allowed to play.
+  let visible = false;
 
+  const rest = () => { stopped = true; scene.poster = scene.dataset.still!; };
+  const run = () => {
+    if (stopped || !visible || dialog.open) scene.pause();
+    else scene.play().catch((error: DOMException) => { if (error.name === "NotAllowedError") rest(); });
+  };
   const show = () => {
-    hero.classList.toggle("light", resting || film.currentTime > turnsWhite);
-    sound.textContent = film.muted ? "Play with sound" : "Mute";
-    pause.textContent = film.ended ? "Watch again" : film.paused ? "Play" : "Pause";
+    icon.setAttribute("d", stopped ? "M8 5v14l11-7z" : bars);
+    pause.setAttribute("aria-label", stopped ? "Play the background video" : "Pause the background video");
   };
-  const rest = () => {
-    resting = stopped = true;
-    film.poster = film.dataset.still!;
-    show();
-  };
-  const play = () => film.play().catch((error: DOMException) => {
-    if (error.name === "NotAllowedError" && film.currentTime === 0) rest();
-  });
-  const follow = () => {
-    show();
-    if (!film.paused) requestAnimationFrame(follow);
-  };
-  film.addEventListener("playing", () => { resting = false; follow(); });
-  for (const event of ["pause", "ended", "seeked", "volumechange"]) film.addEventListener(event, show);
+  scene.addEventListener("pause", show);
+  scene.addEventListener("play", show);
+  pause.addEventListener("click", () => { stopped = !stopped; run(); show(); });
 
-  sound.addEventListener("click", () => {
-    film.muted = !film.muted;
-    if (film.muted) return;
-    film.currentTime = 0;
-    stopped = false;
-    play();
+  document.querySelector("#boss-watch")!.addEventListener("click", () => {
+    dialog.showModal();
+    run();
+    ad.currentTime = 0;
+    ad.play().catch(() => {}); // The ad has its own play button if this is refused.
   });
-  pause.addEventListener("click", () => {
-    stopped = !film.paused;
-    if (stopped) film.pause();
-    else play();
+  dialog.querySelector("button")!.addEventListener("click", () => dialog.close());
+  ad.addEventListener("ended", () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    dialog.close();
   });
+  dialog.addEventListener("close", () => { ad.pause(); run(); });
 
-  hero.querySelector<HTMLElement>(".boss-film-controls")!.hidden = false;
+  document.querySelector<HTMLElement>(".boss-corner")!.hidden = false;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) rest();
   show();
-  // Only run while it is on screen, so it never talks over the demo.
-  new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) film.pause();
-    else if (!stopped && !film.ended) play();
-  }, { threshold: 0.25 }).observe(film);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; run(); }, { threshold: 0.1 }).observe(scene);
 }
 
 const form = document.querySelector<HTMLFormElement>("#early-access-form");

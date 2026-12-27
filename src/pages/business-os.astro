@@ -11,20 +11,27 @@ const plans = [
 ---
 <Layout title="Business OS (BOSS)" description="Business OS, or BOSS, is an assistant NTS is building to handle office work for small businesses. Try the sample demo and join the early access list.">
   <div class="boss">
-    <section class="boss-hero" aria-label="BOSS film">
-      <video id="boss-film" muted playsinline preload="metadata" data-still="/business-os/boss-ad-end.webp" aria-label="A 36 second film. Calls, late invoices and low stock pile up in a small shop until BOSS connects it all and asks before it orders parts. It ends on the BOSS logo and the line: You’re still the boss.">
+    <section class="boss-hero">
+      <video id="boss-scene" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" data-still="/business-os/boss-scene.webp">
+        <source src="/business-os/boss-scene-720.mp4" type="video/mp4" media="(max-width: 900px)" />
+        <source src="/business-os/boss-scene-1080.mp4" type="video/mp4" />
+      </video>
+      <h1 aria-label="Business OS">Business<span>OS</span></h1>
+      <div class="boss-corner" hidden>
+        <button id="boss-pause" type="button" aria-label="Pause the background video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg></button>
+        <button id="boss-watch" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>Watch the ad</button>
+      </div>
+    </section>
+    <dialog id="boss-ad" aria-label="BOSS ad">
+      <video controls playsinline preload="none" aria-label="A 36 second ad with captions. Calls, late invoices and low stock pile up in a small shop until BOSS connects it all and asks before it orders parts. It ends on the BOSS logo and the line: You’re still the boss.">
         <source src="/business-os/boss-ad-720.mp4" type="video/mp4" media="(max-width: 900px)" />
         <source src="/business-os/boss-ad-1080.mp4" type="video/mp4" />
       </video>
-      <noscript><img src="/business-os/boss-ad-end.webp" alt="BOSS. You’re still the boss." /></noscript>
-      <div class="boss-film-controls" hidden>
-        <button id="boss-sound" type="button">Play with sound</button>
-        <button id="boss-pause" type="button">Pause</button>
-      </div>
-    </section>
+      <button type="button" aria-label="Close the ad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+    </dialog>
 
     <section class="boss-intro">
-      <h1>Don’t learn software. Just say what you need.</h1>
+      <h2>Don’t learn software. Just say what you need.</h2>
       <p>Business OS, or BOSS, is an assistant we’re building to do the office work for small businesses. It’s in early development, and you can try a sample of it here.</p>
       <div class="boss-buttons">
         <a class="boss-go" href="#demo">Try the demo</a>
@@ -88,19 +95,24 @@ const plans = [
   .boss p { color: var(--quiet); font-size: clamp(1.0625rem, 1.5vw, 1.3rem); line-height: 1.5; text-wrap: pretty; }
   .boss section { padding: clamp(80px, 11vw, 170px) var(--gutter) 0; scroll-margin-top: 0; }
 
-  .boss .boss-hero { position: relative; height: 100svh; min-height: 340px; padding: 0; background: #02050c; transition: background .3s; }
-  .boss .boss-hero.light { background: #fcfffc; }
-  .boss-hero :is(video, img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-  /* A little wider than the film: fill the screen. Any wider and the captions would be cut off. */
-  @media (min-aspect-ratio: 16/9) and (max-aspect-ratio: 19/10) { .boss-hero video { object-fit: cover; } }
-  .boss-film-controls { position: absolute; right: var(--gutter); bottom: clamp(20px, 4vh, 40px); display: flex; gap: 8px; }
-  .boss-film-controls[hidden] { display: none; }
-  .boss-film-controls button { min-height: 48px; padding: 12px 22px; border: 0; border-radius: 99px; background: #26262c; color: #fff; font: 500 1rem/1.4 "BOSS Inter", sans-serif; cursor: pointer; transition: background .2s; }
-  .boss-film-controls button:hover { background: #3a3a42; }
-  .boss-film-controls #boss-sound { background: var(--go); }
-  .boss-film-controls #boss-sound:hover { background: #0f49dc; }
+  .boss .boss-hero { position: relative; display: grid; place-items: center; height: 100svh; min-height: 340px; padding: 0; overflow: hidden; background: #02050c; }
+  /* This cut still has captions along the bottom, so the last 18% hangs below the edge. */
+  .boss-hero video { position: absolute; top: 0; left: 0; width: 100%; height: 122%; object-fit: cover; }
+  .boss-hero::after { content: ""; position: absolute; inset: 0; background: #0c142652; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  .boss h1 { position: relative; z-index: 1; color: #fff; font-size: clamp(3.4rem, 13.5vw, 13rem); font-weight: 700; line-height: 1; letter-spacing: -.045em; }
+  .boss h1 span { color: #5487ff; }
+  .boss-corner { position: absolute; z-index: 1; right: var(--gutter); bottom: clamp(20px, 4vh, 40px); display: flex; gap: 8px; }
+  .boss-corner[hidden] { display: none; }
+  .boss-corner button, #boss-ad button { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 48px; min-height: 48px; padding: 0; border: 0; border-radius: 99px; background: #26262ce6; color: #fff; font: 500 1rem/1 "BOSS Inter", sans-serif; cursor: pointer; transition: background .2s; }
+  .boss-corner button:hover, #boss-ad button:hover { background: #44444e; }
+  .boss-corner #boss-watch { padding: 0 22px 0 14px; }
+  .boss-corner svg, #boss-ad svg { width: 22px; height: 22px; fill: currentColor; }
+  #boss-ad { width: 100%; height: 100%; max-width: none; max-height: none; padding: 0; border: 0; background: #000; }
+  #boss-ad video { display: block; width: 100%; height: 100%; object-fit: contain; }
+  #boss-ad button { position: absolute; top: 20px; right: 20px; }
+  #boss-ad svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
   .boss .boss-intro { display: grid; justify-items: center; text-align: center; }
-  .boss h1 { max-width: 13em; font-size: clamp(2.3rem, 5vw, 4.6rem); }
+  .boss .boss-intro h2 { max-width: 13em; font-size: clamp(2.3rem, 5vw, 4.6rem); }
   .boss .boss-intro > p { max-width: 36em; margin-top: 24px; text-wrap: balance; }
   .boss-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 32px; }
   .boss-go, .boss-quiet { min-height: 52px; padding: 14px 28px; border: 0; border-radius: 99px; background: var(--go); color: #fff; font-size: 1.0625rem; font-weight: 500; cursor: pointer; transition: background .2s; }
@@ -141,7 +153,6 @@ const plans = [
   .boss-join button { justify-self: start; }
   .boss :is(a, button, input, textarea):focus-visible { outline: 3px solid #8fb0ff; outline-offset: 2px; }
   .boss + :global(*) { margin-top: 0; }
-  @media (max-aspect-ratio: 1/1) { .boss-film-controls { right: 0; left: 0; justify-content: center; bottom: 48px; } }
   @media (max-width: 760px) {
     .boss .boss-join, .boss-plans dl div { grid-template-columns: minmax(0, 1fr); }
     .boss-demo { padding-inline: 10px !important; }
