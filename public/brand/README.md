@@ -10,7 +10,8 @@ The supplied PNG originals are retained unchanged in this directory:
 | `NTS_Original_Brand_Board.png`             | Brand reference retained; not downloaded by site visitors.                                    |
 | `avenor-logo.png`                          | Official orange-red AVENOR artwork, including lettering and tagline.                          |
 | `veyra-logo.png`                           | Official purple-blue VEYRA artwork, including lettering and tagline.                          |
-| `wearesane-logo.png`                       | Official monochrome WEARESANE artwork.                                                        |
+| `wearesane-wordmark.png`                   | Current WEARESANE logo: the lowercase wordmark from wearesane.co with its light blue dot.     |
+| `wearesane-logo.png`                       | Earlier brush-eye WEARESANE artwork, kept for reference; no longer used on the site.          |
 
 `optimized/` contains responsive, lossless WebP delivery copies. Intrinsic image
 sizes and crop bounds are recorded in `optimized/manifest.json`. Cropping removes
@@ -21,8 +22,8 @@ modes are applied to the logos. Logo slots use `object-fit: contain`.
 
 Corporate colors remain blue `#0057B8`, green `#1E8E3E`, and background `#0B1018`.
 AVENOR accents are `#FF6A00` / `#D6341F`; VEYRA accents are `#8A5CFF` / `#B983FF`
-with the supplied electric blue in its artwork. WEARESANE retains its monochrome
-artwork and neutral section accents. Venture accents are scoped to their sections/cards.
+with the supplied electric blue in its artwork. WEARESANE uses black
+with the light blue `#89CFF0`. Venture accents are scoped to their sections/cards.
 
 `src/config.ts` selects the artwork and venture metadata. `CorporateLogo.astro`
 uses the supplied transparent standalone emblem at every breakpoint, so neither

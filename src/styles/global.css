@@ -183,7 +183,8 @@ a.panel:hover { background: var(--surface-high); }
 .venture-logo--detail img { width: 280px; height: 240px; }
 .avenor { --venture-accent: #ff6a00; --venture-ground: linear-gradient(140deg, #2d1b15, #14161c 75%); }
 .veyra { --venture-accent: #b983ff; --venture-ground: linear-gradient(140deg, #251b3a, #131a29 75%); }
-.wearesane { --venture-accent: #e7e9f0; --venture-ground: linear-gradient(140deg, #262933, #151b25 75%); }
+.wearesane { --venture-accent: #89cff0; --venture-ground: #000; }
+.wearesane .venture-logo--detail img { width: 340px; }
 .venture-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 12px; scroll-margin-top: 100px; }
 .venture-detail > div { min-height: clamp(300px, 34vw, 560px); padding: clamp(24px, 3.4vw, 56px); border-radius: var(--radius); background: var(--surface); }
 .venture-detail > .venture-art { background: var(--venture-ground); }

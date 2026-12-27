@@ -11,7 +11,7 @@ const sources = {
   "nts-emblem": "NTS_N_Transparent.png",
   avenor: "avenor-logo.png",
   veyra: "veyra-logo.png",
-  wearesane: "wearesane-logo.png",
+  "wearesane-wordmark": "wearesane-wordmark.png",
 };
 const manifest = {};
 for (const [name, file] of Object.entries(sources)) {

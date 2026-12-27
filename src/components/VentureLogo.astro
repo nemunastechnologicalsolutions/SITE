@@ -5,15 +5,16 @@ interface Props {
   detail?: boolean;
 }
 const { venture, detail = false } = Astro.props;
+const heights: Record<string, number> = { AVENOR: 509, VEYRA: 512, WEARESANE: 62 };
 ---
 
 <div class:list={["venture-logo", { "venture-logo--detail": detail }]}>
   <img
     src={venture.logo}
     srcset={venture.logoSet}
-    sizes={detail ? "240px" : "196px"}
+    sizes={detail ? "340px" : "220px"}
     width="512"
-    height={venture.name === "AVENOR" ? "509" : "512"}
+    height={heights[venture.name]}
     alt={`${venture.name} official logo`}
     loading="lazy"
     decoding="async"

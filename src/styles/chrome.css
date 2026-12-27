@@ -75,7 +75,7 @@
 .site-menu p { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 24px; font-size: .95rem; }
 .site-menu p a { overflow-wrap: anywhere; }
 .site-menu p a:hover { color: #fff; }
-body:not(:has(.home-hero, .veyra-hero)) main { padding-top: 84px; }
+body:not(:has(.home-hero, .veyra-hero, .sane-hero)) main { padding-top: 84px; }
 
 .base { margin-top: clamp(72px, 9vw, 140px); padding: 48px var(--gutter) 28px; }
 .base-main { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 48px 80px; }
