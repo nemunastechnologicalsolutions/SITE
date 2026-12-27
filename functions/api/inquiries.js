@@ -1,5 +1,5 @@
 import { readFields, sendNotification } from '../_shared/forms.js';
-import { contactMethods, inquiryBudgets, inquiryServices, production, technology } from '../../src/inquiry.js';
+import { contactMethods, earlyAccess, inquiryBudgets, inquiryServices, production, technology } from '../../src/inquiry.js';
 import { assistantTasks, coverages, planOptions, timelines, validZip } from '../../src/quote.js';
 
 const windowMs = 15 * 60 * 1000;
@@ -38,8 +38,11 @@ export async function handleInquiry(request, env, { send = fetch, defer } = {}) 
   const email = read('email');
   const phone = read('phone');
   const method = read('method');
-  const budget = read('budget');
-  const timeline = read('timeline');
+  // The early access list has no project to scope, so it asks for the trade instead.
+  const joining = service === earlyAccess;
+  const trade = joining ? read('trade') : '';
+  const budget = joining ? '' : read('budget');
+  const timeline = joining ? '' : read('timeline');
   const message = read('message');
   const privacy = read('privacy');
   const location = production.includes(service) ? read('location') : '';
@@ -65,9 +68,10 @@ export async function handleInquiry(request, env, { send = fetch, defer } = {}) 
     phone: phone ? singleLine(phone, 32) && /^\+?[\d(). -]+$/.test(phone) && digits.length >= 7 && digits.length <= 15 : method !== 'Phone',
     method: contactMethods.includes(method),
     service: Boolean(selected),
-    budget: inquiryBudgets.includes(budget),
-    timeline: timelines.includes(timeline),
-    message: message.length >= 10 && message.length <= 5000 && !message.includes('\u0000'),
+    budget: joining || inquiryBudgets.includes(budget),
+    timeline: joining || timelines.includes(timeline),
+    trade: !joining || (Boolean(trade) && singleLine(trade, 120)),
+    message: (joining || message.length >= 10) && message.length <= 5000 && !message.includes('\u0000'),
     privacy: privacy === 'yes',
     location: singleLine(location, 160),
     deliverables: singleLine(deliverables, 250),
@@ -104,7 +108,7 @@ export async function handleInquiry(request, env, { send = fetch, defer } = {}) 
   const createdAt = now.toISOString();
   const details = {
     name, company: business, email, phone, contactMethod: method, service, budget, timeline, location, message,
-    deliverables, website, plan, zip, coverage, tasks,
+    deliverables, website, plan, zip, coverage, tasks, ...(joining && { trade }),
   };
   const payload = JSON.stringify({ ...details, privacyAcknowledgedAt: createdAt });
   const notificationConfigured = Boolean(env.RESEND_API_KEY && env.REQUEST_FROM_EMAIL && env.INQUIRY_TO_EMAIL);
@@ -149,10 +153,11 @@ export async function handleInquiry(request, env, { send = fetch, defer } = {}) 
           subject: `[NTS Inquiry] ${selected.category} — ${business || name}`,
           text: [
             `Inquiry ID: ${id}`, `Submitted (UTC): ${createdAt}`, `Name: ${name}`, `Company: ${business || '—'}`,
-            `Email: ${email}`, `Phone: ${phone || '—'}`, `Service: ${selected.name}`, `Budget: ${budget}`,
-            `Timeline: ${timeline}`, `Location: ${location || zip || '—'}`, `Preferred contact: ${method}`,
+            `Email: ${email}`, `Phone: ${phone || '—'}`, `Service: ${selected.name}`,
+            ...(joining ? [`Kind of business: ${trade}`] : [`Budget: ${budget}`, `Timeline: ${timeline}`]),
+            `Location: ${location || zip || '—'}`, `Preferred contact: ${method}`,
             `Technical and production details: ${[website, plan, coverage, ...tasks, deliverables].filter(Boolean).join(' · ') || '—'}`,
-            `Project description:\n${message}`,
+            `${joining ? 'Would hand off first' : 'Project description'}:\n${message || '—'}`,
           ].join('\n'),
         }, send);
         status = 'accepted';

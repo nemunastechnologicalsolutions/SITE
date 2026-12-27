@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>BOSS demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="demo.css">
+</head><body>
+
+<div id="cover">
+ <div class="share"></div>
+ <div class="mid"><div class="mark" role="img" aria-label="BOSS, short for BusinessOS"><span class="ms" aria-hidden="true">BusinessOS</span><span class="ms" aria-hidden="true">BOSS</span><div id="mark" aria-hidden="true"></div></div>
+  <h1>Morning, BOSS.</h1>
+  <p>Don’t learn software. Just say what you need. BOSS does the office work, and asks before it spends your money or texts a customer.</p>
+  <button class="go" id="start">Say “Morning, BOSS”</button></div>
+ <p id="fine"></p>
+</div>
+
+<div id="app" inert>
+ <header><b role="img" aria-label="BOSS">B<span class="os">OS</span>S</b><p id="biz"></p><button class="link" id="details">Details</button>
+  <button class="icon" id="voice" aria-pressed="true" aria-label="Voice"></button>
+  <button class="icon" id="reset" aria-label="Start over"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></svg></button></header>
+ <main id="log" role="log" aria-live="polite" tabindex="0" aria-label="Conversation"></main>
+ <footer><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="sr" id="mood" role="status"></span>
+  <div id="chips"></div>
+  <form id="ask"><label class="sr" for="say">Tell BOSS what you need</label><input id="say" autocomplete="off" placeholder="Tell BOSS what you need">
+   <button type="button" class="icon" id="mic" aria-label="Speak to BOSS" hidden><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+   <button class="icon" id="send" aria-label="Send"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form></footer>
+</div>
+<button id="note" class="off" role="status"></button>
+<dialog id="sheet" aria-label="Details"><div class="bar0"><nav id="nav"></nav><button class="icon" id="close" aria-label="Close"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="screen" tabindex="0"></div></dialog>
+
+<script src="demo.js"></script>
+</body></html>

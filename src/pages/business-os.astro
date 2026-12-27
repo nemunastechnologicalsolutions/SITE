@@ -1,0 +1,134 @@
+---
+import Layout from "../layouts/Layout.astro";
+const siteKey = import.meta.env.PUBLIC_INQUIRY_TURNSTILE_SITE_KEY;
+const plans = [
+  ["Phones", "Answer calls when you can’t, and book the visit."],
+  ["Money", "Spot late invoices, write the reminders, and keep the books sorted."],
+  ["Quotes", "Price the job, write it up, and follow up on Friday."],
+  ["Parts", "Watch the shelf, compare suppliers, and line up the order."],
+  ["Schedule", "Reshuffle the day when someone calls in sick."],
+];
+---
+<Layout title="Business OS (BOSS)" description="Business OS, or BOSS, is an assistant NTS is building to handle office work for small businesses. Try the sample demo and join the early access list.">
+  <div class="boss">
+    <section class="boss-hero">
+      <div id="boss-mark" role="img" aria-label="BusinessOS, or BOSS for short"><b>B<span>OS</span>S</b></div>
+      <h1>Don’t learn software. Just say what you need.</h1>
+      <p>Business OS, or BOSS, is an assistant we’re building to do the office work for small businesses. It’s in early development, and you can try a sample of it here.</p>
+      <div class="boss-buttons">
+        <a class="boss-go" href="#demo">Try the demo</a>
+        <a class="boss-quiet" href="#early-access">Get early access</a>
+      </div>
+    </section>
+
+    <section class="boss-demo" aria-label="BOSS demo">
+      <iframe id="demo" src="/business-os/demo/" title="BOSS sample demo" loading="lazy"></iframe>
+      <p>This is a scripted sample, not the finished product. The business, its customers and the numbers are made up. Nothing here sends a message or spends money. It talks, so turn your sound on, or mute it at the top.</p>
+    </section>
+
+    <section class="boss-moment" aria-label="An example of asking BOSS a question">
+      <p class="boss-ask">“Who owes me money?”</p>
+      <p class="boss-answer">Three customers owe you $4,270. I wrote each of them a text. <span>Want me to send them?</span></p>
+      <div>
+        <h2>It asks first.</h2>
+        <p>We’re designing BOSS so that anything that spends your money or texts a customer waits for your yes.</p>
+      </div>
+    </section>
+
+    <section class="boss-plans" aria-labelledby="boss-plans">
+      <h2 id="boss-plans">What we’re building it to handle</h2>
+      <dl>{plans.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+    </section>
+
+    <section class="boss-join" id="early-access" aria-labelledby="boss-join">
+      <div>
+        <h2 id="boss-join">Get early access</h2>
+        <p>Tell us what kind of business you run. It helps us decide who to build for first, and we’ll email you when there’s something to try.</p>
+      </div>
+      <form id="early-access-form" action="/api/inquiries" method="post">
+        <input type="hidden" name="service" value="business-os" />
+        <input type="hidden" name="method" value="Email" />
+        <label>Your name<input name="name" autocomplete="name" required maxlength="120" /></label>
+        <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+        <label>Business name (optional)<input name="business" autocomplete="organization" maxlength="160" /></label>
+        <label>What kind of business is it?<input name="trade" required maxlength="120" placeholder="For example, heating and air" /></label>
+        <label>What would you hand off first? (optional)<textarea name="message" rows="3" maxlength="5000"></textarea></label>
+        <label class="boss-check"><input type="checkbox" name="privacy" value="yes" required /><span>I have read the <a href="/privacy/">Privacy Policy</a> and agree that Nemunas may contact me about Business OS.</span></label>
+        <div class="form-trap" aria-hidden="true"><label>Leave blank<input name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
+        {siteKey ? <div class="cf-turnstile" data-sitekey={siteKey} data-action="inquiry" data-size="flexible" data-theme="light"></div> :
+          <p>Sign-ups are turned off in this preview.</p>}
+        <noscript><p>Joining the list needs JavaScript for the spam check. You can also email us.</p></noscript>
+        <button class="boss-go" type="submit" disabled={!siteKey}>Join the list</button>
+        <p id="early-access-status" role="status"></p>
+      </form>
+      {siteKey && <script is:inline async defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>}
+    </section>
+  </div>
+</Layout>
+<script>
+  import "../scripts/business-os";
+</script>
+
+<style>
+  @font-face { font-family: "BOSS Inter"; src: url("/business-os/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  .boss { --ink: #16161a; --soft: #f5f5f6; --quiet: #62626a; --go: #1d5cff; color-scheme: light; background: #fff; color: var(--ink); font-family: "BOSS Inter", Inter, "Segoe UI", Arial, sans-serif; }
+  .boss :is(h1, h2) { font-weight: 620; letter-spacing: -.045em; line-height: 1.04; }
+  .boss h2 { font-size: clamp(2.1rem, 4.6vw, 4.2rem); }
+  .boss p { color: var(--quiet); font-size: clamp(1.0625rem, 1.5vw, 1.3rem); line-height: 1.5; text-wrap: pretty; }
+  .boss section { padding: clamp(80px, 11vw, 170px) var(--gutter) 0; scroll-margin-top: 0; }
+
+  .boss .boss-hero { display: grid; justify-items: center; padding-top: clamp(110px, 11vw, 160px); text-align: center; }
+  #boss-mark { position: relative; display: grid; place-items: center; width: min(100%, 860px); aspect-ratio: 1400 / 470; overflow: hidden; }
+  #boss-mark b { font-size: clamp(5rem, 16vw, 13rem); font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+  #boss-mark b span { color: var(--go); }
+  #boss-mark > :global(div) { position: absolute; top: 58%; left: 50%; width: 0; height: 0; }
+  #boss-mark :global(i) { position: absolute; top: 0; left: 0; color: var(--ink); font: 700 220px/1 "BOSS Inter"; letter-spacing: 0; white-space: pre; will-change: transform; }
+  #boss-mark :global(i.blue) { color: var(--go); }
+  .boss h1 { max-width: 13em; margin-top: 12px; font-size: clamp(2.3rem, 5vw, 4.6rem); }
+  .boss .boss-hero > p { max-width: 36em; margin-top: 24px; text-wrap: balance; }
+  .boss-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 32px; }
+  .boss-go, .boss-quiet { min-height: 52px; padding: 14px 28px; border: 0; border-radius: 99px; background: var(--go); color: #fff; font-size: 1.0625rem; font-weight: 500; cursor: pointer; transition: background .2s; }
+  .boss-go:hover { background: #0f49dc; }
+  .boss-go:disabled { background: #d9d9de; color: #62626a; cursor: not-allowed; }
+  .boss-quiet { background: #e9e9ec; color: var(--ink); }
+  .boss-quiet:hover { background: #dedee2; }
+
+  .boss .boss-demo { padding-top: clamp(56px, 6vw, 90px); }
+  .boss-demo iframe { display: block; width: 100%; max-width: 1240px; height: clamp(560px, calc(100svh - 124px), 820px); margin: auto; border: 0; border-radius: 28px; background: #fff; box-shadow: 0 0 0 1px #16161a14, 0 30px 90px #16161a24; }
+  .boss .boss-demo p { max-width: 52em; margin: 28px auto 0; font-size: 1rem; text-align: center; }
+
+  .boss-moment { max-width: 1240px; margin: auto; }
+  .boss .boss-ask { font-size: clamp(1.5rem, 3vw, 2.6rem); letter-spacing: -.03em; line-height: 1.1; }
+  .boss .boss-answer { margin-top: 20px; color: var(--ink); font-size: clamp(2.3rem, 6.2vw, 5.8rem); font-weight: 620; letter-spacing: -.05em; line-height: 1.04; text-wrap: balance; }
+  .boss-answer span { color: var(--go); }
+  .boss-moment > div { max-width: 34em; margin: clamp(48px, 6vw, 90px) 0 0 auto; }
+  .boss-moment h2 { font-size: clamp(1.7rem, 2.6vw, 2.4rem); }
+  .boss-moment h2 + p { margin-top: 12px; }
+
+  .boss-plans { max-width: 1240px; margin: auto; }
+  .boss-plans dl { margin: clamp(28px, 4vw, 56px) 0 0; }
+  .boss-plans dl div { display: grid; grid-template-columns: 1fr 1.6fr; gap: 4px 32px; align-items: baseline; padding-block: 22px; border-top: 1px solid #dfdfe3; }
+  .boss-plans dt { font-size: clamp(1.4rem, 2.4vw, 2.1rem); font-weight: 600; letter-spacing: -.035em; }
+  .boss-plans dd { margin: 0; color: var(--quiet); font-size: clamp(1.0625rem, 1.5vw, 1.3rem); line-height: 1.45; }
+
+  .boss .boss-join { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(40px, 6vw, 110px); margin-top: clamp(80px, 11vw, 170px); padding-block: clamp(64px, 8vw, 120px); background: var(--soft); }
+  .boss-join h2 + p { max-width: 28em; margin-top: 20px; }
+  .boss-join form { display: grid; gap: 18px; min-width: 0; max-width: 560px; }
+  .boss-join label { display: grid; gap: 7px; font-weight: 500; }
+  .boss-join :is(input, textarea) { width: 100%; min-width: 0; min-height: 52px; padding: 13px 16px; border: 1px solid #85858f; border-radius: 14px; background: #fff; color: var(--ink); font: inherit; font-weight: 400; }
+  .boss-join :is(input, textarea)::placeholder { color: #6d6d76; }
+  .boss-join [aria-invalid="true"] { border-color: #c5221f; }
+  .boss-join .boss-check { display: flex; align-items: flex-start; gap: 12px; font-weight: 400; }
+  .boss-join .boss-check input { flex: 0 0 auto; width: 22px; height: 22px; min-height: 0; margin: 1px 0 0; accent-color: var(--go); }
+  .boss-check a { text-decoration: underline; text-underline-offset: .2em; }
+  .boss-join form p { font-size: 1rem; }
+  .boss-join button { justify-self: start; }
+  .boss :is(a, button, input, textarea):focus-visible { outline: 3px solid #8fb0ff; outline-offset: 2px; }
+  .boss + :global(*) { margin-top: 0; }
+  @media (max-width: 760px) {
+    .boss .boss-join, .boss-plans dl div { grid-template-columns: minmax(0, 1fr); }
+    .boss-demo { padding-inline: 10px !important; }
+    .boss-demo iframe { border-radius: 22px; }
+    .boss .boss-demo p { padding-inline: 10px; }
+  }
+</style>
