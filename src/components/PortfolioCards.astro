@@ -1,14 +1,32 @@
 ---
 import { concepts } from "../concepts";
-import ConceptPhoto from "./ConceptPhoto.astro";
+interface Props { heading: string }
+const { heading } = Astro.props;
 ---
-<div class="commercial-grid">
-  {concepts.map(concept => (
-    <a class="panel commercial-card concept-preview option-card" href={`/portfolio/${concept.slug}/`}>
-      <ConceptPhoto photo={concept.hero} sizes="(max-width: 640px) calc(100vw - 80px), (max-width: 920px) 40vw, 340px" decorative />
-      <p class="mono">{concept.trade}</p>
-      <h3>{concept.name}</h3>
-      <p>Concept demonstration</p>
-    </a>
-  ))}
-</div>
+<section class="section reel-section container" aria-labelledby="concept-sites">
+  <div class="heading">
+    <h2 id="concept-sites">{heading}</h2>
+    <div class="reel-arrows">
+      <button type="button" data-move="-1" aria-label="Previous concept">←</button>
+      <button type="button" data-move="1" aria-label="Next concept">→</button>
+    </div>
+  </div>
+  <div class="reel" tabindex="0" role="region" aria-label="Concept sites, scrolls sideways">
+    {concepts.map((concept) => (
+      <a href={`/portfolio/${concept.slug}/`}>
+        <img
+          src={`/demo-media/${concept.hero.file}.webp`}
+          srcset={`/demo-media/${concept.hero.file}-640.webp 640w, /demo-media/${concept.hero.file}.webp 1440w`}
+          sizes="(max-width: 760px) 88vw, 76vw"
+          width="1440" height="960" loading="lazy" decoding="async" alt=""
+        />
+        <div>
+          <p>Demonstration, not a client project</p>
+          <h3>{concept.name}</h3>
+          <p>{concept.trade}</p>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>
+<script>import "../scripts/reel";</script>

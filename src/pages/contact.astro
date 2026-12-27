@@ -8,12 +8,12 @@ import { monthlyPlans } from "../services.js";
 const siteKey = import.meta.env.PUBLIC_INQUIRY_TURNSTILE_SITE_KEY;
 ---
 <Layout title="Contact & Project Inquiry" description="Start a project with Nemunas Technological Solutions. Send an inquiry about technology, commercial photography, video, or a combined project.">
-  <PageHeader eyebrow="PROJECT INQUIRIES" title="Start a project." description="Tell us what you need and how to reach you. We’ll review the scope and discuss the next step." />
-  <section class="container contact-grid" id="project-inquiry" aria-label="Project inquiry">
-    <aside class="contact-guidance">
+  <PageHeader title="Start a project." accent="project." description="Tell us what you need and how to reach you. We’ll review the scope and discuss the next step." />
+  <section class="container section split" id="project-inquiry" aria-label="Project inquiry">
+    <aside class="contact-aside">
       <h2>Contact Nemunas</h2>
       <p>Ask about a technology project, commercial production, or both.</p>
-      <ContactDetails prominent />
+      <ContactDetails />
     </aside>
     <form class="panel quote-form" id="quote-form" action="/api/inquiries" method="post">
       <p>Please keep passwords, payment details, and other sensitive information out of your description.</p>

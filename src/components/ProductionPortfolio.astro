@@ -38,10 +38,10 @@ const projects = (entries as Entry[]).map(entry => {
 });
 ---
 {projects.length > 0 && (
-  <section id="portfolio" class="container commercial-detail" aria-labelledby="portfolio-title">
-    <h2 id="portfolio-title">Production portfolio</h2>
-    <div class="commercial-grid media-grid">
-      {projects.map(project => <figure class="panel commercial-card media-study">
+  <section id="portfolio" class="container section" aria-labelledby="portfolio-title">
+    <div class="heading"><h2 id="portfolio-title">Production portfolio</h2></div>
+    <div class="cards">
+      {projects.map(project => <figure class="panel media-study">
         {project.type === "image" ? (
           <a class="portfolio-image" href={project.image.src} data-portfolio-image aria-label={`Enlarge ${project.title || project.alt}`}>
             <Image src={project.image} alt={project.alt} format="webp" widths={[480, 800, 1200].filter(width => width < project.image.width)} sizes="(max-width: 650px) 100vw, (max-width: 1000px) 50vw, 33vw" loading="lazy" decoding="async" />

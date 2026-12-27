@@ -1,6 +1,4 @@
 @media (prefers-reduced-motion: no-preference) {
-  .site-header { view-transition-name: site-navigation; }
-
   ::view-transition-group(site-navigation),
   ::view-transition-group(root) {
     animation-duration: 240ms;
@@ -25,15 +23,15 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  main :is(.button, .text-link, .option-card, .venture-card, .demo-button) {
+  main .demo-button {
     transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
   }
 
-  main :is(.button, .text-link, .option-card, .venture-card, .demo-button):hover {
+  main .demo-button:hover {
     transform: translateY(-3px);
   }
 
-  main :is(.button, .text-link, .option-card, .venture-card, .demo-button):active {
+  main .demo-button:active {
     transform: translateY(0);
   }
 }

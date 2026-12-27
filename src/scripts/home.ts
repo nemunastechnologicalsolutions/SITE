@@ -107,28 +107,9 @@ function startStatement(text: HTMLElement) {
   update();
 }
 
-function startReel(reel: HTMLElement) {
-  const buttons = document.querySelectorAll<HTMLButtonElement>(".home-arrows button");
-  function update() {
-    const end = reel.scrollWidth - reel.clientWidth - 4;
-    buttons.forEach((button) => {
-      button.disabled = button.dataset.move === "1" ? reel.scrollLeft >= end : reel.scrollLeft <= 4;
-    });
-  }
-  buttons.forEach((button) => button.addEventListener("click", () => {
-    const card = reel.firstElementChild as HTMLElement;
-    reel.scrollBy({
-      left: Number(button.dataset.move) * (card.offsetWidth + 12),
-      behavior: reducedMotion.matches ? "auto" : "smooth",
-    });
-  }));
-  reel.addEventListener("scroll", update, { passive: true });
-  new ResizeObserver(update).observe(reel);
-}
-
 const canvas = document.querySelector<HTMLCanvasElement>(".home-current");
 const statement = document.querySelector<HTMLElement>(".home-statement-text");
-const reel = document.querySelector<HTMLElement>(".home-reel");
 if (canvas) startCurrent(canvas);
 if (statement) startStatement(statement);
-if (reel) startReel(reel);
+
+export {};

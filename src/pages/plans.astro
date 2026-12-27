@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
+import ContactCTA from "../components/ContactCTA.astro";
 import Button from "../components/Button.astro";
 import { annualDiscount, monthlyPlans } from "../services.js";
 ---
@@ -10,28 +11,29 @@ import { annualDiscount, monthlyPlans } from "../services.js";
   description="Monthly plans from Nemunas Technological Solutions: a managed website with chat and missed-call text-back, local SEO and Google Maps visibility, and Google Ads management."
 >
   <PageHeader
-    eyebrow="MONTHLY PLANS"
     title="One monthly plan. Fewer missed customers."
+    accent="missed customers."
     description={`We build your new site first and show you how it improves on your old one. You pay only if you want it. Each plan includes everything in the plan before it, and paying yearly saves ${annualDiscount}.`}
   />
-  <section class="container commercial-detail" aria-labelledby="plan-options">
+  <section class="container section" aria-labelledby="plan-options">
     <h2 id="plan-options" class="sr-only">Plan options</h2>
-    <div class="commercial-grid plans">
-      {monthlyPlans.map((plan, index) => (
-        <article class="panel commercial-card plan-card">
-          <p class="eyebrow">TIER {index + 1}</p>
+    <div class="cards">
+      {monthlyPlans.map((plan) => (
+        <article class="panel plan-card">
           <h3>{plan.name}</h3>
           <p class="plan-price"><strong>{plan.price}</strong><span>/month</span></p>
           <p class="plan-yearly">or {plan.yearly}/year, billed annually (save {annualDiscount})</p>
           <p>{plan.summary}</p>
-          {plan.includes && <p class="plan-includes">Everything in {plan.includes}, plus:</p>}
+          {plan.includes && <p>Everything in {plan.includes}, plus:</p>}
           <ul>{plan.features.map((feature) => <li>{feature}</li>)}</ul>
           <Button href={`/contact/?service=${plan.service}&plan=${plan.name.toLowerCase()}#project-inquiry`}>Ask about {plan.name}</Button>
         </article>
       ))}
     </div>
+  </section>
+  <section class="container section split">
     <h2>Good to know</h2>
-    <ul>
+    <ul class="plain-list">
       <li>We build your new site first and show you how it compares with your current one. If you don't want it, you don't pay.</li>
       <li>Pay monthly, or pay yearly and save {annualDiscount}. Yearly plans renew each year.</li>
       <li>Google Ads spend is paid directly to Google and billed separately from the {monthlyPlans[2].name} plan fee.</li>
@@ -39,4 +41,5 @@ import { annualDiscount, monthlyPlans } from "../services.js";
       <li>Text messages go to the phone number you choose.</li>
     </ul>
   </section>
+  <ContactCTA />
 </Layout>

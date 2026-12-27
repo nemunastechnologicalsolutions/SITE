@@ -1,14 +1,18 @@
 ---
 interface Props {
-  eyebrow: string;
   title: string;
+  /** Closing words of the title that carry the brand gradient. */
+  accent?: string;
   description: string;
+  compact?: boolean;
 }
-const { eyebrow, title, description } = Astro.props;
+const { title, accent = "", description, compact = false } = Astro.props;
+if (!title.endsWith(accent)) throw new Error(`"${title}" does not end with "${accent}".`);
+const lead = title.slice(0, title.length - accent.length);
 ---
 
-<section class="page-header container">
-  <p class="eyebrow">{eyebrow}</p>
-  <h1>{title}</h1>
+<section class:list={["page-header container", { compact }]}>
+  <h1>{lead}{accent && <span class="gradient-text">{accent}</span>}</h1>
   <p class="lead">{description}</p>
+  <slot />
 </section>

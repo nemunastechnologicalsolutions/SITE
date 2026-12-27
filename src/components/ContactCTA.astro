@@ -1,20 +1,8 @@
 ---
-import Button from "./Button.astro";
-import ContactDetails from "./ContactDetails.astro";
+const onPlans = Astro.url.pathname.startsWith("/plans");
+const [href, label] = onPlans ? ["/portfolio/", "See demos"] : ["/plans/", "See plans"];
 ---
-
-<section class="container cta">
-  <div>
-    <p class="eyebrow">THE NEXT CONVERSATION</p>
-    <h2>
-      Good ideas start
-      <br />
-      with a connection.
-    </h2>
-  </div>
-  <div>
-    <p>Explore a project, a service, or what’s taking shape at NTS.</p>
-    <Button href="/contact/#project-inquiry">Start a Project</Button>
-    <ContactDetails />
-  </div>
+<section class="actions container" aria-label="Get started">
+  <a href="/contact/#project-inquiry">Start a project <span aria-hidden="true">→</span></a>
+  <a href={href}>{label} <span aria-hidden="true">→</span></a>
 </section>
