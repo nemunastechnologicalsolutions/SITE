@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
+import ContactCTA from "../components/ContactCTA.astro";
 import Button from "../components/Button.astro";
 const categories = [
   { name: "Website Development", service: "website", details: "Responsive business and corporate websites, redesign, restoration, and ongoing maintenance.", related: [["Website development", "/services/website-development/"], ["Restoration and redevelopment", "/services/website-restoration/"]] },
@@ -10,19 +11,22 @@ const categories = [
 ];
 ---
 <Layout title="Technology Solutions for Businesses Nationwide" serviceName="NTS Technology Solutions" description="Website development and restoration, business software, AI and automation, and IT infrastructure from Nemunas Technological Solutions.">
-  <PageHeader eyebrow="NEMUNAS TECHNOLOGICAL SOLUTIONS" title="Technology Solutions" description="Build, restore, or connect the systems your business depends on. Each project starts with a discussion of your goals, existing tools, and scope." />
-  <section class="container commercial-detail" aria-labelledby="technology-services">
-    <h2 id="technology-services">Technology services</h2>
-    <div class="division-grid">
+  <PageHeader title="Technology Solutions" accent="Solutions" description="Build, restore, or connect the systems your business depends on. Each project starts with a discussion of your goals, existing tools, and scope." />
+  <section class="container section" aria-labelledby="technology-services">
+    <div class="heading"><h2 id="technology-services">Technology services</h2></div>
+    <div class="rows">
       {categories.map(({ name, service, details, related }) => (
-        <article class="panel commercial-card">
+        <article>
           <h3>{name}</h3>
-          <p>{details}</p>
-          <ul>{related.map(([label, href]) => <li><a class="text-link" href={href}>{label}</a></li>)}</ul>
-          <Button href={`/contact/?service=${service}`}>Discuss {name.toLowerCase()}</Button>
+          <div>
+            <p>{details}</p>
+            <div class="links">{related.map(([label, href]) => <a class="text-link" href={href}>{label}</a>)}</div>
+            <div class="button-row"><Button href={`/contact/?service=${service}`} secondary>Discuss {name.toLowerCase().replace("it &", "IT &")}</Button></div>
+          </div>
         </article>
       ))}
     </div>
-    <p class="section-note">Prefer one monthly price? See our <a class="text-link" href="/plans/">monthly plans</a>, from $297/month.</p>
+    <p class="note">Prefer one monthly price? See our <a class="text-link" href="/plans/">monthly plans</a>, from $297/month.</p>
   </section>
+  <ContactCTA />
 </Layout>

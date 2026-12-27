@@ -4,11 +4,11 @@ import PageHeader from "../../components/PageHeader.astro";
 import Button from "../../components/Button.astro";
 ---
 <Layout title="AI Receptionist Simulation" description="Try a scripted, text-only AI receptionist demonstration for a fictional business." noindex>
-  <PageHeader eyebrow="TEXT SIMULATION" title="AI receptionist demo" description="Try a scripted conversation for a fictional barber studio. This text demo places no calls, reserves no appointments, and sends no messages." />
-  <section class="container prose commercial-detail" aria-label="Simulated receptionist conversation">
-    <div class="panel commercial-card">
+  <PageHeader compact title="AI receptionist demo" accent="demo" description="Try a scripted conversation for a fictional barber studio. This text demo places no calls, reserves no appointments, and sends no messages." />
+  <section class="container section" aria-label="Simulated receptionist conversation">
+    <div class="panel">
       <h2>Third Chair reception</h2>
-      <p>Receptionist: Welcome to Third Chair. How can I help?</p>
+      <p class="lead" style="margin-block:20px 28px">Receptionist: Welcome to Third Chair. How can I help?</p>
       <form id="reception-demo" class="quote-form">
         <label>What would you like to do?
           <select name="intent" required>

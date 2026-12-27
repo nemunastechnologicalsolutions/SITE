@@ -22,9 +22,8 @@ const guardrails = [
       <source src="/ventures/veyra/veyra-hero.mp4" type="video/mp4" />
     </video>
     <div class="container veyra-hero-copy">
-      <p class="eyebrow">VEYRA · {veyra.category} · Early prototype</p>
       <h1 id="veyra-title">Intelligence Beyond.</h1>
-      <p class="lead">An AI you can watch think. VEYRA runs on its own hardware, shows every thought as it forms, and learns new skills only when you say yes.</p>
+      <p class="lead">VEYRA is an early AI prototype you can watch think. It runs on its own hardware, shows every thought as it forms, and learns new skills only when you say yes.</p>
       <div class="button-row">
         <Button href="#how-it-works">See how it works</Button>
         <Button href="/contact/" secondary>Talk to NTS</Button>
@@ -32,10 +31,9 @@ const guardrails = [
     </div>
   </section>
 
-  <section id="how-it-works" class="container veyra-pillars" aria-label="What VEYRA does">
-    {pillars.map(([name, details], index) => (
+  <section id="how-it-works" class="veyra-pillars" aria-label="What VEYRA does">
+    {pillars.map(([name, details]) => (
       <article>
-        <span class="mono">0{index + 1}</span>
         <h2>{name}</h2>
         <p>{details}</p>
       </article>
@@ -44,7 +42,6 @@ const guardrails = [
 
   <section class="container veyra-showcase" aria-labelledby="veyra-visualizer">
     <div>
-      <p class="eyebrow">The visualizer</p>
       <h2 id="veyra-visualizer">Every answer, in motion.</h2>
       <p>Most AI is a black box. VEYRA's monitor shows the model at work: the bright core is the path to the answer, the branches are the possibilities it considered, and the brightest points are neurons firing right now.</p>
     </div>
@@ -71,13 +68,15 @@ const guardrails = [
     </div>
   </section>
 
-  <section class="container commercial-detail veyra-status" aria-labelledby="veyra-today">
+  <section class="container section split veyra-status" aria-labelledby="veyra-today">
     <h2 id="veyra-today">Where VEYRA is today</h2>
+    <div class="prose">
     <p>VEYRA is a working prototype running on one workstation at NTS. It isn't for sale, there's no public access yet, and no release date has been announced. This website doesn't connect to it.</p>
     <p>Want AI working in your business now? NTS already builds website chat assistants, missed-call text-back, and business automation.</p>
     <div class="button-row">
       <Button href="/contact/">Talk to NTS</Button>
       <a class="text-link" href="/ventures/">Explore all NTS ventures</a>
+    </div>
     </div>
   </section>
 </Layout>
@@ -85,12 +84,11 @@ const guardrails = [
 <style>
   .veyra-hero {
     position: relative;
-    min-height: min(88vh, 820px);
+    min-height: 100svh;
     display: grid;
     align-items: end;
     overflow: hidden;
     background: #07040f;
-    border-bottom: 1px solid #59437f;
   }
   .veyra-hero-video {
     position: absolute;
@@ -113,8 +111,9 @@ const guardrails = [
     padding-block: clamp(3rem, 8vw, 6rem);
   }
   .veyra-hero h1 {
-    font-size: clamp(2.8rem, 7vw, 6rem);
-    margin-block: 0.5rem 1rem;
+    font-size: clamp(3rem, 9vw, 9rem);
+    margin-bottom: 1.5rem;
+    padding-bottom: .12em;
     background: linear-gradient(90deg, #f3eaff, #b983ff 55%, #4f9bff);
     -webkit-background-clip: text;
     background-clip: text;
@@ -129,29 +128,20 @@ const guardrails = [
       background: linear-gradient(180deg, rgba(7, 4, 15, 0.1) 0%, rgba(7, 4, 15, 0.7) 45%, rgba(11, 16, 24, 0.96) 100%);
     }
   }
-  .veyra-hero .eyebrow {
-    color: #b983ff;
-  }
   .veyra-pillars {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1px;
-    margin-block: clamp(2.5rem, 6vw, 4.5rem);
-    background: #59437f;
-    border: 1px solid #59437f;
+    gap: 12px;
+    margin: clamp(80px, 10vw, 160px) var(--gutter) 0;
   }
   .veyra-pillars article {
     padding: clamp(1.4rem, 3vw, 2.2rem);
     background: linear-gradient(160deg, #1b1530, #111b27 80%);
-  }
-  .veyra-pillars .mono {
-    color: #b983ff;
-    font-size: 0.8rem;
-    letter-spacing: 0.12em;
+    border-radius: var(--radius);
   }
   .veyra-pillars h2 {
-    font-size: 1.35rem;
-    margin-block: 0.6rem 0.75rem;
+    font-size: clamp(1.7rem, 2.8vw, 2.7rem);
+    margin-bottom: 1.25rem;
   }
   .veyra-pillars p,
   .veyra-showcase p,
@@ -169,8 +159,8 @@ const guardrails = [
   }
   .veyra-showcase h2,
   .veyra-guardrails h2 {
-    font-size: clamp(1.8rem, 4vw, 2.8rem);
-    margin-block: 0.5rem 1rem;
+    font-size: clamp(2rem, 4.4vw, 4.2rem);
+    margin-bottom: 1.5rem;
   }
   .veyra-showcase figure {
     margin: 0;
@@ -179,9 +169,7 @@ const guardrails = [
     display: block;
     width: 100%;
     height: auto;
-    border: 1px solid #59437f;
-    border-radius: 6px;
-    box-shadow: 0 0 60px rgba(138, 92, 255, 0.18);
+    border-radius: var(--radius);
   }
   .veyra-showcase figcaption {
     margin-top: 0.6rem;
@@ -194,7 +182,6 @@ const guardrails = [
     gap: clamp(1.5rem, 5vw, 4rem);
     align-items: center;
     padding-block: clamp(2rem, 5vw, 4rem);
-    border-block: 1px solid #59437f;
   }
   .veyra-guardrails ul {
     margin: 1.2rem 0 0;

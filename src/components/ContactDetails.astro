@@ -1,15 +1,12 @@
 ---
 import { company } from "../config";
 interface Props {
-  prominent?: boolean;
   showWebsite?: boolean;
 }
-const { prominent = false, showWebsite = false } = Astro.props;
+const { showWebsite = false } = Astro.props;
 ---
 
-<dl
-  class:list={["contact-details", { "contact-details--prominent": prominent }]}
->
+<dl class="contact-details">
   <div>
     <dt>Email</dt>
     <dd>

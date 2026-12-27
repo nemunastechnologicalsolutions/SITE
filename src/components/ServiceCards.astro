@@ -1,13 +1,17 @@
 ---
-import { services } from "../services.js";
-interface Props { items: typeof services }
+interface Props {
+  items: { slug: string; name: string; label?: string; href?: string; summary: string; price: string }[];
+}
 const { items } = Astro.props;
 ---
-<div class="commercial-grid">
-  {items.map(({ slug, name, summary }) => (
-    <a class="panel commercial-card option-card" href={`/services/${slug}/`}>
-      <h3>{name}</h3>
-      <p>{summary}</p>
-    </a>
+<ul class="offers">
+  {items.map(({ slug, name, label = name, href = `/services/${slug}/`, summary, price }) => (
+    <li>
+      <a href={href}>
+        <h3><span>{label}</span></h3>
+        <p>{summary}</p>
+        <p class="offer-price">{price}</p>
+      </a>
+    </li>
   ))}
-</div>
+</ul>

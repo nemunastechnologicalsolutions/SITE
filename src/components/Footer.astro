@@ -1,41 +1,29 @@
 ---
 import { company } from "../config";
 import CorporateLogo from "./CorporateLogo.astro";
-import ContactDetails from "./ContactDetails.astro";
+const groups = [
+  ["Services", [["/solutions/", "Technology Solutions"], ["/production/", "Production & Media"], ["/plans/", "Monthly Plans"], ["/portfolio/", "Portfolio"]]],
+  ["Company", [["/about/", "About"], ["/ventures/", "Ventures"], ["/contact/", "Contact"]]],
+  ["Legal", [["/privacy/", "Privacy Policy"], ["/terms/", "Terms of Service"]]],
+] as const;
 ---
 
-<footer class="site-footer container">
-  <div class="footer-main">
-    <div>
-      <a href="/" class="footer-brand" aria-label="NTS home">
-        <CorporateLogo placement="footer" />
-      </a>
-      <p>Engineering the Future.</p>
-      <ContactDetails />
+<footer class="base">
+  <div class="base-main">
+    <div class="base-brand">
+      <a href="/" aria-label="NTS home"><CorporateLogo placement="footer" /></a>
+      <p>{company.tagline}</p>
+      <a href={`mailto:${company.email}`}>{company.email}</a>
+      <a href={`tel:${company.phoneE164}`}>{company.phone}</a>
     </div>
-    <p class="footer-location">
-      Technology. Creativity.
-      <br />
-      Built with a forward perspective.
-    </p>
     <nav aria-label="Footer navigation">
-      <a href="/about/">About</a>
-      <a href="/ventures/">Ventures</a>
-      <a href="/solutions/">Technology Solutions</a>
-      <a href="/plans/">Monthly Plans</a>
-      <a href="/production/">Production & Media</a>
-      <a href="/portfolio/">Portfolio</a>
-      <a href="/privacy/">Privacy Policy</a>
-      <a href="/terms/">Terms of Service</a>
-      <a href="/contact/">Contact</a>
+      {groups.map(([name, links]) => (
+        <div>
+          <p>{name}</p>
+          {links.map(([href, label]) => <a href={href}>{label}</a>)}
+        </div>
+      ))}
     </nav>
   </div>
-  <div class="footer-bottom">
-    <span>
-      © {new Date().getFullYear()} {company.legalName}
-    </span>
-    <span>
-      nemunasts.com <span class="tiny-dot" aria-hidden="true"></span>
-    </span>
-  </div>
+  <p class="base-legal">© {new Date().getFullYear()} {company.legalName}</p>
 </footer>

@@ -1,27 +1,33 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import PageHeader from "../../components/PageHeader.astro";
+import PlanList from "../../components/PlanList.astro";
+import ContactCTA from "../../components/ContactCTA.astro";
 import Button from "../../components/Button.astro";
-import { monthlyPlans, services } from "../../services.js";
+import { services } from "../../services.js";
 export const getStaticPaths = () => services.filter(service => service.slug !== "creative-services").map(service => ({ params: { slug: service.slug }, props: { service } }));
 const { service } = Astro.props;
+const accent = service.name.split(" ").at(-1);
 const quote = `/contact/?service=${service.slug}`;
 ---
 <Layout title={service.seoTitle ?? service.name} description={service.seoDescription ?? service.description} serviceName={service.name}>
-  <PageHeader eyebrow="NTS TECHNOLOGY SOLUTIONS" title={service.name} description={service.description} />
-  <section class="container prose commercial-detail">
-    <h2>{service.slug === "website-development" ? "Monthly website plans" : "What we can scope"}</h2>
-    {service.features && <ul>{service.features.map(feature => <li>{feature}</li>)}</ul>}
-    {service.note && <p>{service.note}</p>}
-    {service.slug === "website-development" && <>
-      <p>Websites are offered as monthly plans that include hosting, updates and support. We build your new site first, and you pay only if you want it.</p>
-      <ul>{monthlyPlans.map(plan => <li><strong>{plan.name}</strong>, {plan.price}/month: {plan.summary}</li>)}</ul>
-      <a class="text-link" href="/plans/">Compare monthly plans ↗</a>
-    </>}
-    <div class="button-row">
-      <Button href={quote}>Start a Project</Button>
-      {service.slug === "ai-receptionists" && <Button href="/portfolio/receptionist/" secondary>Try the receptionist simulation</Button>}
-      <a class="text-link" href="/solutions/">All technology services</a>
+  <PageHeader compact title={service.name} accent={accent} description={service.description} />
+  <section class="container section split">
+    <h2>{service.slug === "website-development" ? "We build it first. You pay only if you want it." : "What we can scope"}</h2>
+    <div class="prose">
+      <p class="service-price">{service.price}</p>
+      {service.features && <ul class="plain-list">{service.features.map(feature => <li>{feature}</li>)}</ul>}
+      {service.note && <p>{service.note}</p>}
+      {service.slug === "website-development" && <>
+        <p style="margin-bottom:40px">Websites are offered as monthly plans that include hosting, updates and support.</p>
+        <PlanList />
+      </>}
+      <div class="button-row">
+        <Button href={quote}>Start a project</Button>
+        {service.slug === "ai-receptionists" && <Button href="/portfolio/receptionist/" secondary>Try the simulation</Button>}
+        <a class="text-link" href="/solutions/">All technology services</a>
+      </div>
     </div>
   </section>
+  <ContactCTA />
 </Layout>

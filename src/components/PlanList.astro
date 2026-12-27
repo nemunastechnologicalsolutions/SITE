@@ -1,0 +1,13 @@
+---
+import { annualDiscount, monthlyPlans } from "../services.js";
+---
+<div class="plan-list">
+  {monthlyPlans.map((plan) => (
+    <a href="/plans/">
+      <h3>{plan.name}</h3>
+      <p class="plan-list-price">{plan.price}<span>/month</span></p>
+      <p>{plan.summary}</p>
+    </a>
+  ))}
+  <p class="plan-list-note">Pay yearly and save {annualDiscount}. Google Ads spend is billed separately.</p>
+</div>
