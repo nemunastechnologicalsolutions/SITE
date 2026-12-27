@@ -96,9 +96,8 @@ const plans = [
   .boss section { padding: clamp(80px, 11vw, 170px) var(--gutter) 0; scroll-margin-top: 0; }
 
   .boss .boss-hero { position: relative; display: grid; place-items: center; height: 100svh; min-height: 340px; padding: 0; overflow: hidden; background: #02050c; }
-  /* This cut still has captions along the bottom, so the last 18% hangs below the edge. */
-  .boss-hero video { position: absolute; top: 0; left: 0; width: 100%; height: 122%; object-fit: cover; }
-  .boss-hero::after { content: ""; position: absolute; inset: 0; background: #0c142652; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  .boss-hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .boss-hero::after { content: ""; position: absolute; inset: 0; background: #02050c66; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
   .boss h1 { position: relative; z-index: 1; color: #fff; font-size: clamp(3.4rem, 13.5vw, 13rem); font-weight: 700; line-height: 1; letter-spacing: -.045em; }
   .boss h1 span { color: #5487ff; }
   .boss-corner { position: absolute; z-index: 1; right: var(--gutter); bottom: clamp(20px, 4vh, 40px); display: flex; gap: 8px; }
