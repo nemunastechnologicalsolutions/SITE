@@ -1,79 +1,70 @@
 ---
 import CorporateLogo from "./CorporateLogo.astro";
-const links = [
-  ["/", "Home"],
+import { company } from "../config";
+const primary = [
+  ["/solutions/", "Solutions"],
+  ["/plans/", "Plans"],
+  ["/portfolio/", "Portfolio"],
+];
+const menu = [
   ["/solutions/", "Technology Solutions"],
   ["/plans/", "Plans"],
   ["/production/", "Production & Media"],
+  ["/portfolio/", "Portfolio"],
   ["/ventures/", "Ventures"],
   ["/about/", "About"],
   ["/contact/", "Contact"],
-  ["/contact/#project-inquiry", "Start a Project"],
 ];
 const path = Astro.url.pathname.replace(/\/?$/, "/");
 function active(href: string) {
   if (href === path) return "page";
   if (href === "/solutions/" && path.startsWith("/services/")) return "location";
-  if (href === "/ventures/" && path.startsWith("/ventures/")) return "location";
+  if (["/ventures/", "/portfolio/"].includes(href) && path.startsWith(href)) return "location";
 }
 ---
 
-<header class="site-header">
-  <div class="container nav-inner">
-    <a class="brand" href="/" aria-label="NTS home">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="topbar-brand" href="/" aria-label="NTS home">
       <CorporateLogo placement="header" />
     </a>
-    <button
-      class="menu-toggle"
-      aria-expanded="false"
-      aria-controls="primary-nav"
-    >
-      Menu <span aria-hidden="true">+</span>
-    </button>
-    <nav id="primary-nav" aria-label="Main navigation">
-      {links.map(([href, label]) => (
-        <a
-          href={href}
-          aria-current={active(href)}
-        >
-          {label}
-        </a>
-      ))}
+    <nav class="topbar-links" aria-label="Main navigation">
+      {primary.map(([href, label]) => <a href={href} aria-current={active(href)}>{label}</a>)}
     </nav>
+    <a class="topbar-cta" href="/contact/#project-inquiry">Start a project</a>
+    <button class="topbar-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+      <span class="sr-only">Menu</span>
+      <i aria-hidden="true"></i>
+    </button>
+  </div>
+  <div class="site-menu" id="site-menu" hidden>
+    <nav aria-label="All pages">
+      {menu.map(([href, label]) => <a href={href} aria-current={active(href)}>{label}</a>)}
+    </nav>
+    <p>
+      <a href={`mailto:${company.email}`}>{company.email}</a>
+      <a href={`tel:${company.phoneE164}`}>{company.phone}</a>
+    </p>
   </div>
 </header>
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
-  const nav = document.querySelector("#primary-nav");
-  function closeMenu() {
-    toggle?.setAttribute("aria-expanded", "false");
-    nav?.classList.remove("is-open");
-  }
-  toggle?.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") !== "true";
+  const header = document.querySelector<HTMLElement>(".topbar");
+  const toggle = document.querySelector<HTMLButtonElement>(".topbar-toggle");
+  const menu = document.querySelector<HTMLElement>("#site-menu");
+  function setMenu(open: boolean) {
+    if (!toggle || !menu) return;
     toggle.setAttribute("aria-expanded", String(open));
-    nav?.classList.toggle("is-open", open);
-  });
+    menu.hidden = !open;
+  }
+  toggle?.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
   document.addEventListener("keydown", (event) => {
-    if (
-      event.key === "Escape" &&
-      toggle?.getAttribute("aria-expanded") === "true"
-    ) {
-      closeMenu();
-      toggle?.focus();
+    if (event.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") {
+      setMenu(false);
+      toggle.focus();
     }
   });
-  // Reset disclosure state when switching between mobile and desktop navigation.
-  window.matchMedia("(max-width: 940px)").addEventListener("change", closeMenu);
   document.addEventListener("click", (event) => {
-    if (
-      event.target instanceof Element &&
-      !event.target.closest(".site-header")
-    ) {
-      closeMenu();
-    }
+    if (event.target instanceof Node && !header?.contains(event.target)) setMenu(false);
   });
-  nav
-    ?.querySelectorAll("a")
-    .forEach((link) => link.addEventListener("click", closeMenu));
+  menu?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
 </script>
