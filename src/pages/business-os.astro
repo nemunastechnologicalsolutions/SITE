@@ -71,14 +71,14 @@ const plans = [
 
 <style>
   @font-face { font-family: "BOSS Inter"; src: url("/business-os/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-  .boss { --ink: #16161a; --soft: #f5f5f6; --quiet: #62626a; --go: #1d5cff; color-scheme: light; background: #fff; color: var(--ink); font-family: "BOSS Inter", Inter, "Segoe UI", Arial, sans-serif; }
+  .boss { overflow-x: clip; --ink: #16161a; --soft: #f5f5f6; --quiet: #62626a; --go: #1d5cff; color-scheme: light; background: #fff; color: var(--ink); font-family: "BOSS Inter", Inter, "Segoe UI", Arial, sans-serif; }
   .boss :is(h1, h2) { font-weight: 620; letter-spacing: -.045em; line-height: 1.04; }
   .boss h2 { font-size: clamp(2.1rem, 4.6vw, 4.2rem); }
   .boss p { color: var(--quiet); font-size: clamp(1.0625rem, 1.5vw, 1.3rem); line-height: 1.5; text-wrap: pretty; }
   .boss section { padding: clamp(80px, 11vw, 170px) var(--gutter) 0; scroll-margin-top: 0; }
 
   .boss .boss-hero { display: grid; justify-items: center; padding-top: clamp(110px, 11vw, 160px); text-align: center; }
-  #boss-mark { position: relative; display: grid; place-items: center; width: min(100%, 860px); aspect-ratio: 1400 / 470; overflow: hidden; }
+  #boss-mark { position: relative; display: grid; place-items: center; width: min(100%, 860px); aspect-ratio: 1400 / 470; }
   #boss-mark b { font-size: clamp(5rem, 16vw, 13rem); font-weight: 700; letter-spacing: -.03em; line-height: 1; }
   #boss-mark b span { color: var(--go); }
   #boss-mark > :global(div) { position: absolute; top: 58%; left: 50%; width: 0; height: 0; }
