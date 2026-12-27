@@ -4,7 +4,7 @@ import PageHeader from "../../components/PageHeader.astro";
 import ContactCTA from "../../components/ContactCTA.astro";
 import VentureLogo from "../../components/VentureLogo.astro";
 import { ventures } from "../../config";
-export const getStaticPaths = () => ventures.filter(venture => venture.name !== "VEYRA").map(venture => ({ params: { slug: venture.name.toLowerCase() }, props: { venture } }));
+export const getStaticPaths = () => ventures.filter(venture => !["VEYRA", "WEARESANE"].includes(venture.name)).map(venture => ({ params: { slug: venture.name.toLowerCase() }, props: { venture } }));
 const { venture } = Astro.props;
 ---
 <Layout title={`${venture.name}: ${venture.category}`} description={venture.description}>
@@ -16,8 +16,6 @@ const { venture } = Astro.props;
       <p class="venture-status">{venture.category}</p>
       <p>{venture.detail}</p>
       <div class="links">
-        {venture.website && <a class="text-link" href={venture.website}>Visit the WEARESANE creator platform</a>}
-        {venture.website && <a class="text-link" href="/production/">WEARESANE Production & Media at NTS</a>}
         <a class="text-link" href="/ventures/">All NTS ventures</a>
       </div>
     </div>

@@ -103,32 +103,32 @@
       }
     ]
   },
-  "wearesane": {
-    "original": "wearesane-logo.png",
+  "wearesane-wordmark": {
+    "original": "wearesane-wordmark.png",
     "crop": {
       "left": 0,
       "top": 0,
-      "width": 1254,
-      "height": 1254
+      "width": 1995,
+      "height": 240
     },
     "variants": [
       {
-        "src": "/brand/optimized/wearesane-256.webp",
+        "src": "/brand/optimized/wearesane-wordmark-256.webp",
         "width": 256,
-        "height": 256,
-        "bytes": 55170
+        "height": 31,
+        "bytes": 4084
       },
       {
-        "src": "/brand/optimized/wearesane-512.webp",
+        "src": "/brand/optimized/wearesane-wordmark-512.webp",
         "width": 512,
-        "height": 512,
-        "bytes": 202446
+        "height": 62,
+        "bytes": 8426
       },
       {
-        "src": "/brand/optimized/wearesane-1024.webp",
+        "src": "/brand/optimized/wearesane-wordmark-1024.webp",
         "width": 1024,
-        "height": 1024,
-        "bytes": 807066
+        "height": 123,
+        "bytes": 16794
       }
     ]
   }

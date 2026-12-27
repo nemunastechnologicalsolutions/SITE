@@ -51,9 +51,9 @@ export const ventures = [
   },
   {
     name: "WEARESANE",
-    logo: "/brand/optimized/wearesane-512.webp",
+    logo: "/brand/optimized/wearesane-wordmark-512.webp",
     logoSet:
-      "/brand/optimized/wearesane-256.webp 256w, /brand/optimized/wearesane-512.webp 512w, /brand/optimized/wearesane-1024.webp 1024w",
+      "/brand/optimized/wearesane-wordmark-256.webp 256w, /brand/optimized/wearesane-wordmark-512.webp 512w, /brand/optimized/wearesane-wordmark-1024.webp 1024w",
     website: "https://wearesane.co/",
     category: "Creator Platform",
     status: "In development",
