@@ -84,6 +84,15 @@ assert.equal(failedEmail.status, 201);
 assert.equal(db.prepare('SELECT notification_status FROM inquiries WHERE id = ?').get((await failedEmail.json()).id).notification_status, 'failed');
 assert.equal((await handleInquiry(new Request(origin + '/api/inquiries'), env, { send: noNetwork })).status, 405);
 
+const join = { service: 'business-os', trade: 'Heating and air', budget: '', timeline: '', message: '' };
+const from = { 'CF-Connecting-IP': '192.0.2.14' };
+assert.equal((await handleInquiry(request({ ...join, trade: '' }, from), env, { send: noNetwork })).status, 422);
+const joined = await handleInquiry(request(join, from), env, { send });
+assert.equal(joined.status, 201);
+assert.equal(JSON.parse(db.prepare('SELECT payload FROM inquiries WHERE id = ?').get((await joined.json()).id).payload).trade, join.trade);
+assert.match(deliveries.at(-1).text, /Kind of business: Heating and air/);
+assert.equal((await handleInquiry(request({ budget: '', message: '' }, from), env, { send: noNetwork })).status, 422);
+
 assert.equal(requestedService('website'), 'website-development');
 assert.equal(requestedService('automation'), 'business-automation');
 assert.equal(requestedService('property-media'), 'property-photography');

@@ -15,6 +15,9 @@ export const inquiryGroups = [
 export const inquiryServices = new Map(inquiryGroups.flatMap(({ label, options }) =>
   options.map(({ slug, name }) => [slug, { name, category: label }]),
 ));
+// Joined from /business-os/, not offered on the contact form.
+export const earlyAccess = 'business-os';
+inquiryServices.set(earlyAccess, { name: 'Business OS early access', category: 'Business OS early access' });
 export const technology = inquiryGroups[0].options.map(({ slug }) => slug).concat('combined');
 export const production = inquiryGroups[1].options.map(({ slug }) => slug).concat('combined');
 export const inquiryBudgets = ['Under $500', '$500–$1,500', '$1,500–$5,000', '$5,000–$10,000', '$10,000+', 'Not yet determined'];
