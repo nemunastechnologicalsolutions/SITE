@@ -25,6 +25,7 @@ if (scene && dialog) {
 
   document.querySelector("#boss-watch")!.addEventListener("click", () => {
     dialog.showModal();
+    document.querySelector<HTMLIFrameElement>("#demo")?.contentWindow?.postMessage("boss-quiet", "*");
     run();
     ad.currentTime = 0;
     ad.play().catch(() => {}); // The ad has its own play button if this is refused.

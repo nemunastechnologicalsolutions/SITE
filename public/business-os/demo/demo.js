@@ -108,15 +108,20 @@ const draw=()=>{$('#nav').innerHTML=Object.entries(VIEW).map(([k,v])=>`<button d
 const see=t=>{tab=t;draw();$('#screen').scrollTop=0;if(!$('#sheet').open)$('#sheet').showModal();$('#nav [aria-pressed=true]').scrollIntoView({inline:'center',block:'nearest'})};
 
 /* ---------- voice ---------- */
-let T=null,D=null,voice=true,talking=false,hearing=false,sayId=0;
-const synth=self.speechSynthesis;
+let D=null,voice=true,talking=false,hearing=false,sayId=0;
 const mood=()=>{$('#mood').textContent=hearing?'Listening':busy?'Working on it':'';$('#say').placeholder=hearing?'Listening':'Tell BOSS what you need'};
-const hush=()=>{sayId++;try{T?T.stop():synth?.cancel()}catch{}talking=false};
+/* Recorded voice. Each sentence BOSS can say is one clip, matched by its text. One audio element is unlocked by the first click, which iPhones need. */
+const CLIPS=BOSS_CLIPS,A=new Audio(),mp3=b=>'data:audio/mpeg;base64,'+b;
+document.addEventListener('click',()=>{A.src=mp3('//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV');A.play().catch(()=>{})},{once:true,capture:true});
+addEventListener("message",e=>{if(e.source===parent&&e.data==="boss-quiet")hush()});
+const hush=()=>{sayId++;try{A.pause()}catch{}talking=false};
 const speak=async t=>{if(!voice||hearing)return;const id=++sayId,end=()=>{if(id===sayId)talking=false};
- if(T){talking=true;try{await T.speak(t,{language:'en'})}catch{}end()}
- else if(synth){synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.onstart=()=>{if(id===sayId)talking=true};u.onend=u.onerror=end;synth.speak(u)}};
+ A.pause();talking=true;
+ for(const x of t.split(/(?<=[.?!])\s+/)){if(!CLIPS[x])continue;
+  const ok=await new Promise(r=>{A.onended=()=>r(1);A.onerror=()=>r(0);A.src=mp3(CLIPS[x]);A.play().catch(()=>r(0))});
+  if(id!==sayId)return;if(!ok)break;await wait(90);if(id!==sayId)return}
+ end()};
 const use=n=>{try{return self.claude?.use?self.claude.use(n).catch(()=>null):Promise.resolve(null)}catch{return Promise.resolve(null)}};
-use('tts').then(t=>{T=t;if(t)synth?.cancel();if(!t&&!synth)$('#voice').hidden=true});
 use('dictation').then(d=>{if(!d)return;D=d;$('#mic').hidden=false;let heard='',tm;
  const send=()=>{clearTimeout(tm);const h=heard.trim();heard='';if(h){$('#say').value='';ask(h)}};
  d.onPartial(({text})=>{clearTimeout(tm);$('#say').value=(heard+' '+text).trim()});
