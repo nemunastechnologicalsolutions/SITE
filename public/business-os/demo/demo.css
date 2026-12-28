@@ -42,7 +42,8 @@ header p{margin:0 auto 0 12px;font-size:.9375rem;color:var(--muted)}
 .a{animation:in .7s var(--ease) both}.a>h2{font-size:clamp(1.85rem,4.4vw,3rem);font-weight:620;letter-spacing:-.04em;line-height:1.1;text-wrap:balance}
 .a>p{font-size:clamp(1.0625rem,1.6vw,1.25rem);line-height:1.45;color:var(--muted);margin-top:14px;max-width:34em;text-wrap:pretty}
 @keyframes in{from{opacity:0;transform:translateY(22px)}}
-.card{background:var(--soft);border-radius:24px;padding:6px 22px;margin-top:26px}[data-block]{animation:in .7s .12s var(--ease) both}
+.card{background:var(--soft);border-radius:24px;padding:6px 22px;margin-top:26px}
+.cap{color:var(--muted);font-size:.9375rem;padding:12px 0 2px;margin:0!important}.cap+.row{border-top:0}[data-block]+.a{margin-top:26px}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;padding:8px 0 14px}.tiles b{font-size:1.5rem;font-weight:620;letter-spacing:-.03em;line-height:1.15;display:block}.card+.card{margin-top:12px}[data-block]{animation:in .7s .12s var(--ease) both}
 .row{display:flex;align-items:center;justify-content:space-between;gap:6px 18px;padding:15px 0;border-top:1px solid var(--line)}
 .card>.row:first-child,.rows>.row:first-child,.rows>.bar:first-child{border-top:0}
 .row>:last-child{flex:none;max-width:55%;text-align:right}
