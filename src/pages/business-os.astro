@@ -1,20 +1,23 @@
 ---
 import Layout from "../layouts/Layout.astro";
 const siteKey = import.meta.env.PUBLIC_INQUIRY_TURNSTILE_SITE_KEY;
+// Browsers keep these files for hours. Change this when a video changes so nobody gets the old one.
+const v = "?v=stores";
 const plans = [
-  ["Phones", "Answer calls when you can’t, and book the visit."],
-  ["Money", "Spot late invoices, write the reminders, and keep the books sorted."],
-  ["Quotes", "Price the job, write it up, and follow up on Friday."],
-  ["Parts", "Watch the shelf, compare suppliers, and line up the order."],
-  ["Schedule", "Reshuffle the day when someone calls in sick."],
+  ["Mornings", "Open with a summary of what happened while you were closed."],
+  ["Ordering", "Watch the shelves and reorder what runs low, within your limits."],
+  ["Invoices", "Remind late customers, and tell you when one needs a firmer note."],
+  ["Schedule", "Tell you when someone calls out, and find who can cover."],
+  ["Daily close", "Close out the day’s sales and keep the books up to date."],
+  ["Odd things", "Speak up when something looks wrong, like a drawer that’s $40 short."],
 ];
 ---
-<Layout title="Business OS (BOSS)" description="Business OS, or BOSS, is an assistant NTS is building to handle office work for small businesses. Try the sample demo and join the early access list.">
+<Layout title="Business OS (BOSS)" description="Business OS, or BOSS, is an assistant NTS is building to run the back office of physical stores. Try the sample demo and join the early access list.">
   <div class="boss">
     <section class="boss-hero">
-      <video id="boss-scene" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" data-still="/business-os/boss-scene.webp">
-        <source src="/business-os/boss-scene-720.mp4" type="video/mp4" media="(max-width: 900px)" />
-        <source src="/business-os/boss-scene-1080.mp4" type="video/mp4" />
+      <video id="boss-scene" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" data-still={`/business-os/boss-scene.webp${v}`}>
+        <source src={`/business-os/boss-scene-720.mp4${v}`} type="video/mp4" media="(max-width: 900px)" />
+        <source src={`/business-os/boss-scene-1080.mp4${v}`} type="video/mp4" />
       </video>
       <h1 aria-label="Business OS">Business<span>OS</span></h1>
       <div class="boss-corner" hidden>
@@ -23,16 +26,16 @@ const plans = [
       </div>
     </section>
     <dialog id="boss-ad" aria-label="BOSS ad">
-      <video controls playsinline preload="none" aria-label="A 36 second ad with captions. Calls, late invoices and low stock pile up in a small shop until BOSS connects it all and asks before it orders parts. It ends on the BOSS logo and the line: You’re still the boss.">
-        <source src="/business-os/boss-ad-720.mp4" type="video/mp4" media="(max-width: 900px)" />
-        <source src="/business-os/boss-ad-1080.mp4" type="video/mp4" />
+      <video controls playsinline preload="none" aria-label="A 44 second ad with a voiceover. After a small shop closes, low stock, a late invoice and a called-out shift are still waiting. BOSS connects the store, reorders candles, reminds the customer, finds someone to cover, and asks before a big order. It ends on the BOSS logo and the line: Your business, handled.">
+        <source src={`/business-os/boss-ad-720.mp4${v}`} type="video/mp4" media="(max-width: 900px)" />
+        <source src={`/business-os/boss-ad-1080.mp4${v}`} type="video/mp4" />
       </video>
       <button type="button" aria-label="Close the ad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
     </dialog>
 
     <section class="boss-intro">
-      <h2>Don’t learn software. Just say what you need.</h2>
-      <p>Business OS, or BOSS, is an assistant we’re building to do the office work for small businesses. It’s in early development, and you can try a sample of it here.</p>
+      <h2>Your business, handled.</h2>
+      <p>Business OS, or BOSS, is an assistant we’re building to run the back office of your store, so you can run the floor. It’s in early development, and you can try a sample of it here.</p>
       <div class="boss-buttons">
         <a class="boss-go" href="#demo">Try the demo</a>
         <a class="boss-quiet" href="#early-access">Get early access</a>
@@ -41,15 +44,15 @@ const plans = [
 
     <section class="boss-demo" aria-label="BOSS demo">
       <iframe id="demo" src="/business-os/demo/" title="BOSS sample demo" allow="autoplay" loading="lazy"></iframe>
-      <p>This is a scripted sample, not the finished product. The business, its customers and the numbers are made up. Nothing here sends a message or spends money. It talks, so turn your sound on, or mute it at the top.</p>
+      <p>This is a scripted sample, not the finished product. The shop, its customers and the numbers are made up. Nothing here sends a message or spends money. It talks, so turn your sound on, or mute it at the top.</p>
     </section>
 
     <section class="boss-moment" aria-label="An example of asking BOSS a question">
-      <p class="boss-ask">“Who owes me money?”</p>
-      <p class="boss-answer">Three customers owe you $4,270. I wrote each of them a text. <span>Want me to send them?</span></p>
+      <p class="boss-ask">“What are we low on?”</p>
+      <p class="boss-answer">You’re low on mugs and tote bags. Restocking both is over your $300 limit, so I need your yes. <span>Should I order them?</span></p>
       <div>
-        <h2>It asks first.</h2>
-        <p>We’re designing BOSS so that anything that spends your money or texts a customer waits for your yes.</p>
+        <h2>You set the limits.</h2>
+        <p>We’re designing BOSS to handle the routine work you approve ahead of time. Anything past your limits waits for your yes.</p>
       </div>
     </section>
 
@@ -61,7 +64,7 @@ const plans = [
     <section class="boss-join" id="early-access" aria-labelledby="boss-join">
       <div>
         <h2 id="boss-join">Get early access</h2>
-        <p>Tell us what kind of business you run. It helps us decide who to build for first, and we’ll email you when there’s something to try.</p>
+        <p>Tell us what kind of store you run. It helps us decide who to build for first, and we’ll email you when there’s something to try.</p>
       </div>
       <form id="early-access-form" action="/api/inquiries" method="post">
         <input type="hidden" name="service" value="business-os" />
@@ -69,7 +72,7 @@ const plans = [
         <label>Your name<input name="name" autocomplete="name" required maxlength="120" /></label>
         <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
         <label>Business name (optional)<input name="business" autocomplete="organization" maxlength="160" /></label>
-        <label>What kind of business is it?<input name="trade" required maxlength="120" placeholder="For example, heating and air" /></label>
+        <label>What kind of store is it?<input name="trade" required maxlength="120" placeholder="For example, a gift shop" /></label>
         <label>What would you hand off first? (optional)<textarea name="message" rows="3" maxlength="5000"></textarea></label>
         <label class="boss-check"><input type="checkbox" name="privacy" value="yes" required /><span>I have read the <a href="/privacy/">Privacy Policy</a> and agree that Nemunas may contact me about Business OS.</span></label>
         <div class="form-trap" aria-hidden="true"><label>Leave blank<input name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>

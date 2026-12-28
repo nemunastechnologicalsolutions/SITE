@@ -1,5 +1,6 @@
 // Manual step: turns the single-file BOSS demo into files the site's security policy allows.
 // Usage: node scripts/import-boss-demo.mjs path/to/boss-demo.html
+import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 const source = await readFile(process.argv[2], "utf8");
 const output = new URL("../public/business-os/demo/", import.meta.url);
@@ -14,9 +15,11 @@ let html = source
   .replace(/<claude-share><\/claude-share>/g, "");
 if (!clips || !styles.length || scripts.length !== 1) throw new Error("The demo's structure changed. Check this script.");
 if (/<script|https?:\/\//.test(html)) throw new Error("The demo loads something this site would block.");
+// Browsers keep these files for hours, so a new demo needs new addresses.
+const v = createHash("sha256").update(source).digest("hex").slice(0, 8);
 html = html
-  .replace("</head>", '<meta name="robots" content="noindex">\n<link rel="stylesheet" href="demo.css">\n</head>')
-  .replace("</body>", '<script src="voice.js"></script>\n<script src="demo.js"></script>\n</body>');
+  .replace("</head>", `<meta name="robots" content="noindex">\n<link rel="stylesheet" href="demo.css?v=${v}">\n</head>`)
+  .replace("</body>", `<script src="voice.js?v=${v}"></script>\n<script src="demo.js?v=${v}"></script>\n</body>`);
 const font = '@font-face{font-family:Inter;src:url("../inter.woff2") format("woff2");font-weight:100 900;font-display:swap}\n';
 // scrollIntoView and focus would also scroll the page around the frame, so keep it inside the demo.
 const contain = `Element.prototype.scrollIntoView=function({behavior="auto",inline}={}){
