@@ -22,29 +22,6 @@
       }
     ]
   },
-  "nts-emblem": {
-    "original": "NTS_N_Transparent.png",
-    "crop": {
-      "left": 0,
-      "top": 0,
-      "width": 337,
-      "height": 265
-    },
-    "variants": [
-      {
-        "src": "/brand/optimized/nts-emblem-128.webp",
-        "width": 128,
-        "height": 101,
-        "bytes": 12966
-      },
-      {
-        "src": "/brand/optimized/nts-emblem-256.webp",
-        "width": 256,
-        "height": 201,
-        "bytes": 42486
-      }
-    ]
-  },
   "avenor": {
     "original": "avenor-logo.png",
     "crop": {

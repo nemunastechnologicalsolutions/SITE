@@ -17,8 +17,8 @@ export const company = {
   phoneE164: "+17322393230",
   address: "",
   // Approved artwork; originals are retained in public/brand.
-  logo: "/brand/optimized/nts-emblem-256.webp",
-  emblem: "/brand/optimized/nts-emblem-256.webp",
+  logo: "/brand/optimized/nts-symbol-512.png",
+  emblem: "/brand/NTS_Two_Banks_For_Dark.svg",
 };
 export const ventures = [
   {
