@@ -6,7 +6,10 @@ The supplied PNG originals are retained unchanged in this directory:
 | ------------------------------------------ | --------------------------------------------------------------------------------------------- |
 | `NTS_Horizontal_Logo_White_Background.png` | Approved full corporate lockup retained for reference; not used in the current header/footer. |
 | `NTS_Full_Logo_White_Background.png`       | Approved stacked lockup retained for future use.                                              |
-| `NTS_N_Transparent.png`                    | Header/footer at all screen sizes, homepage, About, favicon, and social preview emblem.       |
+| `NTS_Two_Banks_For_Dark.svg`               | Current symbol: header, footer, favicon, and social preview.                                  |
+| `NTS_Two_Banks_For_Light.svg`              | Current symbol for light backgrounds.                                                         |
+| `NTS_Two_Banks_Icon_Dark.svg`              | Current symbol as a square icon: home screen icon and search logo.                            |
+| `NTS_N_Transparent.png`                    | Earlier N emblem, kept for reference; no longer used on the site.                             |
 | `NTS_Original_Brand_Board.png`             | Brand reference retained; not downloaded by site visitors.                                    |
 | `avenor-logo.png`                          | Official orange-red AVENOR artwork, including lettering and tagline.                          |
 | `veyra-logo.png`                           | Official purple-blue VEYRA artwork, including lettering and tagline.                          |
@@ -26,7 +29,7 @@ with the supplied electric blue in its artwork. WEARESANE uses black
 with the light blue `#89CFF0`. Venture accents are scoped to their sections/cards.
 
 `src/config.ts` selects the artwork and venture metadata. `CorporateLogo.astro`
-uses the supplied transparent standalone emblem at every breakpoint, so neither
+uses the river symbol at every breakpoint, so neither
 header nor footer has an opaque white lockup background. `VentureLogo.astro` keeps full
 venture artwork in consistently sized, responsive slots. Screen-reader alternative
 text identifies each brand. Header artwork loads eagerly; footer and venture logos
@@ -41,6 +44,6 @@ npm run build
 
 The manual optimizer uses Sharp from Astro's existing optional toolchain; no new
 dependency was added. Normal builds consume committed web assets and do not need
-to regenerate them. It also generates actual-emblem PNG favicons and the social
+to regenerate them. It also generates the favicons and the social
 preview from `src/assets/social-card-template.svg`. Review regenerated artwork
 before launch. No replacement logo is generated.

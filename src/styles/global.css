@@ -194,8 +194,8 @@ a.panel:hover { background: var(--surface-high); }
 .venture-status { color: var(--venture-accent); }
 .venture-copy .links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: auto; padding-top: 24px; }
 
-.corporate-logo, .corporate-logo .official-logo { display: block; width: 56px; }
-.corporate-logo .official-logo { height: 44px; object-fit: contain; object-position: left center; }
+.corporate-logo, .corporate-logo .official-logo { display: block; width: 40px; }
+.corporate-logo .official-logo { height: 40px; }
 
 .contact-details { display: grid; gap: 20px; min-width: 0; margin: 32px 0 0; }
 .contact-details > div { min-width: 0; }

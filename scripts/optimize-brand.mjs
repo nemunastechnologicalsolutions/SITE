@@ -8,7 +8,6 @@ const output = new URL("optimized/", dir);
 await mkdir(output, { recursive: true });
 const sources = {
   "nts-horizontal": "NTS_Horizontal_Logo_White_Background.png",
-  "nts-emblem": "NTS_N_Transparent.png",
   avenor: "avenor-logo.png",
   veyra: "veyra-logo.png",
   "wearesane-wordmark": "wearesane-wordmark.png",
@@ -46,9 +45,7 @@ for (const [name, file] of Object.entries(sources)) {
   const widths =
     name === "nts-horizontal"
       ? [328, 655]
-      : name === "nts-emblem"
-        ? [128, 256]
-        : [256, 512, 1024];
+      : [256, 512, 1024];
   const variants = [];
   for (const width of widths) {
     const result = await sharp(source)
@@ -65,40 +62,31 @@ for (const [name, file] of Object.entries(sources)) {
   }
   manifest[name] = { original: file, crop: box, variants };
 }
-for (const size of [32, 48, 180]) {
-  await sharp(fileURLToPath(new URL(sources["nts-emblem"], dir)))
-    .resize(size, size, {
-      fit: "contain",
-      background: { r: 0, g: 0, b: 0, alpha: 0 },
-    })
-    .png()
-    .toFile(
-      fileURLToPath(
-        new URL(
-          `../../${size === 180 ? "apple-touch-icon.png" : `favicon-${size}.png`}`,
-          output,
-        ),
-      ),
-    );
+// The river symbol. The dark tile keeps it readable on any browser tab color.
+const symbol = await readFile(new URL("NTS_Two_Banks_For_Dark.svg", dir));
+const symbolData = `data:image/svg+xml;base64,${symbol.toString("base64")}`;
+const favicon = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b1018"/><image x="13" y="13" width="38" height="38" href="${symbolData}"/></svg>`;
+await writeFile(new URL("../favicon.svg", dir), favicon);
+for (const size of [32, 48]) {
+  await sharp(Buffer.from(favicon), { density: 288 }).resize(size, size).png()
+    .toFile(fileURLToPath(new URL(`../favicon-${size}.png`, dir)));
 }
+const icon = fileURLToPath(new URL("NTS_Two_Banks_Icon_Dark.svg", dir));
+await sharp(icon, { density: 288 }).resize(180, 180).png().toFile(fileURLToPath(new URL("../apple-touch-icon.png", dir)));
+await sharp(icon, { density: 288 }).resize(512, 512).png().toFile(fileURLToPath(new URL("nts-symbol-512.png", output)));
 await writeFile(
   new URL("manifest.json", output),
   JSON.stringify(manifest, null, 2) + "\n",
 );
 console.log(JSON.stringify(manifest, null, 2));
 
-// Embed the genuine emblem in the existing social composition and scalable favicon.
-const emblemData = `data:image/png;base64,${(await readFile(new URL(sources["nts-emblem"], dir))).toString("base64")}`;
+// Put the symbol in the existing social preview.
 const template = await readFile(
   new URL("../src/assets/social-card-template.svg", import.meta.url),
   "utf8",
 );
-const social = template.replace("__NTS_EMBLEM_DATA__", emblemData);
+const social = template.replace("__NTS_EMBLEM_DATA__", symbolData);
 await writeFile(new URL("../social-card.svg", dir), social);
 await sharp(Buffer.from(social))
   .png()
   .toFile(fileURLToPath(new URL("../social-card.png", dir)));
-await writeFile(
-  new URL("../favicon.svg", dir),
-  `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><image x="2" y="8" width="60" height="48" href="${emblemData}" /></svg>`,
-);
