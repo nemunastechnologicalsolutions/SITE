@@ -1,13 +1,29 @@
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 // Hero: a slow river of lines in the brand gradient, with light travelling downstream.
+// It starts at full detail and steps down only when the computer can't keep up. The last step is a still.
+const levels = [
+  { lines: 64, steps: 5, ratio: 2, fps: 60, weight: 1, alpha: 1 },
+  { lines: 40, steps: 3, ratio: 1, fps: 30, weight: 1.2, alpha: 1.2 },
+  { lines: 26, steps: 3, ratio: 1, fps: 20, weight: 1.5, alpha: 1.35 },
+  { lines: 64, steps: 5, ratio: 1, fps: 0, weight: 1, alpha: 1 },
+];
+// Gradient strokes are very slow without a graphics card, so the river is drawn in solid bands of nearly the same color.
+const bands = 16;
+function riverColor(x: number) {
+  const stops: [number, number[]][] = [[0.05, [47, 116, 214]], [0.55, [79, 156, 203]], [1, [95, 180, 135]]];
+  const next = Math.max(1, stops.findIndex(([at]) => x <= at));
+  const [[from, a], [to, b]] = x > 1 ? stops.slice(-2) : stops.slice(next - 1, next + 1);
+  const mix = Math.min(1, Math.max(0, (x - from) / (to - from)));
+  return `rgb(${a.map((value, index) => Math.round(value + (b[index] - value) * mix)).join(" ")})`;
+}
+const colors = Array.from({ length: bands }, (_, band) => riverColor((band + 0.5) / bands));
 function startCurrent(canvas: HTMLCanvasElement) {
   const context = canvas.getContext("2d");
   if (!context) return;
-  const lines = 64;
-  const steps = 90;
+  let level = 0;
   const lights = Array.from({ length: 34 }, (_, index) => ({
-    line: (index * 37) % lines,
+    lane: (((index * 37) % 64) / 63) * 2 - 1,
     offset: (index * 0.6180339) % 1,
     speed: 0.022 + ((index * 7) % 10) * 0.0028,
   }));
@@ -15,19 +31,19 @@ function startCurrent(canvas: HTMLCanvasElement) {
   let height = 0;
   let frame = 0;
   let visible = true;
-  let brush: CanvasGradient;
+  let last = 0;
+  let gaps: number[] = [];
+  let edges: number[] = [];
 
   function resize() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const ratio = Math.min(window.devicePixelRatio || 1, levels[level].ratio);
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     context!.setTransform(ratio, 0, 0, ratio, 0, 0);
-    brush = context!.createLinearGradient(0, 0, width, 0);
-    brush.addColorStop(0.05, "#2f74d6");
-    brush.addColorStop(0.55, "#4f9ccb");
-    brush.addColorStop(1, "#5fb487");
+    // Bands meet on whole pixels so no seams show.
+    edges = Array.from({ length: bands + 1 }, (_, band) => Math.round((canvas.width * band) / bands) / canvas.width);
   }
   // x runs 0..1 downstream; lane runs -1..1 across the river.
   function flow(x: number, lane: number, time: number) {
@@ -47,33 +63,57 @@ function startCurrent(canvas: HTMLCanvasElement) {
     context!.stroke();
   }
   function draw(time: number) {
+    const { lines, steps, weight, alpha } = levels[level];
     context!.clearRect(0, 0, width, height);
-    context!.strokeStyle = brush;
-    context!.lineWidth = 1;
+    context!.lineWidth = weight;
+    context!.lineCap = "butt";
     for (let index = 0; index < lines; index++) {
       const lane = (index / (lines - 1)) * 2 - 1;
-      context!.globalAlpha = 0.12 + 0.34 * (1 - Math.abs(lane)) + (index % 9 === 0 ? 0.16 : 0);
-      trace(lane, -0.02, 1.02, steps, time);
+      context!.globalAlpha = alpha * (0.12 + 0.34 * (1 - Math.abs(lane)) + (index % 9 === 0 ? 0.16 : 0));
+      for (let band = 0; band < bands; band++) {
+        context!.strokeStyle = colors[band];
+        trace(lane, edges[band], edges[band + 1], steps, time);
+      }
     }
     context!.lineCap = "round";
     for (const light of lights) {
       const head = ((light.offset + time * light.speed) % 1.2) - 0.1;
-      const lane = (light.line / (lines - 1)) * 2 - 1;
+      context!.strokeStyle = colors[Math.min(bands - 1, Math.max(0, Math.floor(head * bands)))];
       for (let tail = 0; tail < 5; tail++) {
         context!.globalAlpha = 0.2 + tail * 0.19;
         context!.lineWidth = 1.2 + tail * 0.25;
-        trace(lane, head - (5 - tail) * 0.011, head - (4 - tail) * 0.011, 3, time);
+        trace(light.lane, head - (5 - tail) * 0.011, head - (4 - tail) * 0.011, 3, time);
       }
     }
     context!.globalAlpha = 1;
   }
+  // Checks every 24 frames and steps down when more than a fifth of them came late, so one-off hiccups are ignored.
+  function keepingUp(gap: number, target: number) {
+    gaps.push(gap);
+    if (gaps.length < 24) return true;
+    const slow = gaps.sort((a, b) => a - b)[19];
+    gaps = [];
+    return slow < target * 1.3;
+  }
   function loop(now: number) {
-    draw(now / 1000);
     frame = requestAnimationFrame(loop);
+    const target = 1000 / levels[level].fps;
+    const gap = now - last;
+    // The 4 ms of slack keeps the pace even when the screen's timing drifts.
+    if (gap < target - 4) return;
+    last = now;
+    draw(now / 1000);
+    if (gap < 1000 && !keepingUp(gap, target)) {
+      level++;
+      resize();
+      update();
+    }
   }
   function update() {
     cancelAnimationFrame(frame);
-    if (reducedMotion.matches) draw(12);
+    gaps = [];
+    last = 0;
+    if (reducedMotion.matches || !levels[level].fps) draw(reducedMotion.matches ? 12 : performance.now() / 1000);
     else if (visible) frame = requestAnimationFrame(loop);
   }
   new ResizeObserver(() => { resize(); update(); }).observe(canvas);
